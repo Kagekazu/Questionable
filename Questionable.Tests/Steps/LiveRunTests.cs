@@ -85,7 +85,11 @@ public sealed class LiveRunTests
         QuestStep there = new(EInteractionType.Interact, 100, new Vector3(9, 0, 0), 132);
         QuestStep other = new(EInteractionType.Interact, 200, new Vector3(1, 0, 0), 132);
 
+        QuestStep withItem = new(EInteractionType.UseItem, 100, new Vector3(1, 0, 0), 132) { ItemId = 2000555 };
+
         Assert.Equal(LiveRun.Key(1, here), LiveRun.Key(1, there));
+        // Talking and then trying the key item is still the same target making no progress.
+        Assert.Equal(LiveRun.Key(1, here), LiveRun.Key(1, withItem));
         Assert.NotEqual(LiveRun.Key(1, here), LiveRun.Key(1, other));
         Assert.NotEqual(LiveRun.Key(1, here), LiveRun.Key(2, here));
     }

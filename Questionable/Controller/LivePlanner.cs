@@ -8,46 +8,67 @@ namespace Questionable.Controller;
 // Picks the next step of a quest without a path from what the game marks right now.
 internal static class LivePlanner
 {
-    internal static QuestStep? Plan(byte sequence, IReadOnlyList<QuestObject>? objects,
-        IReadOnlyList<QuestMarker> markers, uint territoryId, Vector3 player, QuestSequence? draft)
-    {
-        EInteractionType talk = sequence == 255 ? EInteractionType.CompleteQuest : EInteractionType.Interact;
+    // An area's position can sit just under the floor, where navigation finds no ground.
+    internal const float AreaPadding = 30f;
 
-        // Nearby objects first: they are exact, while a marker can stand for a whole area.
-        // An event object that is merely targetable can belong to another part of the quest; a marked one cannot.
-        if (objects?.Where(x => x.BaseId != 0 && IsActive(x))
-                .OrderBy(x => x.Marked ? 0 : 1)
-                .ThenBy(x => Vector3.Distance(x.Position, player))
+    internal static QuestStep? Plan(byte sequence, IReadOnlyList<QuestObject>? objects,
+        IReadOnlyList<QuestMarker> markers, uint territoryId, Vector3 player, QuestSequence? draft) =>
+        Plan(new LiveState(sequence, objects, markers, territoryId, player) { Draft = draft });
+
+    internal static QuestStep? Plan(LiveState state)
+    {
+        if (state.Needs.FirstOrDefault(x => x.Source != EItemSource.Unknown) is { Need.ItemId: not 0 } missing)
+            return Obtain(missing.Need, missing.Source);
+
+        EInteractionType talk = state.Sequence == 255 ? EInteractionType.CompleteQuest : EInteractionType.Interact;
+        HashSet<uint> wanted = [.. state.Objectives.Select(x => x.DataId)];
+
+        // Nearby objects first: they are exact, while a marker can stand for a whole area. An event object that
+        // is merely targetable can belong to another part of the quest, so the sheet has to name it.
+        if (state.Objects?.Where(x => x.BaseId != 0 && IsActive(x) && (wanted.Count == 0 || x.Marked || wanted.Contains(x.BaseId)))
+                .OrderBy(x => wanted.Contains(x.BaseId) ? 0 : 1)
+                .ThenBy(x => x.Marked ? 0 : 1)
+                .ThenBy(x => Vector3.Distance(x.Position, state.Player))
                 .Cast<QuestObject?>()
                 .FirstOrDefault() is { } target)
         {
             QuestStep step = target.Kind == ObjectKind.BattleNpc
-                ? Fight(target.BaseId, target.Position, territoryId)
-                : new QuestStep(talk, target.BaseId, target.Position, territoryId);
-            return WithHint(step, draft);
+                ? Fight(target.BaseId, target.Position, state.TerritoryId)
+                : new QuestStep(talk, target.BaseId, target.Position, state.TerritoryId);
+            return WithItem(WithHint(step, state.Draft), state);
         }
 
-        if (markers.Count == 0)
+        QuestMarker? marker = state.Markers
+            .OrderBy(x => wanted.Contains(x.ObjectId) ? 0 : 1)
+            .ThenBy(x => x.TerritoryId == state.TerritoryId ? 0 : 1)
+            .ThenBy(x => Vector3.Distance(x.Position, state.Player))
+            .Cast<QuestMarker?>()
+            .FirstOrDefault();
+
+        // The sheet still knows the target when the map shows nothing (another zone, or a quest that isn't tracked).
+        marker ??= state.Objectives
+            .Select(x => state.Locate?.Invoke(x.DataId))
+            .FirstOrDefault(x => x != null);
+        if (marker is not { } place)
             return null;
 
-        QuestMarker marker = markers
-            .OrderBy(x => x.TerritoryId == territoryId ? 0 : 1)
-            .ThenBy(x => Vector3.Distance(x.Position, player))
-            .First();
-
-        if (marker.ObjectId != 0)
-            return WithHint(new QuestStep(talk, marker.ObjectId, marker.Position, marker.TerritoryId), draft);
+        if (place.ObjectId != 0)
+        {
+            QuestStep step = new(talk, place.ObjectId, place.Position, place.TerritoryId);
+            return WithItem(WithHint(step, state.Draft), state);
+        }
 
         // An area marker: either a fight in that area, or something happens on arrival.
-        if (draft?.Steps.FirstOrDefault(x => x.InteractionType == EInteractionType.Combat) is { } fight)
+        Vector3 area = place.Position with { Y = place.Position.Y + AreaPadding };
+        if (state.Draft?.Steps.FirstOrDefault(x => x.InteractionType == EInteractionType.Combat) is { } fight)
         {
             QuestStep step = Copy(fight);
-            step.Position = marker.Position;
-            step.TerritoryId = marker.TerritoryId;
+            step.TerritoryId = place.TerritoryId;
+            step.Position = AtSpawn(step, area, state) ?? area;
             return step;
         }
 
-        return new QuestStep(EInteractionType.WalkTo, dataId: null, marker.Position, marker.TerritoryId);
+        return new QuestStep(EInteractionType.WalkTo, dataId: null, area, place.TerritoryId);
     }
 
     // Event objects carry no icon; the game hides them from targeting once they are done.
@@ -67,6 +88,29 @@ internal static class LivePlanner
             KillEnemyDataIds = [dataId],
         };
 
+    // Like the craft and gather steps in hand-written paths: no place, the step finds its own.
+    private static QuestStep Obtain(ItemNeed need, EItemSource source) =>
+        source == EItemSource.Craft
+            ? new QuestStep(EInteractionType.Craft, dataId: null, position: null, territoryId: 0)
+            {
+                ItemId = need.ItemId,
+                ItemCount = need.Count,
+            }
+            : new QuestStep(EInteractionType.Gather, dataId: null, position: null, territoryId: 0)
+            {
+                ItemsToGather = [new GatheredItem { ItemId = need.ItemId, ItemCount = need.Count }],
+            };
+
+    // Enemies that roam the open world are fought where they stand, not at the centre of the quest's circle.
+    internal static Vector3? AtSpawn(QuestStep fight, Vector3 near, LiveState state)
+    {
+        if (fight.EnemySpawnType != EEnemySpawnType.OverworldEnemies || state.Spawn == null)
+            return null;
+
+        List<uint> enemies = [.. fight.KillEnemyDataIds, .. fight.ComplexCombatData.Select(x => x.DataId)];
+        return state.Spawn(enemies, fight.TerritoryId, near);
+    }
+
     // The draft knows how to use a target (item, emote, fight); the game knows which target.
     internal static QuestStep WithHint(QuestStep step, QuestSequence? draft)
     {
@@ -83,6 +127,17 @@ internal static class LivePlanner
         return hinted;
     }
 
+    // Talking comes first; the quest's key item is the next thing a player would try on the same target.
+    internal static QuestStep WithItem(QuestStep step, LiveState state)
+    {
+        if (step.InteractionType != EInteractionType.Interact || !state.TryItem || state.EventItem == 0)
+            return step;
+
+        step.InteractionType = EInteractionType.UseItem;
+        step.ItemId = state.EventItem;
+        return step;
+    }
+
     internal static QuestStep Copy(QuestStep step) =>
         new(step.InteractionType, step.DataId, step.Position, step.TerritoryId)
         {
@@ -96,4 +151,24 @@ internal static class LivePlanner
             ComplexCombatData = [.. step.ComplexCombatData],
             CombatItemUse = step.CombatItemUse,
         };
+}
+
+// What the planner knows about a quest without a path at the moment it picks a step.
+internal sealed record LiveState(byte Sequence, IReadOnlyList<QuestObject>? Objects,
+    IReadOnlyList<QuestMarker> Markers, uint TerritoryId, Vector3 Player)
+{
+    // The Quest sheet's targets for this sequence whose to-do isn't ticked yet.
+    public IReadOnlyList<Objective> Objectives { get; init; } = [];
+    public QuestSequence? Draft { get; init; }
+
+    // Items to hand in that the player doesn't hold yet.
+    public IReadOnlyList<(ItemNeed Need, EItemSource Source)> Needs { get; init; } = [];
+
+    // A key item the quest offers to use; only tried once talking made no progress.
+    public uint EventItem { get; init; }
+    public bool TryItem { get; init; }
+
+    // Where an objective stands when the game shows neither it nor a marker for it.
+    public Func<uint, QuestMarker?>? Locate { get; init; }
+    public Func<IReadOnlyList<uint>, uint, Vector3, Vector3?>? Spawn { get; init; }
 }

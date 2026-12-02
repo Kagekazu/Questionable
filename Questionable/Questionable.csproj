@@ -26,6 +26,7 @@
         </PackageReference>
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" ExcludeAssets="runtime" />
         <PackageReference Include="JsonSchema.Net" Version="7.4.0" />
+        <PackageReference Include="LuminaSupplemental.Excel" Version="7.0.1" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
         <PackageReference Include="NotificationMasterAPI" Version="1.0.0.4" />
         <PackageReference Include="PunishLib" Version="2.0.0.1" />

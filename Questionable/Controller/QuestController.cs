@@ -677,6 +677,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return;
             }
 
+            if (AutomationType != EAutomationType.Manual && StartedQuest is { } started)
+                _questRegistry.Live.WatchTrade(started);
+
             if (UpdateAcceptedQuests())
                 return;
 

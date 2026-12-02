@@ -1,7 +1,11 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @Kagekazu
 
+using Dalamud.Game.ClientState.Objects.SubKinds;
+using ECommons.ExcelServices;
+using Questionable.AutoGen;
 using Questionable.AutoGen.Generation;
+using Level = Lumina.Excel.Sheets.Level;
 using QuestProgress = Questionable.Controller.QuestController.QuestProgress;
 
 namespace Questionable.Controller;
@@ -12,6 +16,10 @@ internal sealed class LiveQuests(
     Configuration configuration,
     QuestData questData,
     IQuestMarks marks,
+    QuestObjectives objectives,
+    QuestItems items,
+    EnemySpawns spawns,
+    QuestGameData gameData,
     QuestPathGeneratorFactory drafts,
     IClientState clientState,
     IObjectTable objectTable,
@@ -106,13 +114,53 @@ internal sealed class LiveQuests(
 
         QuestSequence? draft = entry.Draft?.QuestSequence.FirstOrDefault(x => x.Sequence == number);
 
-        QuestStep? step = LivePlanner.Plan(number, marks.Objects(questId.Value), marks.Markers(questId.Value),
-            clientState.TerritoryType, objectTable[0]?.Position ?? Vector3.Zero, draft);
+        // What a failed hand-over asked for comes on top of what the sheets list for the quest.
+        Job job = (Job)((objectTable[0] as IPlayerCharacter)?.ClassJob.RowId ?? 0);
+        entry.TradeNeeds = QuestItems.Missing(entry.TradeNeeds, marks.ItemCount);
+        if (entry.TradeNeeds.Where(x => items.Source(x.ItemId) == EItemSource.Unknown).ToList() is { Count: > 0 } blocked)
+        {
+            chatGui.PrintError(
+                _LF("'{0}' needs {1} handed over, and Questionable can't craft or gather that. Get it and start again.",
+                    progress.Quest.Info.Name,
+                    string.Join(", ", blocked.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Count}x {items.Name(x.ItemId)}")))),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
+            sequence.Steps.Clear();
+            progress.SetStep(0);
+            return ELivePlan.Stuck;
+        }
+
+        uint eventItem = marks.EventItem(questId.Value);
+        List<Objective> open =
+        [
+            .. objectives.For(questId.Value)
+                .Where(x => x.Sequence == number && !marks.IsTodoDone(questId.Value, x.Todo)),
+        ];
+        HashSet<uint> targets = [.. open.Select(x => x.DataId)];
+        LiveState state = new(number, marks.Objects(questId.Value), marks.Markers(questId.Value),
+            clientState.TerritoryType, objectTable[0]?.Position ?? Vector3.Zero)
+        {
+            Draft = draft,
+            Objectives = open,
+            Needs =
+            [
+                .. QuestItems.Missing([.. items.For(questId.Value, job, number, targets), .. entry.TradeNeeds],
+                        marks.ItemCount)
+                    .Select(x => (x, items.Source(x.ItemId))),
+            ],
+            EventItem = eventItem != 0 && marks.ItemCount(eventItem) > 0 ? eventItem : 0,
+            TryItem = entry.Run.Repeats >= 1,
+            Locate = Locate,
+            Spawn = spawns.Nearest,
+        };
+
+        QuestStep? step = LivePlanner.Plan(state);
         bool marked = step != null;
         if (step == null && entry.Run.EmptyPlans >= LiveRun.DraftAfter && draft?.Steps.Count > 0)
         {
             logger.LogInformation("No quest markers for {QuestId} sequence {Sequence}, trying the draft step", questId, number);
             step = LivePlanner.Copy(draft.Steps[0]);
+            if (step.Position is { } spot && LivePlanner.AtSpawn(step, spot, state) is { } spawn)
+                step.Position = spawn;
         }
 
         string progressKey = marks.Progress(questId.Value) ?? "-";
@@ -144,6 +192,40 @@ internal sealed class LiveQuests(
         return result;
     }
 
+    // TextAdvance hands over what the player holds; a request it can't fill would sit open until the run stalls.
+    internal void WatchTrade(QuestProgress progress)
+    {
+        if (Find(progress) is not { } entry)
+            return;
+
+        if (marks.Trade() is not { } trade)
+        {
+            entry.TradeSeenAt = null;
+            return;
+        }
+
+        entry.TradeSeenAt ??= DateTime.Now;
+        if (trade.CanSatisfy || trade.Items.Count == 0 || DateTime.Now - entry.TradeSeenAt < LiveRun.TradeWait)
+            return;
+
+        logger.LogInformation("{QuestId} asks for {Items}, which the player doesn't hold; closing the request",
+            progress.Quest.Id, string.Join(", ", trade.Items.Select(x => $"{x.Count}x {x.ItemId}")));
+        entry.TradeNeeds = trade.Items;
+        entry.TradeSeenAt = null;
+        marks.CancelTrade();
+    }
+
+    private QuestMarker? Locate(uint dataId)
+    {
+        Level? level = gameData.LevelsForObject(dataId)
+            .OrderBy(x => x.Territory.RowId == clientState.TerritoryType ? 0 : 1)
+            .Cast<Level?>()
+            .FirstOrDefault();
+        return level is { } found
+            ? new QuestMarker(found.RowId, dataId, found.Territory.RowId, new Vector3(found.X, found.Y, found.Z), 0)
+            : null;
+    }
+
     private Entry? Find(QuestProgress progress)
     {
         if (progress.Quest.Source != Quest.ESource.Live)
@@ -173,6 +255,8 @@ internal sealed class LiveQuests(
         public LiveRun Run { get; } = new();
         public QuestRoot? Draft { get; set; }
         public bool HasDraft { get; set; }
+        public IReadOnlyList<ItemNeed> TradeNeeds { get; set; } = [];
+        public DateTime? TradeSeenAt { get; set; }
     }
 }
 
@@ -181,6 +265,7 @@ internal sealed class LiveRun
 {
     internal static readonly TimeSpan ReplanDelay = TimeSpan.FromSeconds(2);
     internal static readonly TimeSpan Settle = TimeSpan.FromSeconds(1);
+    internal static readonly TimeSpan TradeWait = TimeSpan.FromSeconds(1.5);
     internal const int MaxRepeats = 3;
     internal const int DraftAfter = 5;
     internal const int MaxEmpty = 15;
@@ -196,13 +281,16 @@ internal sealed class LiveRun
 
     internal static bool IsSettling(DateTime stepChangedAt, DateTime now) => now - stepChangedAt < Settle;
 
-    // Targets that move (a patrolling NPC, an enemy) must still count as the same target.
+    // Targets that move (a patrolling NPC, an enemy) must still count as the same target, and so must a target
+    // that is first talked to and then tried with the quest's key item.
     internal static string Key(byte sequence, QuestStep step) =>
         step.DataId is { } dataId
-            ? string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{dataId}")
+            ? string.Create(CultureInfo.InvariantCulture, $"{sequence}:{dataId}")
             : step.KillEnemyDataIds.Count > 0
                 ? string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{string.Join(',', step.KillEnemyDataIds)}")
-                : string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{step.Position}");
+                : step.InteractionType is EInteractionType.Craft or EInteractionType.Gather
+                    ? string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{step.ItemId}:{string.Join(',', step.ItemsToGather.Select(x => x.ItemId))}")
+                    : string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{step.Position}");
 
     // The same target again, or no marker at all, while the game's progress hasn't moved means the plan does nothing.
     internal ELivePlan Record(string? target, bool marked, string progress, DateTime now)

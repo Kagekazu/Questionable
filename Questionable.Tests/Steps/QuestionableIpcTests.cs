@@ -59,7 +59,7 @@ public sealed class QuestionableIpcTests
         var registry = (QuestRegistry)RuntimeHelpers.GetUninitializedObject(typeof(QuestRegistry));
         SetField(registry, "_quests", new Dictionary<ElementId, Quest>());
         // Marker mode is off by default, so a quest without a path stays unknown.
-        SetField(registry, "_liveQuests", new LiveQuests(new Configuration(), null!, null!, null!, null!, null!, null!, null!));
+        SetField(registry, "_liveQuests", new LiveQuests(new Configuration(), null!, null!, null!, null!, null!, null!, null!, null!, null!, null!, null!));
         var ipc = (QuestionableIpc)RuntimeHelpers.GetUninitializedObject(typeof(QuestionableIpc));
         SetField(ipc, "_logger", NullLogger<QuestionableIpc>.Instance);
         SetField(ipc, "_questRegistry", registry);

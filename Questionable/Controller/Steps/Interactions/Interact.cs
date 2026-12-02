@@ -204,7 +204,8 @@ internal static class Interact
         IQuestGameState gameState,
         TaskToastClassifier toastClassifier,
         IClientState clientState,
-        IQuestMarks marks)
+        IQuestMarks marks,
+        QuestObjectives objectives)
         : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
@@ -442,7 +443,7 @@ internal static class Interact
         private bool IsAlreadyDone(IGameObject gameObject)
         {
             if (!Task.SkipIfDone || _interactionState != EInteractionState.None || _retries > 0 ||
-                Mark(gameObject.Position) is not { } mark || !LivePlanner.LooksDone(mark))
+                !(IsTodoDone() || Mark(gameObject.Position) is { } mark && LivePlanner.LooksDone(mark)))
             {
                 _doneSince = null;
                 return false;
@@ -454,6 +455,17 @@ internal static class Interact
 
             logger.LogInformation("Skipping {DataId}: the game no longer marks it for {QuestId}", Task.DataId, Quest?.Id);
             return true;
+        }
+
+        // The tick in the quest list, when this target is the only one its to-do is about.
+        private bool IsTodoDone()
+        {
+            if (Quest?.Id is not QuestId questId || gameState.GetQuestProgressInfo(questId)?.Sequence is not { } sequence)
+                return false;
+
+            IReadOnlyList<Objective> all = objectives.For(questId.Value);
+            return all.Any(x => x.Sequence == sequence && x.DataId == Task.DataId &&
+                                QuestObjectives.IsOnlyTarget(all, x) && marks.IsTodoDone(questId.Value, x.Todo));
         }
 
         // An interaction that started is not always one the game counted (a closed dialogue, a refused trade).
