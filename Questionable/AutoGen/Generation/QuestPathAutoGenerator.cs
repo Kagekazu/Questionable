@@ -136,6 +136,10 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
 
         bool objectiveIsCombat = hint != null && hint.EnemyPairs.Any(x => x.Actor == null);
 
+        // The Quest sheet names each to-do's NPC or object outright; the script is only guessed from.
+        if (sequence.Steps.Count == 0 && !objectiveIsCombat)
+            AddListenerSteps(quest, symbols, sequence, number, todoLevels);
+
         if (sequence.Steps.Count == 0 && !objectiveIsCombat && hint is { TargetSymbols.Count: > 0 })
         {
             uint? preferredTerritory = todoLevels.Count > 0 ? todoLevels[0].Territory.RowId : null;
@@ -176,6 +180,32 @@ internal sealed class QuestPathAutoGenerator(QuestGameData gameData, string auth
             return null;
 
         return sequence;
+    }
+
+    private void AddListenerSteps(Quest quest, QuestSymbols symbols, QuestSequence sequence, byte number,
+        List<Level> todoLevels)
+    {
+        uint? preferredTerritory = todoLevels.Count > 0 ? todoLevels[0].Territory.RowId : null;
+        Vector3? near = todoLevels.Count > 0 ? Position(todoLevels[0]) : null;
+
+        foreach (Objective objective in QuestObjectives.Read(quest).Where(x => x.Sequence == number))
+        {
+            uint dataId = objective.DataId;
+            if (sequence.Steps.Exists(x => x.DataId == dataId))
+                continue;
+
+            QuestStep? step = null;
+            if (ResolveLevel(symbols, string.Empty, dataId, preferredTerritory) is { } level)
+                step = new QuestStep(EInteractionType.Interact, dataId, StepPosition(level), level.Territory.RowId);
+            else if (preferredTerritory is { } territory && NearestPlacement(dataId, territory, near) is { } placement)
+                step = new QuestStep(EInteractionType.Interact, dataId, placement, territory);
+
+            if (step == null)
+                continue;
+
+            Note(step, $"auto: quest sheet target -> {Describe(dataId)}");
+            sequence.Steps.Add(step);
+        }
     }
 
     private void ApplyCombat(
