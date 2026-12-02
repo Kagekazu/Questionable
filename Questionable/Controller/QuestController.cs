@@ -736,7 +736,15 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                     $"New sequence {questToRun == StartedQuest}/{_questFunctions.GetCurrentQuestInternal(allowNewMsq: true)}");
             }
 
+            LiveQuests.AddSequence(questToRun);
             CheckQuestStep(questToRun);
+
+            // A live quest has no next step on file; look at the game's markers again once the last one is done.
+            bool idle = _taskQueue.AllTasksComplete ||
+                        _taskQueue.CurrentTaskExecutor?.CurrentTask is WaitAtEnd.StepOrSequence;
+            if (AutomationType == EAutomationType.Automatic && questToRun == StartedQuest &&
+                _questRegistry.Live.ShouldReplan(questToRun, idle))
+                ExecuteNextStep();
         }
     }
 
@@ -1526,6 +1534,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
         if (_dailies == null && TryPickPriorityQuest())
             _logger.LogInformation("Using priority quest over current quest");
+
+        if (CurrentQuest is { } live && live == StartedQuest && _questRegistry.Live.Plan(live) == ELivePlan.Stuck)
+        {
+            Stop("Quest markers made no progress");
+            return;
+        }
 
         (QuestSequence? seq, QuestStep? step, bool createTasks) = GetNextStep();
         if (CurrentQuest == null || seq == null)

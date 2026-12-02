@@ -92,6 +92,20 @@ internal sealed class DebugConfigComponent
             }
         }
 
+        bool followQuestMarkers = DrawCheckbox(_L("Follow the game's quest markers (experimental)"),
+            () => Configuration.Advanced.FollowQuestMarkers,
+            value => Configuration.Advanced.FollowQuestMarkers = value,
+            _L("Runs accepted quests that have no path by going to what the game marks for them, and lets paths skip targets the game already counted."));
+
+        if (followQuestMarkers)
+        {
+            using (ImRaii.PushIndent())
+            {
+                ImGui.TextColored(QstTheme.Accent,
+                    _L("No path means no dialogue answers, duties or special steps; stay at the keyboard."));
+            }
+        }
+
         if (!Configuration.Advanced.Debug)
             return;
 

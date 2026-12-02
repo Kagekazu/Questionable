@@ -7,7 +7,9 @@ internal sealed class Quest
         Assembly,
         ProjectDirectory,
         DownloadedBundle,
-        UserDirectory
+        UserDirectory,
+        // No path: steps come from the game's quest markers while it runs.
+        Live
     }
 
     public required ElementId Id { get; init; }

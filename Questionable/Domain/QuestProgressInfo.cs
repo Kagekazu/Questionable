@@ -52,5 +52,8 @@ internal sealed class QuestProgressInfo
     public Job ClassJob { get; }
     public string Tooltip { get; }
 
+    // Changes whenever the game counts progress on the quest.
+    public string Snapshot => $"{Sequence}:{string.Join(',', Variables)}";
+
     public override string ToString() => _asString;
 }

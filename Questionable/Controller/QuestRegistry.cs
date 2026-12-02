@@ -27,6 +27,7 @@ internal sealed class QuestRegistry : IDisposable
     private readonly QuestValidator _questValidator;
     private readonly Configuration _configuration;
     private readonly DraftQuestPathService _draftQuestPathService;
+    private readonly LiveQuests _liveQuests;
 
     private readonly ICallGateProvider<object> _reloadDataIpc;
     private readonly TerritoryData _territoryData;
@@ -41,6 +42,7 @@ internal sealed class QuestRegistry : IDisposable
         TerritoryData territoryData,
         Configuration configuration,
         DraftQuestPathService draftQuestPathService,
+        LiveQuests liveQuests,
         IFramework framework,
         IChatGui chatGui)
     {
@@ -54,6 +56,7 @@ internal sealed class QuestRegistry : IDisposable
         _chatGui = chatGui;
         _configuration = configuration;
         _draftQuestPathService = draftQuestPathService;
+        _liveQuests = liveQuests;
         _reloadDataIpc = _pluginInterface.GetIpcProvider<object>("Questionable.ReloadData");
     }
 
@@ -422,9 +425,16 @@ internal sealed class QuestRegistry : IDisposable
         return ElementId.FromString(parts[0]);
     }
 
-    public bool IsKnownQuest(ElementId questId) => _quests.ContainsKey(questId);
+    internal LiveQuests Live => _liveQuests;
 
-    public bool TryGetQuest(ElementId questId, [NotNullWhen(true)] out Quest? quest) => _quests.TryGetValue(questId, out quest);
+    // Only real paths; other plugins ask this to decide whether QST can be trusted with a quest.
+    public bool HasPath(ElementId questId) => _quests.ContainsKey(questId);
+
+    // A real path always wins; an accepted quest without one can run from quest markers.
+    public bool IsKnownQuest(ElementId questId) => _quests.ContainsKey(questId) || _liveQuests.TryGet(questId, out _);
+
+    public bool TryGetQuest(ElementId questId, [NotNullWhen(true)] out Quest? quest) =>
+        _quests.TryGetValue(questId, out quest) || _liveQuests.TryGet(questId, out quest);
 
     public List<QuestInfo> GetKnownClassJobQuests(Job classJob, bool includeRoleQuests = true)
     {

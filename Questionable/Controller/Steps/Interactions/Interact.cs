@@ -140,16 +140,26 @@ internal static class Interact
             if (sequence.Sequence == 0 && sequence.Steps.IndexOf(step) == 0)
                 yield return new WaitAtEnd.WaitDelay();
 
+            bool skipMarkerCheck = step.TargetTerritoryId != null ||
+                step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475;
+            // Without completion flags, the game's own quest markers say whether a target still counts.
+            bool watch = configuration.Advanced.FollowQuestMarkers && !skipMarkerCheck &&
+                         step.InteractionType == EInteractionType.Interact && sequence.Sequence != 0 &&
+                         quest.Id is QuestId && step.PickUpItemId == null &&
+                         !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags);
+
             yield return new Task(
                 step.DataId.Value,
                 quest,
                 step.InteractionType,
-                step.TargetTerritoryId != null ||
-                step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475,
+                skipMarkerCheck,
                 step.PickUpItemId,
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,
-                step.CompletionQuestVariablesFlags);
+                step.CompletionQuestVariablesFlags,
+                Watch: watch,
+                // The last step waits for the game to move the quest on, so it is never skipped.
+                SkipIfDone: watch && sequence.Steps[^1] != step);
         }
     }
 
@@ -163,7 +173,9 @@ internal static class Interact
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
         List<QuestWorkValue?>? CompletionFlags = null,
-        bool MovedCloser = false) : ITask
+        bool MovedCloser = false,
+        bool Watch = false,
+        bool SkipIfDone = false) : ITask
     {
         public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -189,11 +201,20 @@ internal static class Interact
         ILogger<Executor> logger,
         IQuestGameState gameState,
         TaskToastClassifier toastClassifier,
-        IClientState clientState)
+        IClientState clientState,
+        IQuestMarks marks)
         : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
+        private static readonly TimeSpan DoneAfter = TimeSpan.FromSeconds(2);
+        private static readonly TimeSpan CountedWithin = TimeSpan.FromSeconds(1.5);
+        internal const int MaxRetries = 2;
         private const float CloseRange = 2f;
+
+        private string? _startProgress;
+        private DateTime? _doneSince;
+        private DateTime? _countedBy;
+        private int _retries;
 
         private DateTime _continueAt = DateTime.MinValue;
         private DateTime? _triggeredAt;
@@ -232,6 +253,9 @@ internal static class Interact
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);
             if (gameObject == null)
                 return ETaskResult.StillRunning;
+
+            if (IsAlreadyDone(gameObject))
+                return ETaskResult.TaskComplete;
 
             if (_needsFacing)
             {
@@ -386,6 +410,9 @@ internal static class Interact
                 {
                     if (_delayedFinalCheck)
                     {
+                        if (CheckCounted() is { } recheck)
+                            return recheck;
+
                         logger.LogInformation("Interacted with {DataId}: {How}", Task.DataId,
                             _interactionState == EInteractionState.Confirmed ? "the game started the event" : "no event seen, assuming it worked");
                         return ETaskResult.TaskComplete;
@@ -398,6 +425,65 @@ internal static class Interact
             }
 
             return null;
+        }
+
+        private QuestObject? Mark(Vector3 near) =>
+            Task.Watch && Quest?.Id is QuestId questId
+                ? marks.Objects(questId.Value)?
+                    .Where(x => x.BaseId == Task.DataId)
+                    .OrderBy(x => Vector3.Distance(x.Position, near))
+                    .Cast<QuestObject?>()
+                    .FirstOrDefault()
+                : null;
+
+        // Lets a sequence resume, or run in any order, without completion flags on its steps.
+        private bool IsAlreadyDone(IGameObject gameObject)
+        {
+            if (!Task.SkipIfDone || _interactionState != EInteractionState.None || _retries > 0 ||
+                Mark(gameObject.Position) is not { } mark || !LivePlanner.LooksDone(mark))
+            {
+                _doneSince = null;
+                return false;
+            }
+
+            _doneSince ??= DateTime.Now;
+            if (DateTime.Now - _doneSince < DoneAfter)
+                return false;
+
+            logger.LogInformation("Skipping {DataId}: the game no longer marks it for {QuestId}", Task.DataId, Quest?.Id);
+            return true;
+        }
+
+        // An interaction that started is not always one the game counted (a closed dialogue, a refused trade).
+        private ETaskResult? CheckCounted()
+        {
+            if (!Task.Watch || _retries >= MaxRetries || Quest == null ||
+                gameFunctions.FindObjectByDataId(Task.DataId) is not { } gameObject)
+                return null;
+
+            if (gameFunctions.IsOccupied())
+            {
+                _countedBy = null;
+                return ETaskResult.StillRunning;
+            }
+
+            bool counted = gameState.GetQuestProgressInfo(Quest.Id)?.Snapshot != _startProgress ||
+                           Mark(gameObject.Position) is not { } mark || !LivePlanner.IsActive(mark);
+            if (counted)
+                return null;
+
+            _countedBy ??= DateTime.Now + CountedWithin;
+            if (DateTime.Now < _countedBy)
+                return ETaskResult.StillRunning;
+
+            _retries++;
+            logger.LogInformation("{DataId} is still marked for {QuestId} and its progress did not move, interacting again ({Try}/{Max})",
+                Task.DataId, Quest.Id, _retries, MaxRetries);
+            ProgressContext = null;
+            _interactionState = EInteractionState.None;
+            _delayedFinalCheck = false;
+            _countedBy = null;
+            return ETaskResult.StillRunning;
         }
 
         private ETaskResult? SwitchToAcceptJob()
@@ -536,6 +622,10 @@ internal static class Interact
         protected override bool Start()
         {
             InteractionType = Task.InteractionType;
+            _startProgress = Quest != null ? gameState.GetQuestProgressInfo(Quest.Id)?.Snapshot : null;
+            _doneSince = null;
+            _countedBy = null;
+            _retries = 0;
             _loggedAcceptableJobs = null;
             _unmountTries = 0;
             _landingTries = 0;

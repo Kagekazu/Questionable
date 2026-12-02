@@ -287,7 +287,7 @@ internal sealed class QuestionableIpc : IDisposable
     private bool HasQuestPath(string questId)
     {
         return ElementId.TryFromString(questId, out ElementId? elementId) && elementId != null &&
-               _questRegistry.IsKnownQuest(elementId);
+               _questRegistry.HasPath(elementId);
     }
 
     private bool StartDailies(List<string> societies)
