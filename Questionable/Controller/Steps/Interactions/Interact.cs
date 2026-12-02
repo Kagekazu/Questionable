@@ -143,7 +143,9 @@ internal static class Interact
             bool skipMarkerCheck = step.TargetTerritoryId != null ||
                 step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475;
             // Without completion flags, the game's own quest markers say whether a target still counts.
+            // A live quest looks at the markers again after every step, which is its own retry.
             bool watch = configuration.Advanced.FollowQuestMarkers && !skipMarkerCheck &&
+                         quest.Source != Quest.ESource.Live &&
                          step.InteractionType == EInteractionType.Interact && sequence.Sequence != 0 &&
                          quest.Id is QuestId && step.PickUpItemId == null &&
                          !QuestWorkUtils.HasCompletionFlags(step.CompletionQuestVariablesFlags);

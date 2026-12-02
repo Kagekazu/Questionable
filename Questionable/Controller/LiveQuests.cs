@@ -78,7 +78,7 @@ internal sealed class LiveQuests(
         !(progress.Sequence == 255 && entry.TurnInFixed) &&
         progress.FindSequence() is { } sequence &&
         (sequence.Steps.Count == 0 || progress.Step == QuestStepPlanner.CompletedStep) &&
-        DateTime.Now - progress.StepProgress.StartedAt >= LiveRun.Settle &&
+        !LiveRun.IsSettling(progress.StepProgress.StartedAt, DateTime.Now) &&
         entry.Run.CanReplan(DateTime.Now);
 
     internal ELivePlan Plan(QuestProgress progress)
@@ -89,6 +89,11 @@ internal sealed class LiveQuests(
         byte number = progress.Sequence;
         if (number == 0 || (number == 255 && entry.TurnInFixed))
             return ELivePlan.Planned;
+
+        // A finished step asks for the next one at once, before the game has updated its markers.
+        if (progress.Step == QuestStepPlanner.CompletedStep &&
+            LiveRun.IsSettling(progress.StepProgress.StartedAt, DateTime.Now))
+            return ELivePlan.Waiting;
 
         AddSequence(progress);
         QuestSequence sequence = progress.FindSequence()!;
@@ -111,9 +116,7 @@ internal sealed class LiveQuests(
         }
 
         string progressKey = marks.Progress(questId.Value) ?? "-";
-        string? targetKey = step == null
-            ? null
-            : string.Create(CultureInfo.InvariantCulture, $"{number}:{step.InteractionType}:{step.DataId}:{step.Position}");
+        string? targetKey = step == null ? null : LiveRun.Key(number, step);
 
         sequence.Steps.Clear();
         if (step != null)
@@ -190,6 +193,16 @@ internal sealed class LiveRun
     internal int EmptyPlans { get; private set; }
 
     internal bool CanReplan(DateTime now) => now - _plannedAt >= ReplanDelay;
+
+    internal static bool IsSettling(DateTime stepChangedAt, DateTime now) => now - stepChangedAt < Settle;
+
+    // Targets that move (a patrolling NPC, an enemy) must still count as the same target.
+    internal static string Key(byte sequence, QuestStep step) =>
+        step.DataId is { } dataId
+            ? string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{dataId}")
+            : step.KillEnemyDataIds.Count > 0
+                ? string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{string.Join(',', step.KillEnemyDataIds)}")
+                : string.Create(CultureInfo.InvariantCulture, $"{sequence}:{step.InteractionType}:{step.Position}");
 
     // The same target again, or no marker at all, while the game's progress hasn't moved means the plan does nothing.
     internal ELivePlan Record(string? target, bool marked, string progress, DateTime now)

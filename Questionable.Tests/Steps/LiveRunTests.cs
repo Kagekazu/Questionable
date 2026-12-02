@@ -1,7 +1,9 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @Kagekazu
 
+using System.Numerics;
 using Questionable.Controller;
+using Questionable.Model.Questing;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -74,6 +76,38 @@ public sealed class LiveRunTests
 
         Assert.Equal(ELivePlan.Planned, run.Record("npc", marked: true, "1:0", Start));
         Assert.Equal(0, run.Repeats);
+    }
+
+    [Fact]
+    public void MovingTarget_SameKey()
+    {
+        QuestStep here = new(EInteractionType.Interact, 100, new Vector3(1, 0, 0), 132);
+        QuestStep there = new(EInteractionType.Interact, 100, new Vector3(9, 0, 0), 132);
+        QuestStep other = new(EInteractionType.Interact, 200, new Vector3(1, 0, 0), 132);
+
+        Assert.Equal(LiveRun.Key(1, here), LiveRun.Key(1, there));
+        Assert.NotEqual(LiveRun.Key(1, here), LiveRun.Key(1, other));
+        Assert.NotEqual(LiveRun.Key(1, here), LiveRun.Key(2, here));
+    }
+
+    [Fact]
+    public void AreaSteps_KeyedByPlace()
+    {
+        QuestStep here = new(EInteractionType.WalkTo, null, new Vector3(1, 0, 0), 132);
+        QuestStep there = new(EInteractionType.WalkTo, null, new Vector3(9, 0, 0), 132);
+        QuestStep fight = new(EInteractionType.Combat, null, new Vector3(1, 0, 0), 132) { KillEnemyDataIds = [300] };
+        QuestStep fightMoved = new(EInteractionType.Combat, null, new Vector3(9, 0, 0), 132) { KillEnemyDataIds = [300] };
+
+        Assert.NotEqual(LiveRun.Key(1, here), LiveRun.Key(1, there));
+        Assert.Equal(LiveRun.Key(1, fight), LiveRun.Key(1, fightMoved));
+    }
+
+    [Fact]
+    public void FinishedStep_SettlesFirst()
+    {
+        Assert.True(LiveRun.IsSettling(Start, Start));
+        Assert.True(LiveRun.IsSettling(Start, Start + LiveRun.Settle - TimeSpan.FromMilliseconds(1)));
+        Assert.False(LiveRun.IsSettling(Start, Start + LiveRun.Settle));
     }
 
     [Fact]

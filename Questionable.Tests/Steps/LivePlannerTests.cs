@@ -56,6 +56,14 @@ public sealed class LivePlannerTests
     }
 
     [Fact]
+    public void MarkedNpc_BeatsNearerObject()
+    {
+        QuestObject crate = new(2000100, ObjectKind.EventObj, Near, Targetable: true, Marked: false);
+
+        Assert.Equal(100u, Plan([crate, Npc(100, Far)])!.DataId);
+    }
+
+    [Fact]
     public void MarkedEnemy_Fought()
     {
         QuestObject enemy = new(300, ObjectKind.BattleNpc, Near, Targetable: true, Marked: true);

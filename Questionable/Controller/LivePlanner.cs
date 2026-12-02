@@ -14,8 +14,10 @@ internal static class LivePlanner
         EInteractionType talk = sequence == 255 ? EInteractionType.CompleteQuest : EInteractionType.Interact;
 
         // Nearby objects first: they are exact, while a marker can stand for a whole area.
+        // An event object that is merely targetable can belong to another part of the quest; a marked one cannot.
         if (objects?.Where(x => x.BaseId != 0 && IsActive(x))
-                .OrderBy(x => Vector3.Distance(x.Position, player))
+                .OrderBy(x => x.Marked ? 0 : 1)
+                .ThenBy(x => Vector3.Distance(x.Position, player))
                 .Cast<QuestObject?>()
                 .FirstOrDefault() is { } target)
         {
