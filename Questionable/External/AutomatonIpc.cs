@@ -1,5 +1,4 @@
-﻿using System.Reflection;
-using Dalamud.Plugin.Ipc;
+﻿using Dalamud.Plugin.Ipc;
 using Dalamud.Plugin.Ipc.Exceptions;
 using static Questionable.External.IPCUtils;
 namespace Questionable.External;
@@ -41,7 +40,7 @@ internal sealed class AutomatonIpc : Ipc
             {
                 return false;
             }
-            catch (Exception e) when (e is IpcError or TargetInvocationException)
+            catch (IpcError e)
             {
                 if (!_loggedIpcError)
                 {
@@ -65,7 +64,7 @@ internal sealed class AutomatonIpc : Ipc
         {
             return false;
         }
-        catch (Exception e) when (e is IpcError or TargetInvocationException)
+        catch (IpcError e)
         {
             _logger.LogWarning(e, "Could not set automaton auto-snipe to {Enabled}", enabled);
             return false;
