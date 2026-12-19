@@ -1053,6 +1053,13 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             {
                 if (IsRunning)
                     return;
+                if (_classJobUtils.StoryJobToSwitchTo() is { } combatJob)
+                {
+                    // LevelRun picks by worn gear, which can still be the old job's right after the switch.
+                    _taskQueue.EnqueueAll([new SwitchClassJob.Task(combatJob), new WaitAtEnd.WaitDelay()]);
+                    return;
+                }
+
                 if (_storyCatchUp.LevelRun(_LF("'{0}' needs level {1} (you're level {2})", lockedMsq.Name, lockedMsq.Level, playerLevel),
                         playerLevel) is { } run)
                 {

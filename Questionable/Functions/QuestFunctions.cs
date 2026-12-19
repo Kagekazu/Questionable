@@ -286,7 +286,7 @@ internal sealed class QuestFunctions
             !catalog.TryGetQuest(questId, out Quest? quest) || IsQuestAcceptedOrComplete(questId))
             return null;
 
-        short playerLevel = state.CurrentLevel;
+        short playerLevel = state.StoryLevel;
         if (playerLevel == 0 || quest.Info.Level <= playerLevel || !IsReadyToAcceptQuest(questId, ignoreLevel: true))
             return null;
 
@@ -350,7 +350,7 @@ internal sealed class QuestFunctions
         if (!IsReadyToAcceptQuest(currentQuest, ignoreLevel: true))
             return (QuestReference.NoQuest(MainScenarioQuestState.Unavailable), _LF("Not ready to accept quest {0}", currentQuest.Value));
 
-        short currentLevel = state.CurrentLevel;
+        short currentLevel = state.StoryLevel;
         if (currentLevel != 0 && catalog.TryGetQuest(currentQuest, out Quest? levelQuest) &&
             levelQuest.Info.Level > currentLevel)
             return (QuestReference.NoQuest(MainScenarioQuestState.Unavailable), _L("Low level"));
@@ -744,7 +744,7 @@ internal sealed class QuestFunctions
 
         if (!ignoreLevel)
         {
-            short currentLevel = state.CurrentLevel;
+            short currentLevel = info is { IsMainScenarioQuest: true } ? state.StoryLevel : state.CurrentLevel;
             if (currentLevel != 0 && quest != null && quest.Info.Level > currentLevel)
                 return false;
         }

@@ -10,3 +10,4 @@
 - Bug fix: When Questionable runs dungeons to reach the next story quest's level, it no longer picks one you haven't unlocked, which left AutoDuty stuck in the Duty Support window. -Kage
 - Bug fix: The window now has a Start button when your level is too low for the next story quest and Questionable can level you up in dungeons. -Kage
 - Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
+- Bug fix: When you're on a crafter or gatherer, story quests now go by your combat job's level. Questionable no longer says your level is too low when your combat job is high enough, and it switches to your combat job before leveling up in dungeons. -Kage

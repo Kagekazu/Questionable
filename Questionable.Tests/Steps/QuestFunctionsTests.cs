@@ -366,6 +366,31 @@ public sealed class QuestFunctionsTests
         Assert.Equal(lockedLevel, _functions.LevelLockedMainScenario()?.Quest.Level);
     }
 
+    [Theory]
+    [InlineData(20, 50, true)]
+    [InlineData(20, 46, false)]
+    [InlineData(60, 46, false)]
+    public void StoryOnGatherer_UsesCombatLevel(int gathererLevel, int combatLevel, bool available)
+    {
+        GuideShows(4521, level: 49);
+        _state.CurrentLevel = (short)gathererLevel;
+        _state.CombatJobLevel = (short)combatLevel;
+
+        Assert.Equal(available ? new QuestId(4521) : null, _functions.GetMainScenarioQuest().Item1.CurrentQuest);
+        Assert.Equal(available, _functions.IsReadyToAcceptQuest(new QuestId(4521)));
+        Assert.Equal(available ? null : (short)combatLevel, _functions.LevelLockedMainScenario()?.PlayerLevel);
+    }
+
+    [Fact]
+    public void SideQuestOnGatherer_UsesOwnLevel()
+    {
+        _catalog.Add(TestQuestInfo.Create(1113, level: 25));
+        _state.CurrentLevel = 20;
+        _state.CombatJobLevel = 50;
+
+        Assert.False(_functions.IsReadyToAcceptQuest(new QuestId(1113)));
+    }
+
     [Fact]
     public void AcceptedClassQuest_BeforeNewMsq()
     {
