@@ -84,8 +84,8 @@ This plugin relies on other tools to function optimally.
 
 Each of the following plugins is required for specific reasons:
 
-- ### [vnavmesh](https://github.com/awgil/ffxiv_navmesh)  
-Handles in-zone navigation. It enables your character to move seamlessly from one quest objective to the next.
+- ### [MappingTheRealm](https://github.com/Knightmore/MappingTheRealm)  
+Handles all navigation. It enables your character to move seamlessly from one quest objective to the next, in any zone.
 
 - ### [LifeStream](https://github.com/NightmareXIV/Lifestream)  
 Proper fast-travel functionality within cities using Aetherytes and Aethernet Shards.

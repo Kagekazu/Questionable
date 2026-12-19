@@ -30,7 +30,7 @@ internal sealed class QuestStarter(
         if (mappingTheRealm.IsOutdated())
         {
             logger.LogWarning("Quest start {Label} blocked: MappingTheRealm is too old", label);
-            chatGui.PrintError(_L("Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again."),
+            chatGui.PrintError(_L("Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again."),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             return false;
         }

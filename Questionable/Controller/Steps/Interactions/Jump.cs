@@ -1,4 +1,6 @@
 ﻿using FFXIVClientStructs.FFXIV.Client.Game;
+using Questionable.Controller.Steps.Movement;
+using Route = System.Threading.Tasks.Task;
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class Jump
@@ -58,16 +60,18 @@ internal static class Jump
 
     internal abstract class ExecutorBase<T>
     (
-        NavmeshIpc navmesh,
+        MappingTheRealmIpc mappingTheRealm,
         IObjectTable objectTable,
-        IFramework framework,
         ICondition condition) : TaskExecutor<T>, ITaskExecutor.IStoppable
     where T : class, IJumpTask
     {
-        private DateTime _startedAt = DateTime.MaxValue;
+        private DateTime _startedAt;
+        private Route? _run;
+        private DateTime? _movingSince;
+        private bool _jumped;
         private bool _ended;
 
-        protected NavmeshIpc Navmesh => navmesh;
+        protected MappingTheRealmIpc MappingTheRealm => mappingTheRealm;
         protected ICondition Condition => condition;
         protected Vector3? Here => objectTable[0]?.Position;
 
@@ -77,33 +81,58 @@ internal static class Jump
             if ((objectTable[0]!.Position - Task.Destination.Position).Length() <= stopDistance)
                 return false;
 
-            // MappingTheRealm can't jump.
-            if (!navmesh.MoveStraight(Task.Destination.Position))
-                throw new TaskException(_LE("vnavmesh couldn't start the run-up for the jump"));
             _startedAt = DateTime.Now;
-            framework.RunOnTick(() =>
-                {
-                    // A late jump carries the player off a ledge they already reached (3288).
-                    if (_ended)
-                        return;
-
-                    unsafe
-                    {
-                        ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2);
-                    }
-                },
-                TimeSpan.FromSeconds(Task.Destination.DelaySeconds ?? 0.5f));
+            _run = null;
+            _movingSince = null;
+            _jumped = false;
+            _ended = false;
             return true;
         }
+
+        // MappingTheRealm starts moving a moment after the call; a jump timed from the call comes too early.
+        protected DateTime? MovingSince()
+        {
+            if (_run == null)
+            {
+                if (Travel.Executor.WaitsForOldRoute(mappingTheRealm.GetPathing() == true, DateTime.Now - _startedAt))
+                    return null;
+                _run = mappingTheRealm.MoveStraight(Task.Destination.Position);
+            }
+
+            if (_movingSince == null)
+            {
+                if (_run.IsFaulted)
+                    throw new TaskException(_LE("MappingTheRealm couldn't start the run-up for the jump: {0}",
+                        _run.Exception!.GetBaseException().Message));
+                if (_run.IsCompleted || mappingTheRealm.GetMoving() == true)
+                    _movingSince = DateTime.Now;
+            }
+
+            return _movingSince;
+        }
+
+        protected static unsafe bool UseJump() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2);
 
         public override ETaskResult Update()
         {
             if (!_ended)
             {
-                if (Here is { } here && (here - Task.Destination.Position).Length() <= Task.Destination.CalculateStopDistance())
-                    navmesh.Stop();
-                else if (navmesh.GetPathRunning() == true || _startedAt.AddSeconds(1) >= DateTime.Now)
+                if (MovingSince() is not { } movingSince)
                     return ETaskResult.StillRunning;
+
+                // A late jump carries the player off a ledge they already reached (3288).
+                if (Here is { } here && (here - Task.Destination.Position).Length() <= Task.Destination.CalculateStopDistance())
+                    mappingTheRealm.Stop();
+                else if (_run is { IsCompleted: false } || movingSince.AddSeconds(1) >= DateTime.Now)
+                {
+                    if (!_jumped && DateTime.Now >= movingSince.AddSeconds(Task.Destination.DelaySeconds ?? 0.5f))
+                    {
+                        _jumped = true;
+                        UseJump();
+                    }
+
+                    return ETaskResult.StillRunning;
+                }
 
                 _ended = true;
             }
@@ -117,7 +146,7 @@ internal static class Jump
         public void StopNow()
         {
             _ended = true;
-            navmesh.Stop();
+            mappingTheRealm.Stop();
         }
 
         public override bool ShouldInterruptOnDamage() => true;
@@ -125,10 +154,9 @@ internal static class Jump
 
     internal sealed class SingleExecutor
     (
-        NavmeshIpc navmesh,
+        MappingTheRealmIpc mappingTheRealm,
         IObjectTable objectTable,
-        IFramework framework,
-        ICondition condition) : ExecutorBase<SingleTask>(navmesh, objectTable, framework, condition)
+        ICondition condition) : ExecutorBase<SingleTask>(mappingTheRealm, objectTable, condition)
     {
         private const int MaxRedos = 3;
         private static int _misses;
@@ -159,24 +187,28 @@ internal static class Jump
 
     internal sealed class RepeatedExecutor
     (
-        NavmeshIpc navmesh,
+        MappingTheRealmIpc mappingTheRealm,
         IObjectTable objectTable,
-        IFramework framework,
         ICondition condition)
-        : ExecutorBase<RepeatedTask>(navmesh, objectTable, framework, condition)
+        : ExecutorBase<RepeatedTask>(mappingTheRealm, objectTable, condition)
     {
         private readonly IObjectTable _objectTable = objectTable;
         private int _attempts;
-        private DateTime _continueAt = DateTime.MinValue;
+        private DateTime? _continueAt;
 
         protected override bool Start()
         {
-            _continueAt = DateTime.Now + TimeSpan.FromSeconds(2 * (Task.Destination.DelaySeconds ?? 0.5f));
+            _continueAt = null;
             return base.Start();
         }
 
         public override ETaskResult Update()
         {
+            if (MovingSince() is not { } movingSince)
+                return ETaskResult.StillRunning;
+
+            TimeSpan delay = TimeSpan.FromSeconds(Task.Destination.DelaySeconds ?? 0.5f);
+            _continueAt ??= movingSince + delay;
             if (DateTime.Now < _continueAt || Condition[ConditionFlag.Jumping])
                 return ETaskResult.StillRunning;
 
@@ -186,20 +218,17 @@ internal static class Jump
             if ((player.Position - Task.Destination.Position).Length() <= stopDistance ||
                 player.Position.Y >= Task.Destination.Position.Y - 0.5f)
             {
-                Navmesh.Stop();
+                MappingTheRealm.Stop();
                 return ETaskResult.TaskComplete;
             }
 
-            unsafe
-            {
-                if (ActionManager.Instance()->UseAction(ActionType.GeneralAction, 2))
-                    ++_attempts;
-            }
+            if (UseJump())
+                ++_attempts;
 
             if (_attempts >= 50)
                 throw new TaskException(_LE("Tried to jump too many times, didn't reach the target"));
 
-            _continueAt = DateTime.Now + TimeSpan.FromSeconds(Task.Destination.DelaySeconds ?? 0.5f);
+            _continueAt = DateTime.Now + delay;
             return ETaskResult.StillRunning;
         }
     }

@@ -74,12 +74,6 @@ internal sealed class PluginConfigComponent
 
     private static readonly IReadOnlyList<PluginInfo> RequiredPlugins =
     [
-        new("vnavmesh",
-            "vnavmesh",
-            _L("Navigation mesh MappingTheRealm walks on"),
-            new("https://github.com/awgil/ffxiv_navmesh/"),
-            new("https://puni.sh/api/repository/veyn"),
-            "/vnav"),
         new("MappingTheRealm",
             "MappingTheRealm",
             _L("Moving to quest objectives, in any zone"),
@@ -273,16 +267,6 @@ internal sealed class PluginConfigComponent
         using ImRaii.IdDisposable id = ImRaii.PushId("plugin_" + plugin.DisplayName);
         IExposedPlugin? installedPlugin = FindInstalledPlugin(plugin, requireLoaded: false);
         bool isLoaded = installedPlugin is { IsLoaded: true };
-        if (installedPlugin != null && installedPlugin.InternalName.Equals("vnavmesh", StringComparison.Ordinal) &&
-            installedPlugin.Manifest.Author.Contains("AtmoOmen", StringComparison.Ordinal))
-            plugin = new(
-                plugin.DisplayName,
-                plugin.InternalName,
-                plugin.Details,
-                new("https://github.com/AtmoOmen/ffxiv_navmesh-cn"),
-                new("https://gh.atmoomen.top/DalamudPlugins/main/pluginmaster.json"),
-                plugin.ConfigCommand
-            );
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();

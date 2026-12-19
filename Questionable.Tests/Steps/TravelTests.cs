@@ -97,14 +97,14 @@ public sealed class TravelTests
 
     [Theory]
     [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]
-    [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
+    [InlineData("local navigation stopped following the path at <25.2, 1.0, 0.4>", false)]
     public void UnindexedTarget_UsesPosition(string message, bool expected) =>
         Assert.Equal(expected, Travel.Executor.IsUnindexed(message));
 
     [Theory]
     [InlineData("No MappingTheRealm route was found to T205 (Lotus Stand) <4.899, -1.929, -0.17>.", true)]
     [InlineData("Move to ExitRange: no. No alternative route was found to T759 (The Doman Enclave) <-0.949, -0, 7.232>.", true)]
-    [InlineData("vnavmesh stopped following the path at <25.2, 1.0, 0.4>", false)]
+    [InlineData("local navigation stopped following the path at <25.2, 1.0, 0.4>", false)]
     public void PartialRoute_OnlyWithoutFullRoute(string message, bool expected) =>
         Assert.Equal(expected, Travel.Executor.IsNoRoute(message));
 
@@ -149,8 +149,8 @@ public sealed class TravelTests
     [InlineData(false, false, true)]
     [InlineData(true, false, false)]
     [InlineData(false, true, false)]
-    public void Fight_InterruptsOnlyBeforeRoute(bool started, bool vnav, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.BeforeRoute(started, vnav));
+    public void Fight_InterruptsOnlyBeforeRoute(bool started, bool following, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.BeforeRoute(started, following));
 
     [Theory]
     [InlineData(true, true, false, true)]
@@ -265,13 +265,4 @@ public sealed class TravelTests
     [InlineData(true, false, false)]
     public void Carrying_WalksInStepZone(bool inStepZone, bool mountBlocked, bool expected) =>
         Assert.Equal(expected, Travel.Executor.WalksCarrying(inStepZone, mountBlocked));
-
-    [Theory]
-    [InlineData(true, true, 14f, true)]
-    [InlineData(true, true, 300f, false)]
-    [InlineData(true, true, null, false)]
-    [InlineData(true, false, 14f, false)]
-    [InlineData(false, true, 14f, false)]
-    public void NoRouteNearby_IsVnavmesh(bool noRoute, bool inTargetZone, float? left, bool vnavmesh) =>
-        Assert.Equal(vnavmesh ? EErrorKind.Vnavmesh : null, Travel.Executor.NoRouteKind(noRoute, inTargetZone, left));
 }

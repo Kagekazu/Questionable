@@ -7,6 +7,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("ApiVersion")] private readonly Func<int> _apiVersion = null!;
+    [EzIPC("IsReady")] private readonly Func<bool> _isReady = null!;
+    [EzIPC("GetMeshStatus")] private readonly Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> _getMeshStatus = null!;
+    [EzIPC("IsMoving")] private readonly Func<bool> _isMoving = null!;
+    [EzIPC("IsPathfinding")] private readonly Func<bool> _isPathfinding = null!;
+    [EzIPC("MoveTo")] private readonly Func<Vector3, bool, Task> _moveTo = null!;
+    [EzIPC("MoveAlongPath")] private readonly Func<Vector3[], bool, Task> _moveAlongPath = null!;
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
     [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
@@ -20,7 +26,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     internal const uint OwnMount = 0;
     internal const uint RouletteMount = uint.MaxValue;
-    private const int MinApiVersion = 8;
 
     private readonly Configuration _configuration;
 
@@ -32,16 +37,26 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     }
 
     public override string InternalName => "MappingTheRealm";
-    public override bool IsReady() => GetApiVersion() >= MinApiVersion;
-    public bool IsOutdated() => IsTooOld(GetApiVersion());
+    // MappingTheRealm's own answer is false in loading screens; only builds that replace vnavmesh answer at all.
+    public override bool IsReady() => GetReady() != null;
+    public bool IsOutdated() => IsTooOld(GetApiVersion(), GetReady());
 
-    internal static bool IsTooOld(int? apiVersion) => apiVersion < MinApiVersion;
+    // ApiVersion went from 10 back to 1 with MappingTheRealm 1.2.3.4.
+    internal static bool IsTooOld(int? apiVersion, bool? ready) => apiVersion != null && ready == null;
 
     private int? GetApiVersion() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null);
+    private bool? GetReady() => IpcInvoke.SafeFunc<bool?>(() => _isReady(), null);
 
     public string LastCall { get; private set; } = "";
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
+    public bool? GetMoving() => IpcInvoke.SafeFunc<bool?>(() => _isMoving(), null);
+    public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
+
+    public bool IsMeshBuilding() => IpcInvoke.SafeFunc(() => _getMeshStatus() is { IsBuilding: true, GroundReady: false }, false);
+
+    public Task WalkTo(Vector3 destination) => Track(() => _moveTo(destination, false));
+    public Task MoveStraight(Vector3 destination) => Track(() => _moveAlongPath([destination], false));
 
     // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
     // A society's quest mount must not be swapped for the travel mount.

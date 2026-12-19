@@ -2964,12 +2964,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
-    <Key>vnavmesh is not available. Please install it first.</Key>
-    <Value lang="en">vnavmesh is not available. Please install it first.</Value>
-    <Value lang="ja-jp">vnavmeshが利用できません。先にインストールしてください。</Value>
-    <Value lang="zh-cn">vnavmesh 不可用。请先安装它。</Value>
-    <Value lang="zh-tw">vnavmesh 不可用。請先安裝它。</Value>
-    <Value lang="ko">vnavmesh를 사용할 수 없습니다. 먼저 설치하십시오.</Value>
+    <Key>MappingTheRealm is not available. Please install it first.</Key>
+    <Value lang="en">MappingTheRealm is not available. Please install it first.</Value>
+    <Value lang="ja-jp">MappingTheRealmが利用できません。先にインストールしてください。</Value>
+    <Value lang="zh-cn">MappingTheRealm 不可用。请先安装它。</Value>
+    <Value lang="zh-tw">MappingTheRealm 不可用。請先安裝它。</Value>
+    <Value lang="ko">MappingTheRealm를 사용할 수 없습니다. 먼저 설치하십시오.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
@@ -7138,15 +7138,6 @@
     <Value lang="zh-cn">在任意区域移动至任务目标</Value>
     <Value lang="zh-tw">在任意區域移動至任務目標</Value>
     <Value lang="ko">어느 지역에서든 퀘스트 목표로 이동</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Navigation mesh MappingTheRealm walks on</Key>
-    <Value lang="en">Navigation mesh MappingTheRealm walks on</Value>
-    <Value lang="ja-jp">MappingTheRealmの移動用ナビメッシュ</Value>
-    <Value lang="zh-cn">MappingTheRealm 行走使用的导航网格</Value>
-    <Value lang="zh-tw">MappingTheRealm 行走使用的導航網格</Value>
-    <Value lang="ko">MappingTheRealm이 걷는 내비게이션 메시</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -11938,12 +11929,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
-    <Key>Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again.</Key>
-    <Value lang="en">Your MappingTheRealm is too old. Update it to 1.0.0.20 or newer in the plugin installer, then start Questionable again.</Value>
-    <Value lang="ja-jp">MappingTheRealmが古すぎます。プラグインインストーラーで1.0.0.20以降に更新してから、Questionableを再開してください。</Value>
-    <Value lang="zh-cn">你的 MappingTheRealm 版本过旧。请在插件安装器中更新到 1.0.0.20 或更高版本，然后重新启动 Questionable。</Value>
-    <Value lang="zh-tw">你的 MappingTheRealm 版本過舊。請在外掛安裝器中更新到 1.0.0.20 或更新版本，然後重新啟動 Questionable。</Value>
-    <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 1.0.0.20 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
+    <Key>Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again.</Key>
+    <Value lang="en">Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again.</Value>
+    <Value lang="ja-jp">MappingTheRealmが古すぎます。プラグインインストーラーで1.2.3.4以降に更新してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">你的 MappingTheRealm 版本过旧。请在插件安装器中更新到 1.2.3.4 或更高版本，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">你的 MappingTheRealm 版本過舊。請在外掛安裝器中更新到 1.2.3.4 或更新版本，然後重新啟動 Questionable。</Value>
+    <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 1.2.3.4 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CombatController.cs -->
@@ -12623,12 +12614,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Jump.cs -->
-    <Key>vnavmesh couldn't start the run-up for the jump</Key>
-    <Value lang="en">vnavmesh couldn't start the run-up for the jump</Value>
-    <Value lang="ja-jp">vnavmeshがジャンプの助走を開始できませんでした</Value>
-    <Value lang="zh-cn">vnavmesh 无法开始跳跃前的助跑</Value>
-    <Value lang="zh-tw">vnavmesh 無法開始跳躍前的助跑</Value>
-    <Value lang="ko">vnavmesh가 점프 도움닫기를 시작하지 못했습니다</Value>
+    <Key>MappingTheRealm couldn't start the run-up for the jump: {0}</Key>
+    <Value lang="en">MappingTheRealm couldn't start the run-up for the jump: {0}</Value>
+    <Value lang="ja-jp">MappingTheRealmがジャンプの助走を開始できませんでした: {0}</Value>
+    <Value lang="zh-cn">MappingTheRealm 无法开始跳跃前的助跑：{0}</Value>
+    <Value lang="zh-tw">MappingTheRealm 無法開始跳躍前的助跑：{0}</Value>
+    <Value lang="ko">MappingTheRealm가 점프 도움닫기를 시작하지 못했습니다: {0}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Jump.cs -->
@@ -12749,12 +12740,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>vnavmesh couldn't find a path on foot</Key>
-    <Value lang="en">vnavmesh couldn't find a path on foot</Value>
-    <Value lang="ja-jp">vnavmeshが徒歩の経路を見つけられませんでした</Value>
-    <Value lang="zh-cn">vnavmesh 找不到步行路线</Value>
-    <Value lang="zh-tw">vnavmesh 找不到步行路線</Value>
-    <Value lang="ko">vnavmesh가 걸어서 갈 경로를 찾지 못했습니다</Value>
+    <Key>MappingTheRealm couldn't walk behind the NPC: {0}</Key>
+    <Value lang="en">MappingTheRealm couldn't walk behind the NPC: {0}</Value>
+    <Value lang="ja-jp">MappingTheRealmがNPCの後ろを歩けませんでした: {0}</Value>
+    <Value lang="zh-cn">MappingTheRealm 无法跟在 NPC 身后行走：{0}</Value>
+    <Value lang="zh-tw">MappingTheRealm 無法跟在 NPC 身後行走：{0}</Value>
+    <Value lang="ko">MappingTheRealm이 NPC를 뒤따라 걷지 못했습니다: {0}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
