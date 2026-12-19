@@ -1,2 +1,3 @@
 - Change: Questionable now needs MappingTheRealm 1.2.3.4 or newer for all movement. vnavmesh is no longer needed. -Kage
+- Removed: Questionable's own detours around travel problems, such as walking the last bit straight and trying a failed route again. When MappingTheRealm can't reach something, Questionable now stops and tells you why. -Kage
 - Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage

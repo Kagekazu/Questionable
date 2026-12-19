@@ -6,7 +6,6 @@ using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
-using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
@@ -169,8 +168,7 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        List<QuestWorkValue?>? CompletionFlags = null,
-        bool MovedCloser = false) : ITask
+        List<QuestWorkValue?>? CompletionFlags = null) : ITask
     {
         public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
@@ -195,12 +193,10 @@ internal static class Interact
         ILogger<Executor> logger,
         IQuestGameState gameState,
         TaskToastClassifier toastClassifier,
-        IClientState clientState,
         IDataManager dataManager)
-        : TaskExecutor<Task>, IConditionChangeAware, IToastAware, IExtraTaskCreator
+        : TaskExecutor<Task>, IConditionChangeAware, IToastAware
     {
         private static readonly TimeSpan RefusalWindow = TimeSpan.FromSeconds(2);
-        private const float CloseRange = 2f;
         private const int MaxBusyTries = 15;
 
         private DateTime _continueAt = DateTime.MinValue;
@@ -229,11 +225,8 @@ internal static class Interact
             if (_bagsFull)
                 throw new NeedsPlayerException(_LE("Your inventory is full, so the game cancelled the quest event. Make room, then start Questionable again."));
 
-            // MappingTheRealm can stop at the edge of the game's range.
             if (_tooFar)
-                return Task.MovedCloser
-                    ? throw new TaskException(_LE("Still too far away to interact with {0}, even after moving within {1} yalms", Task.DataId, CloseRange))
-                    : ETaskResult.CreateNewTasks;
+                throw new TaskException(_LE("Too far away to interact with {0}", Task.DataId));
 
             if (_refused != null)
                 throw new TaskException(_LE("The game kept refusing to interact with {0}: {1}", Task.DataId, _refused));
@@ -541,10 +534,7 @@ internal static class Interact
                 return false;
 
             if (toastClassifier.IsTooFarAway(message.TextValue))
-            {
-                logger.LogInformation("Too far away to interact with {DataId}, travelling to it again", Task.DataId);
                 _tooFar = true;
-            }
             // A refused interaction still reports success, so it passed for done (2902).
             else if (toastClassifier.IsBusy(message.TextValue))
             {
@@ -563,13 +553,6 @@ internal static class Interact
             _delayedFinalCheck = false;
             return false;
         }
-
-        public IEnumerable<ITask> CreateExtraTasks() =>
-        [
-            new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId)?.Position, Task.DataId,
-                CloseRange),
-            Task with { MovedCloser = true },
-        ];
 
         internal static bool IsRefusal(bool triggered, DateTime? triggeredAt, DateTime now) =>
             triggered && triggeredAt is { } at && now - at <= RefusalWindow;

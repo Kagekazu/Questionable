@@ -15,7 +15,7 @@ public sealed class ErrorKindsTests
     [InlineData("MappingTheRealm couldn't reach Azys Lla (402): Step 1/1 (Moving, T402 -> T402): local navigation stopped following the path at <353,03815. 28,534077. 529,6349>, 298,27 yalms from the move target <573,447. 13,07. 329,272>.", "MappingTheRealm")]
     [InlineData("MappingTheRealm couldn't reach X: Step 1/3 (Moving, T212 -> T212): local navigation stopped following the path at <25.2, 1.0, 0.4>, 0.19 yalms from the move target <25.1, 1.0, 0.4>. Live target 2001716 was untargetable.", "MappingTheRealm")]
     [InlineData("MappingTheRealm couldn't reach X: An infinite loop occurred during the pathfind operation. (from=1 / <1, 1, 1>)", "MappingTheRealm")]
-    [InlineData("Still too far away to interact with 1006438", "Step")]
+    [InlineData("Too far away to interact with 1006438", "Step")]
     [InlineData("Crafting from an Artisan quest list requires a normal quest ID", "Step")]
     public void Message_PicksPluginKind(string message, string kind) =>
         Assert.Equal(kind, ErrorKinds.FromMessage(message).ToString());

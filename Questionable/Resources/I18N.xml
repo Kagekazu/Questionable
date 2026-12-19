@@ -12587,12 +12587,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
-    <Key>Still too far away to interact with {0}, even after moving within {1} yalms</Key>
-    <Value lang="en">Still too far away to interact with {0}, even after moving within {1} yalms</Value>
-    <Value lang="ja-jp">{1}ヤルム以内に近づいても、まだ{0}と対話するには遠すぎます</Value>
-    <Value lang="zh-cn">即使移动到 {1} 米以内，仍然离 {0} 太远而无法交互</Value>
-    <Value lang="zh-tw">即使移動到 {1} 米以內，仍然離 {0} 太遠而無法互動</Value>
-    <Value lang="ko">{1}일름 이내로 이동했는데도 {0}과(와) 상호작용하기에는 너무 멉니다</Value>
+    <Key>Too far away to interact with {0}</Key>
+    <Value lang="en">Too far away to interact with {0}</Value>
+    <Value lang="ja-jp">{0}に話しかけるには遠すぎます</Value>
+    <Value lang="zh-cn">距离过远，无法与 {0} 交互</Value>
+    <Value lang="zh-tw">距離過遠，無法與 {0} 互動</Value>
+    <Value lang="ko">{0}와(과) 상호작용하기에는 너무 멉니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
@@ -12749,15 +12749,6 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>walking straight to the target didn't get there.</Key>
-    <Value lang="en">walking straight to the target didn't get there.</Value>
-    <Value lang="ja-jp">目標までまっすぐ歩いても到達できませんでした。</Value>
-    <Value lang="zh-cn">直接走向目标也没能到达。</Value>
-    <Value lang="zh-tw">直接走向目標也沒能到達。</Value>
-    <Value lang="ko">목표로 곧장 걸어가도 도착하지 못했습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
     <Key>The route was cancelled in MappingTheRealm. Press Start to carry on.</Key>
     <Value lang="en">The route was cancelled in MappingTheRealm. Press Start to carry on.</Value>
     <Value lang="ja-jp">MappingTheRealmでルートがキャンセルされました。続けるには「開始」を押してください。</Value>
@@ -12767,30 +12758,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>the route stopped short of the target.</Key>
-    <Value lang="en">the route stopped short of the target.</Value>
-    <Value lang="ja-jp">ルートが目標の手前で止まりました。</Value>
-    <Value lang="zh-cn">路线在目标前停止了。</Value>
-    <Value lang="zh-tw">路線在目標前停止了。</Value>
-    <Value lang="ko">경로가 목표에 못 미쳐 멈췄습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
     <Key>MappingTheRealm couldn't reach {0} ({1}): {2}</Key>
     <Value lang="en">MappingTheRealm couldn't reach {0} ({1}): {2}</Value>
     <Value lang="ja-jp">MappingTheRealmが{0}（{1}）に到達できませんでした：{2}</Value>
     <Value lang="zh-cn">MappingTheRealm 无法到达 {0}（{1}）：{2}</Value>
     <Value lang="zh-tw">MappingTheRealm 無法到達 {0}（{1}）：{2}</Value>
     <Value lang="ko">MappingTheRealm이 {0}({1})에 도달하지 못했습니다: {2}</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Movement/Travel.cs -->
-    <Key>MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}</Key>
-    <Value lang="en">MappingTheRealm couldn't reach {0} ({1}): {2} Full route: {3}</Value>
-    <Value lang="ja-jp">MappingTheRealmが{0}（{1}）に到達できませんでした：{2} 全ルート：{3}</Value>
-    <Value lang="zh-cn">MappingTheRealm 无法到达 {0}（{1}）：{2} 完整路线：{3}</Value>
-    <Value lang="zh-tw">MappingTheRealm 無法到達 {0}（{1}）：{2} 完整路線：{3}</Value>
-    <Value lang="ko">MappingTheRealm이 {0}({1})에 도달하지 못했습니다: {2} 전체 경로: {3}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/NeedsPlayerException.cs -->
