@@ -96,19 +96,16 @@ The following plugins enable extra functionality in Questionable.
 
 ### Combat Automation
 
-For rotation/combat automation, select one of these plugins. Questionable recommends and actively works with the developers of Boss Mod (VBM) and Wrath Combo to ensure the best experience for users of this plugin, but other options are supported.
+For rotation/combat automation, select one of these plugins. Questionable recommends and actively works with the developers of Boss Mod (VBM) and Wrath Combo to ensure the best experience for users of this plugin.
 
 - ### [Boss Mod (VBM)](https://github.com/awgil/ffxiv_bossmod)
 A plugin that provides boss fight radar, auto-rotation, cooldown planning, and AI. All of its modules can be toggled individually.
 
 > [!WARNING]
-> Forks of Boss Mod, such as BossMod Reborn, are not supported by Questionable, and will likely lead to issues.
+> Forks of Boss Mod are not supported. Questionable won't start while BossMod Reborn is loaded.
 
 - ### [Wrath Combo](https://github.com/PunishXIV/WrathCombo)
 Wrath Combo is a heavily enhanced version of the XIVCombo plugin, offering highly customisable features and options to allow users to have their rotations be as complex or simple as possible, even to the point of a single button; for PvE, PvP, and more.
-
-- ### [Rotation Solver Reborn](https://github.com/FFXIV-CombatReborn/RotationSolverReborn)
-RotationSolverReborn is a community-made fork of the original RotationSolver plugin for Final Fantasy XIV. This tool is designed to enhance your gameplay experience by performing your rotation as optimally as possible, including heals, interrupts, mitigations, and MP management.
 
 ### Other Features
 

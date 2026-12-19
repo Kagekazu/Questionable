@@ -32,7 +32,7 @@ internal sealed class QuickAccessComponent
     private static readonly HashSet<string> ReportedPlugins = new(StringComparer.Ordinal)
     {
         "Artisan", "AutoDuty", "AutoRetainer", "Automaton", "BossMod", "BossModReborn", "GatherChill", "Knightshopper", "Lifestream",
-        "MappingTheRealm", "Mogmail", "MogVault", "PandorasBox", "RotationSolver", "SelectString", "Stylist", "TextAdvance", "vnavmesh", "vsatisfy", "WahTools",
+        "MappingTheRealm", "Mogmail", "MogVault", "PandorasBox", "SelectString", "Stylist", "TextAdvance", "vnavmesh", "vsatisfy", "WahTools",
         "WigglyQuest", "WrathCombo", "YesAlready",
     };
 
@@ -199,7 +199,7 @@ internal sealed class QuickAccessComponent
     private static readonly string[] LoggedPlugins = ["Questionable", "MappingTheRealm"];
 
     private static readonly string[] HelperPlugins =
-        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "RotationSolver", "vnavmesh", "WahTools", "WrathCombo"];
+        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "vnavmesh", "WahTools", "WrathCombo"];
 
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 

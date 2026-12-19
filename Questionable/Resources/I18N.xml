@@ -7182,12 +7182,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing.</Key>
-    <Value lang="en">Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing.</Value>
-    <Value lang="ja-jp">QuestionableはBoss Modで開発・テストしています。Wrath ComboとRotation Solver Rebornは互換性とテスト用です。</Value>
-    <Value lang="zh-cn">Questionable 使用 Boss Mod 开发和测试。Wrath Combo 和 Rotation Solver Reborn 用于兼容和测试。</Value>
-    <Value lang="zh-tw">Questionable 使用 Boss Mod 開發和測試。Wrath Combo 和 Rotation Solver Reborn 用於相容和測試。</Value>
-    <Value lang="ko">Questionable은 Boss Mod로 만들고 테스트합니다. Wrath Combo와 Rotation Solver Reborn은 호환과 테스트를 위해 있습니다.</Value>
+    <Key>Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing.</Key>
+    <Value lang="en">Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing.</Value>
+    <Value lang="ja-jp">QuestionableはBoss Modで開発・テストしています。Wrath Comboは互換性とテスト用です。</Value>
+    <Value lang="zh-cn">Questionable 使用 Boss Mod 开发和测试。Wrath Combo 用于兼容和测试。</Value>
+    <Value lang="zh-tw">Questionable 使用 Boss Mod 開發和測試。Wrath Combo 用於相容和測試。</Value>
+    <Value lang="ko">Questionable은 Boss Mod로 만들고 테스트합니다. Wrath Combo는 호환과 테스트를 위해 있습니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -10654,15 +10654,6 @@
     <Value lang="ko">여기서 시뮬레이션을 시작합니다. 실행하려면 Questionable 창에서 재생을 누르세요.</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
-    <Key>Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
-    <Value lang="en">Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
-    <Value lang="ja-jp">Questionableの実行中はBoss Mod Rebornをオフにします。Questionableが停止すると元に戻ります。</Value>
-    <Value lang="zh-cn">Questionable 运行时会关闭 Boss Mod Reborn，停止后会重新开启。</Value>
-    <Value lang="zh-tw">Questionable 執行時會關閉 Boss Mod Reborn，停止後會重新開啟。</Value>
-    <Value lang="ko">Questionable이 실행되는 동안 Boss Mod Reborn을 끄고, 멈추면 다시 켭니다.</Value>
-  </Entry>
-  <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Stop at duties without Duty Support</Key>
     <Value lang="en">Stop at duties without Duty Support</Value>
@@ -11937,6 +11928,14 @@
     <Value lang="ko">MappingTheRealm 버전이 너무 오래되었습니다. 플러그인 설치 관리자에서 1.2.3.4 이상으로 업데이트한 뒤 Questionable을 다시 시작하세요.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
+    <Key>Rotation Solver Reborn no longer works with Questionable, so your combat plugin is now Boss Mod. You can pick another one on the Basics page.</Key>
+    <Value lang="en">Rotation Solver Reborn no longer works with Questionable, so your combat plugin is now Boss Mod. You can pick another one on the Basics page.</Value>
+    <Value lang="ja-jp">Rotation Solver RebornはQuestionableで使えなくなったため、戦闘プラグインをBoss Modに変更しました。基本ページで別のものを選べます。</Value>
+    <Value lang="zh-cn">Rotation Solver Reborn 已无法与 Questionable 一起使用，因此你的战斗插件已改为 Boss Mod。你可以在基础页面选择其他插件。</Value>
+    <Value lang="zh-tw">Rotation Solver Reborn 已無法與 Questionable 一起使用，因此你的戰鬥外掛已改為 Boss Mod。你可以在基本頁面選擇其他外掛。</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/CombatController.cs -->
     <Key>This step is a fight, but you're on a crafter or gatherer. Switch to a combat job, then press Start.</Key>
     <Value lang="en">This step is a fight, but you're on a crafter or gatherer. Switch to a combat job, then press Start.</Value>
@@ -12504,11 +12503,6 @@
     <Value lang="zh-cn">兵装库已满，游戏无法更换装备。请腾出空间后重新启动 Questionable。</Value>
     <Value lang="zh-tw">兵裝庫已滿，遊戲無法更換裝備。請騰出空間後重新啟動 Questionable。</Value>
     <Value lang="ko">병기고가 가득 차서 게임이 장비를 바꾸지 못합니다. 공간을 비운 뒤 Questionable을 다시 시작하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
-    <Key>Boss Mod Reborn does not have every solo duty supported, do not report anything not working.</Key>
-    <Value lang="en">Boss Mod Reborn does not have every solo duty supported, do not report anything not working.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Purchase.cs -->
@@ -13795,12 +13789,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/BossModIpc.cs -->
-    <Key>Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.</Key>
-    <Value lang="en">Boss Mod Reborn is loaded and answers Boss Mod's calls. Disable Boss Mod Reborn and use Boss Mod.</Value>
-    <Value lang="ja-jp">Boss Mod Rebornが読み込まれていて、Boss Mod宛ての呼び出しに応答しています。Boss Mod Rebornを無効にしてBoss Modを使ってください。</Value>
-    <Value lang="zh-cn">已加载 Boss Mod Reborn，并且它在响应 Boss Mod 的调用。请禁用 Boss Mod Reborn 并使用 Boss Mod。</Value>
-    <Value lang="zh-tw">已載入 Boss Mod Reborn，並且它在回應 Boss Mod 的呼叫。請停用 Boss Mod Reborn 並使用 Boss Mod。</Value>
-    <Value lang="ko">Boss Mod Reborn이 로드되어 Boss Mod 호출에 응답하고 있습니다. Boss Mod Reborn을 끄고 Boss Mod를 사용하세요.</Value>
+    <Key>Boss Mod Reborn doesn't work with Questionable. Turn off Boss Mod Reborn and use Boss Mod, then start Questionable again.</Key>
+    <Value lang="en">Boss Mod Reborn doesn't work with Questionable. Turn off Boss Mod Reborn and use Boss Mod, then start Questionable again.</Value>
+    <Value lang="ja-jp">Boss Mod RebornはQuestionableに対応していません。Boss Mod Rebornをオフにし、Boss Modを使ってから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">Boss Mod Reborn 不兼容 Questionable。请关闭 Boss Mod Reborn 并使用 Boss Mod，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">Boss Mod Reborn 不相容 Questionable。請關閉 Boss Mod Reborn 並使用 Boss Mod，然後重新啟動 Questionable。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/BossModIpc.cs -->
@@ -14015,7 +14008,7 @@
     <Value lang="ko">소지품을 확인할 수 없어 채집을 확인할 수 없습니다</Value>
   </Entry>
   <Entry>
-    <!-- Found in: ../Questionable/External/RotationSolverRebornIpc.cs -->
+    <!-- Found in: ../Questionable/External/WrathComboModule.cs -->
     <Key>combat</Key>
     <Value lang="en">combat</Value>
     <Value lang="ja-jp">戦闘</Value>

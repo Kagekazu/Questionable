@@ -1,4 +1,5 @@
-﻿using FFXIVClientStructs.FFXIV.Client.Game;
+﻿using Dalamud.Game.Text.SeStringHandling;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using Quest = Questionable.Domain.Quest;
 namespace Questionable.Controller.Steps.Shared;
@@ -115,10 +116,10 @@ internal static class RedeemRewardItems
     (
         GameFunctions gameFunctions,
         ICondition condition,
-        DalamudInitializer dalamudInitializer,
+        TaskToastClassifier toastClassifier,
         QuestData questData,
         IDataManager dataManager,
-        ILogger<RedeemRewardItems.Executor> logger) : TaskExecutor<Task>, ITaskExecutor.IExtraTaskCreator
+        ILogger<RedeemRewardItems.Executor> logger) : TaskExecutor<Task>, ITaskExecutor.IExtraTaskCreator, IToastAware
     {
         private static readonly TimeSpan MinimumCastTime = TimeSpan.FromSeconds(4);
 
@@ -128,6 +129,7 @@ internal static class RedeemRewardItems
         private DateTime _continueAt;
         private DateTime? _settledAt;
         private bool _usedItem;
+        private bool _refused;
         private int _itemCountBeforeUse;
 
         protected override bool Start()
@@ -142,6 +144,12 @@ internal static class RedeemRewardItems
             return true;
         }
 
+        public bool OnErrorToast(SeString message)
+        {
+            _refused |= _usedItem && toastClassifier.IsItemRefused(message.TextValue);
+            return false;
+        }
+
         public override unsafe ETaskResult Update()
         {
             InventoryManager* inventoryManager = InventoryManager.Instance();
@@ -152,22 +160,16 @@ internal static class RedeemRewardItems
 
             bool timedOut = DateTime.Now > _giveUpAt;
 
+            if (_refused || (!_usedItem && timedOut))
+            {
+                // Don't queue a refused item again until the stack changes.
+                AttemptedItems[Task.ItemReward.ItemId] = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId);
+                logger.LogInformation("Couldn't use {Item}, skipping it", Task.ItemReward.Name);
+                return ETaskResult.TaskComplete;
+            }
+
             if (!_usedItem)
             {
-                if (timedOut)
-                {
-                    // Don't queue a refused item again until the stack changes.
-                    AttemptedItems[Task.ItemReward.ItemId] = inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId);
-                    logger.LogInformation("Couldn't use {Item}, skipping it", Task.ItemReward.Name);
-                    return ETaskResult.TaskComplete;
-                }
-
-                if (dalamudInitializer.FlagGearUnequippable)
-                {
-                    dalamudInitializer.FlagGearUnequippable = false;
-                    return ETaskResult.TaskComplete;
-                }
-
                 if (!IsReadyToUseItem())
                     return ETaskResult.StillRunning;
 

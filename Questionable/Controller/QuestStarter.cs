@@ -18,6 +18,7 @@ internal sealed class QuestStarter(
     MappingTheRealmIpc mappingTheRealm,
     Configuration configuration,
     IDataManager dataManager,
+    IDalamudPluginInterface pluginInterface,
     IChatGui chatGui,
     ILogger<QuestStarter> logger)
 {
@@ -33,6 +34,21 @@ internal sealed class QuestStarter(
             chatGui.PrintError(_L("Your MappingTheRealm is too old. Update it to 1.2.3.4 or newer in the plugin installer, then start Questionable again."),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             return false;
+        }
+
+        if (BossModIpc.IsRebornLoaded)
+        {
+            logger.LogWarning("Quest start {Label} blocked: Boss Mod Reborn is loaded", label);
+            chatGui.PrintError(BossModIpc.RebornLoaded.Shown, CommandHandler.MessageTag, CommandHandler.TagColor);
+            return false;
+        }
+
+        if (configuration.General.CombatPluginRemoved)
+        {
+            configuration.General.CombatPluginRemoved = false;
+            pluginInterface.SavePluginConfig(configuration);
+            chatGui.Print(_L("Rotation Solver Reborn no longer works with Questionable, so your combat plugin is now Boss Mod. You can pick another one on the Basics page."),
+                CommandHandler.MessageTag, CommandHandler.TagColor);
         }
 
         if (questController.CanPrepareQuestTasks())

@@ -59,16 +59,6 @@ internal sealed class PluginConfigComponent
                     new(PunishRepositoryUrl),
                     "/wrath",
                     MirrorUrls: PunishMirrors)
-            },
-            {
-                ECombatModule.RotationSolverReborn,
-                new("Rotation Solver Reborn",
-                    "RotationSolver",
-                    _L("Combat rotations (compatibility)"),
-                    new("https://github.com/FFXIV-CombatReborn/RotationSolverReborn"),
-                    new(
-                        "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json"),
-                    "/rsr")
             }
         }.AsReadOnly();
 
@@ -200,8 +190,7 @@ internal sealed class PluginConfigComponent
 
     internal void DrawCombatPicker()
     {
-        ECombatModule[] modules =
-            [ECombatModule.None, ECombatModule.BossMod, ECombatModule.WrathCombo, ECombatModule.RotationSolverReborn];
+        ECombatModule[] modules = [ECombatModule.None, ECombatModule.BossMod, ECombatModule.WrathCombo];
         string[] labels =
             [.. modules.Select(x => x == ECombatModule.None ? _L("None (fight yourself)") : CombatPlugins[x].DisplayName)];
         using (ImRaii.Disabled(_combatController.IsRunning))
@@ -217,7 +206,7 @@ internal sealed class PluginConfigComponent
                     _configuration.General.CombatModule = modules[i];
                     _pluginInterface.SavePluginConfig(_configuration);
                 }
-            }, _L("Questionable is built and tested with Boss Mod. Wrath Combo and Rotation Solver Reborn are there for compatibility and testing."));
+            }, _L("Questionable is built and tested with Boss Mod. Wrath Combo is there for compatibility and testing."));
         }
 
         if (!IsCombatPluginReady())
@@ -383,7 +372,7 @@ internal sealed class PluginConfigComponent
             : RequiredPlugins.Append(CombatPlugins[combatModule]);
         _missingRequired = string.Join(", ", required
             .Distinct()
-            .Where(plugin => !IsLoadedOrStandIn(plugin))
+            .Where(plugin => FindInstalledPlugin(plugin, requireLoaded: true) == null)
             .Select(plugin => plugin.DisplayName));
         return _missingRequired;
     }
@@ -394,13 +383,9 @@ internal sealed class PluginConfigComponent
     private bool IsCombatPluginReady()
     {
         ECombatModule combatModule = _configuration.General.CombatModule;
-        return combatModule == ECombatModule.None || IsLoadedOrStandIn(CombatPlugins[combatModule]);
+        return combatModule == ECombatModule.None ||
+               FindInstalledPlugin(CombatPlugins[combatModule], requireLoaded: true) != null;
     }
-
-    // Boss Mod Reborn answers Boss Mod's calls, so it stands in for Boss Mod.
-    private bool IsLoadedOrStandIn(PluginInfo plugin) =>
-        FindInstalledPlugin(plugin, requireLoaded: true) != null ||
-        plugin.InternalName == "BossMod" && Ipc.IsPluginLoaded("BossModReborn");
 
     private void DrawInstallButtons(PluginInfo plugin)
     {

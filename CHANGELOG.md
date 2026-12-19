@@ -1,5 +1,8 @@
 - Change: Questionable now needs MappingTheRealm 1.2.3.4 or newer for all movement. vnavmesh is no longer needed. -Kage
 - Removed: Questionable's own detours around travel problems, such as walking the last bit straight and trying a failed route again. When MappingTheRealm can't reach something, Questionable now stops and tells you why. -Kage
+- Removed: Rotation Solver Reborn. If you used it, your combat plugin is now Boss Mod; you can also pick Wrath Combo on the Basics page. -Kage
+- Removed: Boss Mod Reborn. Questionable no longer starts while it's loaded: turn it off and use Boss Mod. -Kage
 - Change: When a quest can't be done on an allied society mount, Questionable gets off it and lets MappingTheRealm travel, instead of always teleporting. -Kage
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage
 - Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage
+- Bug fix: Questionable no longer keeps trying to open a coffer or gear set the game won't let you open, for example because you already have the weapon inside. It now skips it after the first try. -Kage

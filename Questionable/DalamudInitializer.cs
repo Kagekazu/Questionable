@@ -1,6 +1,5 @@
 using Dalamud.Game.Text.SeStringHandling;
 using I18N.DotNet;
-using Lumina.Excel.Sheets;
 namespace Questionable;
 
 [RegisterSingleton]
@@ -23,7 +22,6 @@ internal sealed class DalamudInitializer : IDisposable
     private bool _disposed;
     private string? _lastToast;
     private DateTime _lastToastAt;
-    internal bool FlagGearUnequippable;
 
     public DalamudInitializer(
         IDalamudPluginInterface pluginInterface,
@@ -148,18 +146,6 @@ internal sealed class DalamudInitializer : IDisposable
             _logger.LogDebug("Error toast: {Message}", message.TextValue);
         _lastToast = message.TextValue;
         _lastToastAt = now;
-        if (DialogueReferenceResolver.IsMatch(
-                message.ToString(),
-                new(Svc.Data.GetExcelSheet<LogMessage>().GetRow(1951).Text.ToRegex())) // 'contains gear unequippable'
-            && _questController.IsRunning)
-        {
-            FlagGearUnequippable = true;
-            _logger.LogDebug("Toast: Gear Unequippable");
-        }
-        else if (FlagGearUnequippable)
-        {
-            FlagGearUnequippable = false;
-        }
     }
 
     // Rotation plugins can raise the same toast many times a second.
