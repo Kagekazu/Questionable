@@ -7,3 +7,6 @@
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage
 - Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage
 - Bug fix: Questionable no longer keeps trying to open a coffer or gear set the game won't let you open, for example because you already have the weapon inside. It now skips it after the first try. -Kage
+- Bug fix: When Questionable runs dungeons to reach the next story quest's level, it no longer picks one you haven't unlocked, which left AutoDuty stuck in the Duty Support window. -Kage
+- Bug fix: The window now has a Start button when your level is too low for the next story quest and Questionable can level you up in dungeons. -Kage
+- Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage

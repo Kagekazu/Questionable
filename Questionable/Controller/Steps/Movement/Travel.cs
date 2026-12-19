@@ -359,7 +359,6 @@ internal static class Travel
                     ? ETaskResult.StillRunning
                     : throw new NeedsPlayerException(_LE("This step is in the opening area, which you can't go back to. Press Start once the next quest shows up."));
 
-            // MappingTheRealm fails a route once a zone gate moves the player.
             if (clientState.TerritoryType != _zone)
             {
                 _zone = clientState.TerritoryType;
@@ -371,9 +370,12 @@ internal static class Travel
                 if (_zone == Task.TerritoryId && Task.Position == null && Task.DataId == null)
                     return ETaskResult.TaskComplete;
 
-                // The old zone's mesh can still count as ready for a moment.
-                Restart(TimeSpan.FromSeconds(1));
-                return ETaskResult.StillRunning;
+                if (_route is not { IsFaulted: true })
+                {
+                    // The old zone's mesh can still count as ready for a moment.
+                    Restart(TimeSpan.FromSeconds(1));
+                    return ETaskResult.StillRunning;
+                }
             }
 
             if (HeldBack())

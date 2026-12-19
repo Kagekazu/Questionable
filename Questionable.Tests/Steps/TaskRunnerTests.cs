@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling;
 using Microsoft.Extensions.DependencyInjection;
@@ -6,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Questionable.Controller.Steps;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Questing;
 using Xunit;
@@ -221,6 +223,23 @@ public sealed class TaskRunnerTests
         Assert.Same(interrupted ? null : executor, fixture.Queue.CurrentTaskExecutor);
         Assert.Equal(interrupted && text.StartsWith("Action", StringComparison.Ordinal),
             fixture.Queue.RemainingTasks.Any(x => x is Combat.Recheck));
+    }
+
+    [Theory]
+    [InlineData("Event canceled.")]
+    [InlineData("Unable to execute command while suffering status affliction.")]
+    public void CancelToast_KeepsRoute(string text)
+    {
+        using var fixture = new TaskRunnerFixture();
+        var travel = (ITaskExecutor)RuntimeHelpers.GetUninitializedObject(typeof(Travel.Executor));
+        fixture.Queue.CurrentTaskExecutor = travel;
+        SeString message = text;
+        bool handled = false;
+
+        fixture.Controller.OnErrorToast(ref message, ref handled);
+
+        Assert.Same(travel, fixture.Queue.CurrentTaskExecutor);
+        fixture.Queue.CurrentTaskExecutor = null;
     }
 
     [Theory]

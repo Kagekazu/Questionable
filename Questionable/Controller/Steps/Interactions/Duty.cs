@@ -108,7 +108,7 @@ internal static class Duty
             if (duty.RequiredLevel > level)
                 return storyCatchUp.LevelRun(_LF("'{0}' needs level {1} (you're level {2})", duty.Name, duty.RequiredLevel, level),
                     level) is { } run
-                    ? [run, new StoryCatchUp.Replan()]
+                    ? [.. run, new StoryCatchUp.Replan()]
                     : null;
 
             return storyCatchUp.ItemLevel() is { } itemLevel && duty.RequiredItemLevel > itemLevel

@@ -1056,7 +1056,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 if (_storyCatchUp.LevelRun(_LF("'{0}' needs level {1} (you're level {2})", lockedMsq.Name, lockedMsq.Level, playerLevel),
                         playerLevel) is { } run)
                 {
-                    _taskQueue.Enqueue(run);
+                    _taskQueue.EnqueueAll(run);
                     return;
                 }
             }

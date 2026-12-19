@@ -127,7 +127,6 @@ internal static class RedeemRewardItems
 
         private DateTime _giveUpAt;
         private DateTime _continueAt;
-        private DateTime? _settledAt;
         private bool _usedItem;
         private bool _refused;
         private int _itemCountBeforeUse;
@@ -218,10 +217,6 @@ internal static class RedeemRewardItems
                 return ETaskResult.StillRunning;
             }
 
-            // A teleport asked for during the animation lock never starts.
-            if (used && !timedOut && !SettledAfterUse())
-                return ETaskResult.StillRunning;
-
             // A stop mid-cast must not hide the rest of the stack.
             if (!used)
                 AttemptedItems[Task.ItemReward.ItemId] = _itemCountBeforeUse;
@@ -238,18 +233,6 @@ internal static class RedeemRewardItems
             inventoryManager->GetInventoryItemCount(Task.ItemReward.ItemId) > 0 &&
             !Task.ItemReward.IsUnlocked() &&
             (Task.ItemReward.Type is not EItemRewardType.Coffer || GameFunctions.GetFreeInventorySlots() > 0);
-
-        private bool SettledAfterUse()
-        {
-            if (IsAnimationLocked() || condition[ConditionFlag.Casting] || gameFunctions.IsOccupied())
-            {
-                _settledAt = null;
-                return false;
-            }
-
-            _settledAt ??= DateTime.Now.AddSeconds(1);
-            return DateTime.Now >= _settledAt;
-        }
 
         private static unsafe bool IsAnimationLocked() =>
             ActionManager.Instance() is var actionManager && actionManager != null && actionManager->AnimationLock > 0;
