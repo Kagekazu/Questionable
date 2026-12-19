@@ -8,18 +8,6 @@
       "TerritoryId": 140,
       "Steps": [
         {
-          "DataId": 2001711,
-          "Position": [-480.9181, 18.00103, -386.862],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 212,
-          "SkipConditions": {
-            "StepIf": {
-              "InTerritory": [212],
-              "ExtraCondition": "WakingSandsSolar"
-            }
-          }
-        },
-        {
           "DataId": 1003783,
           "Position": [39.29187, 1.2148079, 0.8086548],
           "TerritoryId": 212,

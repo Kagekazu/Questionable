@@ -1689,17 +1689,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return;
             }
 
-            if (_taskQueue.CurrentTaskExecutor?.CurrentTask is ISkippableTask)
-                CancelCurrentTask();
-            else if (_taskQueue.CurrentTaskExecutor != null)
+            if (_taskQueue.CurrentTaskExecutor != null)
             {
                 if (!CancelCurrentTask())
                     return;
-                while (_taskQueue.TryPeek(out ITask? task))
+                while (_taskQueue.TryDequeue(out ITask? _))
                 {
-                    _taskQueue.TryDequeue(out ITask? _);
-                    if (task is ISkippableTask)
-                        return;
                 }
 
                 if (_taskQueue.AllTasksComplete)

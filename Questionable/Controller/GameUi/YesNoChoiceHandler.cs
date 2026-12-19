@@ -31,7 +31,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
     private readonly ICondition _condition;
     private readonly ILogger<YesNoChoiceHandler> _logger;
 
-    private readonly Regex _returnRegex;
     private readonly Regex _ticketRegex;
     private bool _ticketHintShown;
     private readonly Regex _hqTradeRegex;
@@ -78,7 +77,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
         _condition = condition;
         _logger = logger;
 
-        _returnRegex = dataManager.GetRegex<Addon>(196, addon => addon.Text, pluginLog)!;
         _ticketRegex = dataManager.GetRegex<Addon>(102686, addon => addon.Text, pluginLog)!;
         _hqTradeRegex = dataManager.GetRegex<Addon>(102434, addon => addon.Text, pluginLog)!;
         _fcInviteRegex = dataManager.GetRegex<Addon>(2873, addon => addon.Text, pluginLog)!;
@@ -446,13 +444,6 @@ internal sealed class YesNoChoiceHandler : IDisposable
     private unsafe bool HandleTravelYesNo(AddonSelectYesno* addonSelectYesno,
         QuestController.QuestProgress currentQuest, string actualPrompt)
     {
-        if (_aetheryteFunctions.ReturnRequestedAt >= DateTime.Now.AddSeconds(-2) && _returnRegex.IsMatch(actualPrompt))
-        {
-            _logger.LogInformation("Automatically confirming return...");
-            addonSelectYesno->AtkUnitBase.FireCallbackInt(0);
-            return true;
-        }
-
         if (_ticketRegex.IsMatch(actualPrompt))
         {
             _logger.LogInformation("Paying gil instead of using an aetheryte ticket");

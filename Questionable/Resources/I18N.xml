@@ -12596,6 +12596,15 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
+    <Key>Couldn't land next to {0}</Key>
+    <Value lang="en">Couldn't land next to {0}</Value>
+    <Value lang="ja-jp">{0}のそばに着地できませんでした</Value>
+    <Value lang="zh-cn">无法在 {0} 旁边降落</Value>
+    <Value lang="zh-tw">無法在 {0} 旁邊降落</Value>
+    <Value lang="ko">{0} 옆에 착지하지 못했습니다</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Interact.cs -->
     <Key>{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.</Key>
     <Value lang="en">{1} needs a job like {0}, and this character has no gear set for one. Unlock that job and save a gear set for it in the Character window (or equip a missing soul crystal), then restart Questionable.</Value>
     <Value lang="ja-jp">{1}には{0}などのジョブが必要ですが、このキャラクターにはそのギアセットがありません。そのジョブを解放し、キャラクターウィンドウでギアセットを保存してから（または足りないソウルクリスタルを装備してから）Questionableを再開してください。</Value>
@@ -12827,33 +12836,6 @@
     <Value lang="zh-cn">放弃任务失败，将关闭该设置并停止自动任务。</Value>
     <Value lang="zh-tw">放棄任務失敗，將關閉該設定並停止自動任務。</Value>
     <Value lang="ko">퀘스트 포기에 실패하여 해당 설정을 끄고 자동 퀘스트 진행을 멈춥니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AetheryteShortcut.cs -->
-    <Key>Teleport is not unlocked, attune to any aetheryte first.</Key>
-    <Value lang="en">Teleport is not unlocked, attune to any aetheryte first.</Value>
-    <Value lang="ja-jp">テレポが解放されていません。先にいずれかのエーテライトと交感してください。</Value>
-    <Value lang="zh-cn">尚未解锁传送，请先与任意以太之光交感。</Value>
-    <Value lang="zh-tw">尚未解鎖傳送，請先與任意以太之光交感。</Value>
-    <Value lang="ko">텔레포가 해금되지 않았습니다. 먼저 아무 에테라이트와 교감하세요.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AetheryteShortcut.cs -->
-    <Key>Aetheryte is not unlocked</Key>
-    <Value lang="en">Aetheryte is not unlocked</Value>
-    <Value lang="ja-jp">エーテライトが解放されていません</Value>
-    <Value lang="zh-cn">以太之光尚未解锁</Value>
-    <Value lang="zh-tw">以太之光尚未解鎖</Value>
-    <Value lang="ko">에테라이트가 해금되지 않았습니다</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Controller/Steps/Shared/AetheryteShortcut.cs -->
-    <Key>Unable to teleport to aetheryte</Key>
-    <Value lang="en">Unable to teleport to aetheryte</Value>
-    <Value lang="ja-jp">エーテライトにテレポできません</Value>
-    <Value lang="zh-cn">无法传送到以太之光</Value>
-    <Value lang="zh-tw">無法傳送到以太之光</Value>
-    <Value lang="ko">에테라이트로 텔레포할 수 없습니다</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->

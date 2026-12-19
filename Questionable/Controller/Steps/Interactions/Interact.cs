@@ -264,10 +264,7 @@ internal static class Interact
             if (mounted && !isGatheringPoint && condition[ConditionFlag.InFlight])
             {
                 if (_landingTries++ >= 20)
-                {
-                    logger.LogWarning("Still flying near {DataId} after trying to land, travelling to it again", Task.DataId);
-                    return ETaskResult.RetryStep;
-                }
+                    throw new TaskException(_LE("Couldn't land next to {0}", Task.DataId));
 
                 gameFunctions.Unmount();
                 _continueAt = DateTime.Now.AddSeconds(0.5);

@@ -570,30 +570,17 @@ internal sealed class CombatController : IDisposable
         bool isInLineOfSight = IsInLineOfSight(gameObject);
         if (outOfRange || !isInLineOfSight)
         {
-            bool useNavmesh = actualDistance - hitboxOffset > 5f;
             if (!outOfRange && !isInLineOfSight)
-            {
                 maxDistance = Math.Min(maxDistance, actualDistance) / 2;
-                useNavmesh = true;
-            }
 
             MovementController.NavigationOptions options = new()
             {
                 StopDistance = maxDistance + hitboxOffset - 0.25f,
                 VerticalStopDistance = float.MaxValue,
             };
-            if (!useNavmesh)
-            {
-                _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack", gameObject.Name,
-                    GameFunctions.GetBaseId(gameObject));
-                _movementController.NavigateTo(EMovementType.Combat, dataId: null, [gameObject.Position], options);
-            }
-            else
-            {
-                _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack (with navmesh)", gameObject.Name,
-                    GameFunctions.GetBaseId(gameObject));
-                _movementController.NavigateTo(EMovementType.Combat, dataId: null, gameObject.Position, options);
-            }
+            _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack", gameObject.Name,
+                GameFunctions.GetBaseId(gameObject));
+            _movementController.NavigateTo(EMovementType.Combat, dataId: null, gameObject.Position, options);
         }
     }
 

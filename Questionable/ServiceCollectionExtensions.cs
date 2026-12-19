@@ -88,7 +88,6 @@ internal static class ServiceCollectionExtensions
             .AddTaskFactoryAndExecutor<StepDisabled.Task, StepDisabled.Factory,
                 StepDisabled.Executor>();
         serviceCollection.AddTaskFactory<EquipRecommended.BeforeDutyOrInstance>();
-        serviceCollection.AddTaskExecutor<AetheryteShortcut.Task, AetheryteShortcut.Executor>();
         serviceCollection.AddTaskFactoryAndExecutor<Gather.Task, Gather.Factory, Gather.Executor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<WaitAtStart.WaitDelay, WaitAtStart.Factory, WaitAtStart.WaitDelayExecutor>();

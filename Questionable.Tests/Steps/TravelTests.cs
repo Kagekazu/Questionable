@@ -75,13 +75,6 @@ public sealed class TravelTests
             Travel.InteractTarget(new QuestStep { InteractionType = type, EnemySpawnType = spawn, DataId = 1007541 }));
 
     [Theory]
-    [InlineData(0.15f, true)]
-    [InlineData(2.9f, true)]
-    [InlineData(5f, false)]
-    public void FailedRoute_NextToTarget_Arrives(float gap, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.CloseEnough(new(10, 0, 10), new(10, gap, 10)));
-
-    [Theory]
     [InlineData(EInteractionType.AttuneAetherCurrent, true)]
     [InlineData(EInteractionType.AttuneAethernetShard, true)]
     [InlineData(EInteractionType.Interact, false)]

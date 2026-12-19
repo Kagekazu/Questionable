@@ -60,7 +60,6 @@ internal static class Travel
         ILogger<Executor> logger)
         : TaskExecutor<Task>, IStoppable
     {
-        private const float NearTarget = 3.5f;
         private static readonly TimeSpan BusyWait = TimeSpan.FromSeconds(15);
         private static readonly MappingTheRealmIpc.MovementOptions OnFootOptions = new() { MinMountDistance = 30 };
         private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
@@ -341,9 +340,6 @@ internal static class Travel
 
         internal static bool LeftOpening(uint target, uint here) => target != here && QuestFunctions.IsOpeningZone(target);
 
-        internal static bool CloseEnough(Vector3 here, Vector3 target) =>
-            Vector3.Distance(here, target) <= NearTarget;
-
         internal static bool IsUnindexed(string message) => message.Contains("no indexed location", StringComparison.Ordinal);
 
         private Vector3? Goal => GoalOf(_escort,
@@ -352,16 +348,6 @@ internal static class Travel
         // A follower is always beside the player, so reaching them says nothing about the step's spot (4934).
         internal static Vector3? GoalOf(bool escort, Vector3? target, Vector3? spot) =>
             escort ? spot ?? target : target ?? spot;
-
-        // Range 0 means the game's own interaction range; an escorted NPC is always close by.
-        private bool? InInteractRange =>
-            !_escort && Task.Range == 0 && Task.DataId is { } id && gameFunctions.FindObjectByDataId(id) is { } target
-                ? gameFunctions.IsInInteractRange(target)
-                : null;
-
-        private bool AtTarget() =>
-            clientState.TerritoryType == Task.TerritoryId &&
-            (InInteractRange ?? (Goal is { } goal && objectTable[0]?.Position is { } here && CloseEnough(here, goal)));
 
         // MappingTheRealm refuses a new route until the stopped one's teleport ends.
         internal static bool WaitsForOldRoute(bool pathing, TimeSpan waited) => pathing && waited < BusyWait;
@@ -413,14 +399,6 @@ internal static class Travel
 
             if (_route is not { IsCompleted: true })
                 return ETaskResult.StillRunning;
-
-            // The quest can be handed in on the way, or the NPC turns untargetable (2490, 4252).
-            if (_route is { IsFaulted: true } beside && AtTarget())
-            {
-                logger.LogInformation("MappingTheRealm's route failed next to the target, carrying on ({Reason})",
-                    beside.Exception!.GetBaseException().Message);
-                return ETaskResult.TaskComplete;
-            }
 
             // Some targets have no known location; only the step's position works for them (1516).
             if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
