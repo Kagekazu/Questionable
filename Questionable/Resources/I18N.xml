@@ -7060,12 +7060,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>Combat rotations (compatibility)</Key>
-    <Value lang="en">Combat rotations (compatibility)</Value>
-    <Value lang="ja-jp">スキル回し（互換性）</Value>
-    <Value lang="zh-cn">战斗循环（兼容性）</Value>
-    <Value lang="zh-tw">戰鬥循環（相容性）</Value>
-    <Value lang="ko">전투 로테이션 (호환)</Value>
+    <Key>Combat rotations, instead of Boss Mod's</Key>
+    <Value lang="en">Combat rotations, instead of Boss Mod's</Value>
+    <Value lang="ja-jp">スキル回し（Boss Modの代わり）</Value>
+    <Value lang="zh-cn">战斗循环（代替 Boss Mod）</Value>
+    <Value lang="zh-tw">戰鬥循環（代替 Boss Mod）</Value>
+    <Value lang="ko">전투 로테이션 (Boss Mod 대신)</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
@@ -10328,15 +10328,6 @@
     <Value lang="zh-cn">此角色已到达停止任务“{0}”，继续下一步。</Value>
     <Value lang="zh-tw">此角色已到達停止任務「{0}」，繼續下一步。</Value>
     <Value lang="ko">이 캐릭터는 이미 중지 퀘스트 '{0}'에 도달했으므로 넘어갑니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
-    <Key>In use</Key>
-    <Value lang="en">In use</Value>
-    <Value lang="ja-jp">使用中</Value>
-    <Value lang="zh-cn">使用中</Value>
-    <Value lang="zh-tw">使用中</Value>
-    <Value lang="ko">사용 중</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
