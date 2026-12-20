@@ -1,5 +1,8 @@
+using Questionable.Domain;
 using Questionable.External;
+using Questionable.Model.Common;
 using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -23,6 +26,14 @@ public sealed class TextAdvanceIpcTests
         step.TurnInQuestId = new QuestId(1);
         Assert.True(TextAdvanceIpc.CompletesQuestHere(step, false));
     }
+
+    [Theory]
+    [InlineData(1001353u, EAlliedSociety.None, true)]
+    [InlineData(1001353u, EAlliedSociety.Vath, false)]
+    [InlineData(1001739u, EAlliedSociety.None, false)]
+    public void OtherTurnIn_OnlyAtSameNpc(uint turnIn, EAlliedSociety society, bool expected) =>
+        Assert.Equal(expected, TextAdvanceIpc.OffersOtherTurnIn(1001353,
+            [TestQuestInfo.Create(320).With(nameof(QuestInfo.TargetEnd), turnIn).With(nameof(QuestInfo.AlliedSociety), society)]));
 
     [Fact]
     public void Pausers_SkipPluginsQstUses() =>
