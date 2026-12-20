@@ -15,3 +15,4 @@
 - Bug fix: The journal no longer drops your fps when many quests are open. -Kage
 - Bug fix: Clearing a search in the journal closes the groups the search opened. What you had open yourself stays open. -Kage
 - Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, and each one has a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
+- Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
