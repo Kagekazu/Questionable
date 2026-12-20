@@ -9,11 +9,6 @@
       "TerritoryId": 155,
       "Steps": [
         {
-          "Position": [215.65454, 222.1, 345.1806],
-          "InteractionType": "WalkTo",
-          "$": "Alberic"
-        },
-        {
           "InteractionType": "EquipItem",
           "ItemId": 4545
         },
