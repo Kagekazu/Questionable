@@ -17,6 +17,7 @@
 - Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, and each one has a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
 - Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
 - Bug fix: Questionable no longer keeps bumping into an object when a fight starts right at it. -Kage
+- Bug fix: Starting one specific quest that you had already accepted, as Reliquary does, no longer stops right away when another quest is first in your quest list. -Kage
 - Bug fix: When you're ambushed on the way to a quest spot and win that fight before you get there, Questionable no longer waits there for the same fight. -Kage
 - Bug fix: Questionable no longer stands still when an NPC first offers to complete another quest you finished. It now hands that quest in and carries on. -Kage
 - Bug fix: When a quest sends you out to kill enemies, Questionable now goes to where they are. In a few quests it would have gone to the quest NPC instead. -Kage
