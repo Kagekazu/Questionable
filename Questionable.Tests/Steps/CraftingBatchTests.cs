@@ -62,7 +62,7 @@ public sealed class CraftingBatchTests
         if (itemId == 4850)
         {
             var sequence = task.Quest.FindSequence(task.Sequence)!;
-            Assert.True(sequence.Steps.FindIndex(x => x.ItemId == 4712) < sequence.Steps.IndexOf(task.Step));
+            Assert.True(sequence.Steps.IndexOf(sequence.Steps.First(x => x.ItemId == 4712)) < sequence.Steps.IndexOf(task.Step));
             Assert.Equal(0, inventory.GetValueOrDefault(4850u));
         }
     }
@@ -91,7 +91,8 @@ public sealed class CraftingBatchTests
     public void MissingFinalOutputInBlock_RejectsList()
     {
         var task = LoadTask(538, 1937);
-        task.Quest.FindSequence(task.Sequence)!.Steps.RemoveAll(x => x.ItemId == 2039);
+        IList<QuestStep> steps = task.Quest.FindSequence(task.Sequence)!.Steps;
+        steps.Remove(steps.Single(x => x.ItemId == 2039));
 
         Assert.Null(CraftingBatch.Resolve(task, Carpenter538Outputs));
     }

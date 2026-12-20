@@ -189,11 +189,11 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             { "ja-jp", _L("Japanese") },
             { "zh-cn", _L("Chinese (Simplified)") },
             { "zh-tw", _L("Chinese (Traditional)") },
-            { "ko",    _L("Korean") }
+            { "ko",    _L("Korean") },
         };
         string language = Configuration.General.Language;
         // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the window is boxes.
-        string[] codes = languages.Keys.Where(x => x == language || CanDraw(LanguageSamples.Value.GetValueOrDefault(x, ""))).ToArray();
+        string[] codes = languages.Keys.Where(x => string.Equals(x, language, StringComparison.Ordinal) || CanDraw(LanguageSamples.Value.GetValueOrDefault(x, ""))).ToArray();
         string[] names = codes.Select(x => CanDraw(languages[x]) ? languages[x] : EnglishNames[x]).ToArray();
         Widgets.SettingRow(_L("Language"), size, () =>
         {

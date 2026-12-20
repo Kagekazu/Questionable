@@ -8,7 +8,7 @@ internal sealed class Quest
         ProjectDirectory,
         DownloadedBundle,
         UserDirectory,
-        GameData
+        GameData,
     }
 
     public required ElementId Id { get; init; }

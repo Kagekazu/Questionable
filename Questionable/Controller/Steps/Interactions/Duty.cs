@@ -17,7 +17,7 @@ internal static class Duty
         Trial = 1 << 4,
         Raid = 1 << 5,
         Variant = 1 << 6,
-        NoviceHall = 1 << 7
+        NoviceHall = 1 << 7,
     }
 
     // AutoDuty would wait forever on a Duty Support queue the duty doesn't have.

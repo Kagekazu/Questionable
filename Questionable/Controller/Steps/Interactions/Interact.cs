@@ -168,9 +168,9 @@ internal static class Interact
         uint? PickUpItemId = null,
         uint? TaxiStandId = null,
         SkipStepConditions? SkipConditions = null,
-        List<QuestWorkValue?>? CompletionFlags = null) : ITask
+        IList<QuestWorkValue?>? CompletionFlags = null) : ITask
     {
-        public List<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
+        public IList<QuestWorkValue?> CompletionFlags { get; } = CompletionFlags ?? [];
 
         public bool HasCompletionFlags { get; } =
             Quest != null &&
@@ -417,7 +417,7 @@ internal static class Interact
                     .ThenByDescending(x => jobGearSets.Where(v => v.ClassJob.Equals(x)).Select(v => (int)v.Level).DefaultIfEmpty().Max())
                     .ThenByDescending(x => jobGearSets.Where(v => v.ClassJob.Equals(x)).Select(v => (int)v.ItemLevel).DefaultIfEmpty().Max())];
                 string acceptableJobsText = string.Join(',', acceptableJobs);
-                if (acceptableJobsText != _loggedAcceptableJobs)
+                if (!string.Equals(acceptableJobsText, _loggedAcceptableJobs, StringComparison.Ordinal))
                 {
                     _loggedAcceptableJobs = acceptableJobsText;
                     logger.LogInformation("{QuestId} acceptableJobs: {AcceptableJobs}", Task.Quest.Id, acceptableJobsText);
@@ -623,7 +623,7 @@ internal static class Interact
         {
             None,
             Triggered,
-            Confirmed
+            Confirmed,
         }
     }
 }

@@ -27,7 +27,7 @@ internal sealed class QuestBattleValidator(TerritoryData territoryData) : IQuest
                     Step = null,
                     Type = EIssueType.UnusedSinglePlayerInstance,
                     Severity = EIssueSeverity.Error,
-                    Description = _LF("Single player instance {0} not used", index)
+                    Description = _LF("Single player instance {0} not used", index),
                 };
             }
         }

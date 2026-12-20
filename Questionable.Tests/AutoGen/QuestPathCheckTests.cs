@@ -96,7 +96,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
 
         List<(byte Sequence, QuestStep Step)> steps =
             [.. path.QuestSequence.SelectMany(x => x.Steps.Select(step => (x.Sequence, step)))];
-        bool hasManualStep = steps.Any(x =>
+        bool hasManualStep = steps.Exists(x =>
             x.Step.InteractionType is EInteractionType.WaitForManualProgress or EInteractionType.Instruction);
 
         foreach (Trade trade in Trades(script))
@@ -108,11 +108,11 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
                 .Where(x => x.InteractionType == EInteractionType.Craft && x.ItemId == itemId)
                 .Select(x => QuestCraftingRequirements.ResolveItem(new QuestId(questId),
                     new CraftingItem(itemId, trade.Count, x.ItemQuality)).Quality)];
-            if (trade.HighQuality && crafts.Any(x => x != EItemQuality.HQ))
+            if (trade.HighQuality && crafts.Exists(x => x != EItemQuality.HQ))
                 Add("Hand-in wants HQ, QST crafts any quality", null, $"item {itemId}");
             else if (trade.HighQuality && crafts.Count == 0)
                 Add("Hand-in wants HQ, path doesn't craft it", null, $"item {itemId} x{trade.Count}");
-            else if (!trade.HighQuality && crafts.Any(x => x == EItemQuality.HQ))
+            else if (!trade.HighQuality && crafts.Exists(x => x == EItemQuality.HQ))
                 Add("QST crafts HQ, hand-in doesn't need it", null, $"item {itemId}");
 
             if (QuestCraftingRequirements.GetItems(new QuestId(questId)).FirstOrDefault(x => x.ItemId == itemId) is { } listed &&
@@ -137,7 +137,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
             if (same.Count == 0)
                 Add("Action not in script", sequence,
                     $"{step.Action} ({actionId}); script: {Describe(actionTargets)}");
-            else if (same.All(x => x.Sequence != sequence))
+            else if (same.TrueForAll(x => x.Sequence != sequence))
                 Add("Action in another sequence", sequence, $"{step.Action}; script: {Describe(same)}");
             else if (step.DataId is { } dataId && same.Where(x => x.Sequence == sequence)
                          .All(x => x.Object is { } target && target != dataId))
@@ -147,7 +147,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
         foreach ((string item, uint count) in CollectGoal.Read(script))
         {
             if (symbols.Value(item) is not { } itemId || count < 2 ||
-                steps.Any(x => x.Step.InteractionType != EInteractionType.CompleteQuest &&
+                steps.Exists(x => x.Step.InteractionType != EInteractionType.CompleteQuest &&
                                (x.Step.ItemId == itemId || x.Step.ItemsToGather.Any(y => y.ItemId == itemId))))
                 continue;
 

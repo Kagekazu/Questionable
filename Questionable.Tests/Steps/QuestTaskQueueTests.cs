@@ -121,7 +121,7 @@ public sealed class QuestTaskQueueTests
             Progress = new(quest, sequence: 2);
             var tracker = new QuestProgressTracker(null!, null!, _highlight, NullLogger<QuestProgressTracker>.Instance)
             {
-                StartedQuest = Progress
+                StartedQuest = Progress,
             };
 
             var configuration = new Configuration();
@@ -159,7 +159,7 @@ public sealed class QuestTaskQueueTests
         var originalStepProgress = progress.StepProgress;
         var tracker = new QuestProgressTracker(null!, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
-            SimulatedQuest = progress
+            SimulatedQuest = progress,
         };
         using var operations = new ExternalOperationFixture();
 

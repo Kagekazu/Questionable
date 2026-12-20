@@ -17,7 +17,7 @@ public sealed class QuestSequence : IJsonOnDeserialized
 
     public string? Comment { get; set; }
 
-    public List<QuestStep> Steps
+    public IList<QuestStep> Steps
     {
         get;
         set
@@ -25,13 +25,13 @@ public sealed class QuestSequence : IJsonOnDeserialized
             field = value;
             HasSteps = true;
         }
-    } = new();
+    } = [];
 
     // Only next to an empty "Steps": moved into the step taken from game data.
     [JsonConverter(typeof(VectorConverter))]
     public Vector3? Position { get; set; }
 
-    public List<DialogueChoice> DialogueChoices { get; set; } = [];
+    public IList<DialogueChoice> DialogueChoices { get; set; } = [];
 
     [JsonConverter(typeof(ElementIdConverter))]
     public ElementId? NextQuestId { get; set; }

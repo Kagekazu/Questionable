@@ -103,7 +103,7 @@ public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, IT
                     .Where(x => x.Sequence == handSequence.Sequence)
                     .SelectMany(x => x.Steps)
                     .Where(x => x.DataId is > 0)
-                    .Select(x => x.DataId!.Value)
+                    .Select(x => x.DataId!.Value),
             ];
 
             if (generatedTargets.Contains(target.Value))

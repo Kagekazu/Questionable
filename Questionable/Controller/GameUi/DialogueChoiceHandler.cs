@@ -299,7 +299,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                                                       {
                                                           InteractionType: EInteractionType
                                                               .RegisterFreeOrFavoredAetheryte,
-                                                          Aetheryte: not null
+                                                          Aetheryte: not null,
                                                       })
                                                       .Select(x => x.Aetheryte!.Value).ToList()
                                                   ?? [];
@@ -325,7 +325,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                         Type = EDialogChoiceType.List,
                         ExcelSheet = step.PurchaseMenu.ExcelSheet,
                         Prompt = null,
-                        Answer = step.PurchaseMenu.Key
+                        Answer = step.PurchaseMenu.Key,
                     }));
                 }
 
@@ -351,11 +351,11 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                 Type = EDialogChoiceType.List,
                 ExcelSheet = "transport/ChocoboTaxiStand",
                 Prompt = ExcelRef.FromKey("TEXT_CHOCOBOTAXISTAND_00000_Q1_000_1"),
-                Answer = ExcelRef.FromKey("TEXT_CHOCOBOTAXISTAND_00000_A1_000_3")
+                Answer = ExcelRef.FromKey("TEXT_CHOCOBOTAXISTAND_00000_A1_000_3"),
             }));
         }
 
-        if (favoredAetherytes.Any(x =>
+        if (favoredAetherytes.Exists(x =>
             _aetheryteFunctions.CanRegisterFreeOrFavored(x) ==
             AetheryteRegistrationResult.FreeDestination))
         {
@@ -367,10 +367,10 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                 Prompt = ExcelRef.FromKey("TEXT_AETHERYTE_MAINMENU_TITLE"),
                 PromptIsRegularExpression = true,
                 Answer = ExcelRef.FromKey("TEXT_AETHERYTE_REGISTER_TOKEN_FAVORITE"),
-                AnswerIsRegularExpression = true
+                AnswerIsRegularExpression = true,
             }));
         }
-        else if (favoredAetherytes.Any(x =>
+        else if (favoredAetherytes.Exists(x =>
             _aetheryteFunctions.CanRegisterFreeOrFavored(x) ==
             AetheryteRegistrationResult.FavoredDestination))
         {
@@ -382,7 +382,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                 Prompt = ExcelRef.FromKey("TEXT_AETHERYTE_MAINMENU_TITLE"),
                 PromptIsRegularExpression = true,
                 Answer = ExcelRef.FromKey("TEXT_AETHERYTE_REGISTER_FAVORITE"),
-                AnswerIsRegularExpression = true
+                AnswerIsRegularExpression = true,
             }));
         }
     }
@@ -406,7 +406,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                         Type = EDialogChoiceType.List,
                         ExcelSheet = null,
                         Prompt = null,
-                        Answer = ExcelRef.FromSheetValue(warpText)
+                        Answer = ExcelRef.FromSheetValue(warpText),
                     }));
                 }
             }
@@ -450,7 +450,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
         if (dialogueChoice.Type != EDialogChoiceType.List)
             return false;
 
-        if (dialogueChoice.SpecialCondition == "NoDutyActions")
+        if (string.Equals(dialogueChoice.SpecialCondition, "NoDutyActions", StringComparison.Ordinal))
         {
             try
             {

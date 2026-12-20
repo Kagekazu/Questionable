@@ -107,7 +107,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             targets.Add(enemies.Count > 0 ? found.Fight(enemies) : found);
         }
 
-        if (targets.Count > MaxFlags || (stage == 255 && targets.All(x => x.Type != EInteractionType.CompleteQuest)))
+        if (targets.Count > MaxFlags || (stage == 255 && targets.TrueForAll(x => x.Type != EInteractionType.CompleteQuest)))
             return [];
         return targets;
     }

@@ -22,6 +22,7 @@ public sealed class QuestPathsSemanticValidationTests
     [ClassData(typeof(EmbeddedQuestLoader))]
     public void Quest_PassesSemanticValidators(EmbeddedQuest embedded)
     {
+        ArgumentNullException.ThrowIfNull(embedded);
         ElementId questId = ExtractQuestId(embedded)
             ?? throw new Xunit.Sdk.XunitException(
                 $"Could not derive ElementId from '{embedded.ManifestName}'. " +

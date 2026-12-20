@@ -10,7 +10,7 @@ internal abstract class Ipc
     public bool IsLoaded() => IsPluginLoaded(InternalName);
 
     internal static bool IsPluginLoaded(string pluginName) =>
-        Svc.PluginInterface.InstalledPlugins.Any(p => p.InternalName == pluginName && p.IsLoaded);
+        Svc.PluginInterface.InstalledPlugins.Any(p => string.Equals(p.InternalName, pluginName, StringComparison.Ordinal) && p.IsLoaded);
 
     internal static void DisposeAll(EzIPCDisposalToken[] tokens)
     {
@@ -42,7 +42,7 @@ internal static class IpcInvoke
         }
     }
 
-    public static T SafeFunc<T>(Func<T> func, T fallback, ILogger logger, string message, params object?[] args)
+    public static T SafeFunc<T>(Func<T> func, T fallback, ILogger logger, string message)
     {
         try
         {
@@ -54,7 +54,7 @@ internal static class IpcInvoke
         }
         catch (Exception e) when (IsSafeFailure(e))
         {
-            logger.LogWarning(e, message, args);
+            logger.LogWarning(e, "{Message}", message);
             return fallback;
         }
     }
@@ -70,7 +70,7 @@ internal static class IpcInvoke
         }
     }
 
-    public static void SafeAction(Action action, ILogger logger, string message, params object?[] args)
+    public static void SafeAction(Action action, ILogger logger, string message)
     {
         try
         {
@@ -81,7 +81,7 @@ internal static class IpcInvoke
         }
         catch (Exception e) when (IsSafeFailure(e))
         {
-            logger.LogWarning(e, message, args);
+            logger.LogWarning(e, "{Message}", message);
         }
     }
 

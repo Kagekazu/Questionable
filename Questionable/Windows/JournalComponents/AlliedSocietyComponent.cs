@@ -278,10 +278,10 @@ internal sealed class AlliedSocietyComponent
                 reports.Add((info.Name, questReporter.StatusFor(path)));
         }
         ReportStatus group = ReportStatus.Worst(reports.Select(x => x.Status));
-        if (missing.Count > 0 || reports.Any(x => x.Status.NeedsAttention))
+        if (missing.Count > 0 || reports.Exists(x => x.Status.NeedsAttention))
             _needsAttention++;
 
-        bool incomplete = quests.Any(x => !questFunctions.IsQuestComplete(x.QuestId));
+        bool incomplete = quests.Exists(x => !questFunctions.IsQuestComplete(x.QuestId));
         if (incomplete)
             _incomplete++;
         Vector4? color = HeaderColor(debug, configuration.Reports.ShowCounts, missing.Count > 0, group.State, incomplete);

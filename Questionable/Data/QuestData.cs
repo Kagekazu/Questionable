@@ -86,7 +86,7 @@ internal sealed class QuestData
             1481, 1483, 1482, 1484, 1531, 1532, 1533, 1485, 33, 1571, 36, 1573, 1570, 1576, 1577, 241, 242, 1574, 1572, 1575, 243, 244, 240, 496, 362,
             804, 805, 807,
             1210,
-            1204
+            1204,
         ]).FromNumericListOfQuests();
 
     public ImmutableDictionary<uint, ImmutableList<QuestId>> AetherCurrentQuestsByTerritory { get; }
@@ -136,7 +136,7 @@ internal sealed class QuestData
         HealerRoleQuestChapters,
         MeleeRoleQuestChapters,
         RangedRoleQuestChapters,
-        CasterRoleQuestChapters
+        CasterRoleQuestChapters,
     ];
 
     public static readonly IReadOnlyList<QuestId> FinalShadowbringersRoleQuests =
@@ -164,7 +164,7 @@ internal sealed class QuestData
         {
             ARelicRebornQuests = dataManager.GetExcelSheet<Quest>().GetRow(65742).JournalGenre.RowId,
             RadzAtHanSideQuests = dataManager.GetExcelSheet<Quest>().GetRow(69805).JournalGenre.RowId,
-            ThavnairSideQuests = dataManager.GetExcelSheet<Quest>().GetRow(70025).JournalGenre.RowId
+            ThavnairSideQuests = dataManager.GetExcelSheet<Quest>().GetRow(70025).JournalGenre.RowId,
         };
 
         Dictionary<uint, uint> questChapters =
@@ -202,7 +202,7 @@ internal sealed class QuestData
                                 0,
                                 ..quests.Where(y => y.AlliedSociety == (EAlliedSociety)x.RowId && y.IsRepeatable)
                                     .Cast<QuestInfo>()
-                                    .Select(y => (byte)y.AlliedSocietyRank).Distinct()
+                                    .Select(y => (byte)y.AlliedSocietyRank).Distinct(),
                             ])
                             .Select(rank => new AlliedSocietyDailyInfo(x, rank, classJobUtils));
                     }
@@ -516,7 +516,7 @@ internal sealed class QuestData
             var _ when classJob.IsMelee() => MeleeRoleQuestChapters,
             var _ when classJob.IsPhysicalRanged() => RangedRoleQuestChapters,
             var _ when classJob.IsCaster() && classJob != Job.BLU => CasterRoleQuestChapters,
-            var _ => []
+            var _ => [],
         };
     }
 

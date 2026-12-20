@@ -74,7 +74,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new(320, 30),
-            MaximumSize = default
+            MaximumSize = default,
         };
         RespectCloseHotkey = false;
         ShowCloseButton = true;
@@ -90,7 +90,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
                 IsOpenAndUncollapsed = true;
                 IsMinimized = !IsMinimized;
             },
-            AvailableClickthrough = true
+            AvailableClickthrough = true,
         };
         TitleBarButtons.Add(_minimizeButton);
 
@@ -100,7 +100,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             IconOffset = TitleBarIconOffset,
             Click = _ => configWindow.IsOpenAndUncollapsed = true,
             Priority = TitleBarButtonPriority,
-            ShowTooltip = () => QstWidgets.Tooltip(_L("Open settings"))
+            ShowTooltip = () => QstWidgets.Tooltip(_L("Open settings")),
         });
 
         AddSponsorButton();

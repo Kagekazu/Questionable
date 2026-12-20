@@ -19,14 +19,14 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         Manual,
         Automatic,
         SingleQuestA,
-        SingleQuestB
+        SingleQuestB,
     }
 
     public enum ECurrentQuestType
     {
         Normal,
         Next,
-        Simulated
+        Simulated,
     }
 
     private const int CompletedStep = QuestStepPlanner.CompletedStep;
@@ -1302,7 +1302,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _logger.LogInformation("Stopping automatic questing: {Label}", label);
         AutomationType = EAutomationType.Manual;
         StopReason = policyReason ?? label;
-        StopKind = StopKindName(problem, finished, label == QuestStopPolicy.CommandStopReason);
+        StopKind = StopKindName(problem, finished, string.Equals(label, QuestStopPolicy.CommandStopReason, StringComparison.Ordinal));
         if (clearQuest)
         {
             StartedQuest = null;
@@ -1936,7 +1936,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         {
             StepProgress = StepProgress with
             {
-                PointMenuCounter = StepProgress.PointMenuCounter + 1
+                PointMenuCounter = StepProgress.PointMenuCounter + 1,
             };
         }
     }

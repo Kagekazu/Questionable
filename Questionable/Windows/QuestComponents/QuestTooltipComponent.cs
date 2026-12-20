@@ -70,7 +70,7 @@ internal sealed class QuestTooltipComponent
             ImGui.TextUnformatted(_L("Event"));
         }
 
-        if (questInfo.IsRepeatable && tooltipText != _L("Repeatable"))
+        if (questInfo.IsRepeatable && !string.Equals(tooltipText, _L("Repeatable"), StringComparison.Ordinal))
         {
             ImGui.SameLine();
             ImGui.TextUnformatted(_L("Repeatable"));
@@ -123,7 +123,7 @@ internal sealed class QuestTooltipComponent
             _ when info.ClassJobCategory.RowId.Equals(34) => _T<Addon>(DoWDoM),
             _ when info.ClassJobCategory.RowId.Equals(35) => _T<Addon>(DoHDoL),
             _ when info.ClassJobCategory.RowId.Equals(142) => _T<Addon>(DoWDoM),
-            _ => info.ClassJobCategory.Name.ToMacroString()
+            _ => info.ClassJobCategory.Name.ToMacroString(),
         };
         ImGui.Text(_LF("Job: {0}", category));
 

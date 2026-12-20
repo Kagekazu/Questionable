@@ -31,7 +31,7 @@ internal sealed class QuestGameData : IDisposable
         : this(new GameData(sqPackDirectory, new LuminaOptions
         {
             PanicOnSheetChecksumMismatch = false,
-            DefaultExcelLanguage = Language.English
+            DefaultExcelLanguage = Language.English,
         }), disposeGameData: true)
     {
     }
@@ -141,7 +141,7 @@ internal sealed class QuestGameData : IDisposable
                     {
                         LayerCommon.ENPCInstanceObject enpc => enpc.ParentData.ParentData.BaseId,
                         LayerCommon.EventInstanceObject eobj => eobj.ParentData.BaseId,
-                        _ => 0u
+                        _ => 0u,
                     };
 
                     if (baseId == 0)

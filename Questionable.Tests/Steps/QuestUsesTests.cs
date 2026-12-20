@@ -19,7 +19,7 @@ public sealed class QuestUsesTests
             [.. functions.Select(x => (IReadOnlySet<string>)x.ToHashSet())]);
 
     private static Use Single(QuestFacts facts) =>
-        Assert.Single(QuestUses.Read(facts, x => x == "/slap" ? EEmote.Slap : x == "/rally" ? EEmote.Rally : null, x => x == OtherItem));
+        Assert.Single(QuestUses.Read(facts, x => string.Equals(x, "/slap", StringComparison.Ordinal) ? EEmote.Slap : string.Equals(x, "/rally", global::System.StringComparison.Ordinal) ? EEmote.Rally : null, x => x == OtherItem));
 
     [Theory]
     [InlineData(8, "Item")]

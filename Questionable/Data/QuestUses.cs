@@ -176,7 +176,7 @@ internal sealed class QuestUses(QuestGameData gameData)
         List<string> keys =
         [
             .. texts.Where(x => !x.Key.Contains("_TODO_", StringComparison.Ordinal) &&
-                                phrases.Any(y => y.Length > 0 && string.Equals(x.Value.Trim(), y, StringComparison.OrdinalIgnoreCase)))
+                                phrases.Exists(y => y.Length > 0 && string.Equals(x.Value.Trim(), y, StringComparison.OrdinalIgnoreCase)))
                 .Select(x => x.Key),
         ];
         if (keys.Count > 1)

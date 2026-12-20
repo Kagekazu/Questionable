@@ -217,7 +217,7 @@ internal sealed partial class ActiveQuestComponent
                     InteractionType:
                     EInteractionType.Instruction or
                     EInteractionType.WaitForManualProgress or
-                    EInteractionType.Snipe
+                    EInteractionType.Snipe,
                 };
                 using ImRaii.ColorDisposable color =
                     ImRaii.PushColor(ImGuiCol.Text, manualStep ? QstTheme.Accent : QstTheme.TextMuted);
@@ -284,7 +284,7 @@ internal sealed partial class ActiveQuestComponent
 
     private void DrawNoQuest(bool isMinimized)
     {
-        if (pathDataUpdater.Status != _L("Idle") && (DateTime.Now - pathDataUpdater.StatusLastChanged).TotalSeconds < 30)
+        if (!string.Equals(pathDataUpdater.Status, _L("Idle"), StringComparison.Ordinal) && (DateTime.Now - pathDataUpdater.StatusLastChanged).TotalSeconds < 30)
         {
             ImGui.Text(pathDataUpdater.Status);
             if (ImGui.IsItemHovered())
@@ -468,11 +468,11 @@ internal sealed partial class ActiveQuestComponent
 
         bool hasLevelCondition = configuration.Stop.Enabled && configuration.Stop.LevelToStopAfter;
         bool hasCompleteConditions = configuration.Stop.Enabled &&
-                                          configuration.Stop.QuestsToStopAfter.Any(x =>
+                                          configuration.Stop.QuestsToStopAfter.Exists(x =>
                                               !questFunctions.IsQuestComplete(x) &&
                                               !questFunctions.IsQuestUnobtainable(x));
         bool hasAcceptConditions = configuration.Stop.Enabled &&
-                                        configuration.Stop.QuestsToStopWhenAccepted.Any(x =>
+                                        configuration.Stop.QuestsToStopWhenAccepted.Exists(x =>
                                             !questFunctions.IsQuestAcceptedOrComplete(x) &&
                                             !questFunctions.IsQuestUnobtainable(x));
         bool preventQuestCompletion = configuration.Advanced.PreventQuestCompletion;
@@ -1095,7 +1095,7 @@ internal sealed partial class ActiveQuestComponent
 
     private static float CalculateQuestProgress(QuestController.QuestProgress progress)
     {
-        List<QuestSequence> sequences = progress.Quest.Root.QuestSequence;
+        IList<QuestSequence> sequences = progress.Quest.Root.QuestSequence;
         int totalSteps = sequences.Sum(x => x.Steps.Count);
         if (totalSteps == 0)
             return 0f;

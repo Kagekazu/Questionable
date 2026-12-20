@@ -279,7 +279,17 @@ internal sealed class QuickAccessComponent
             using StreamReader reader = new(stream);
             return TroubleshootingReport.TravelSettings(reader.ReadToEnd(), contentId);
         }
-        catch (Exception e)
+        catch (IOException e)
+        {
+            Svc.Log.Warning(e, "Couldn't read MappingTheRealm's settings for the troubleshooting zip");
+            return null;
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            Svc.Log.Warning(e, "Couldn't read MappingTheRealm's settings for the troubleshooting zip");
+            return null;
+        }
+        catch (Newtonsoft.Json.JsonException e)
         {
             Svc.Log.Warning(e, "Couldn't read MappingTheRealm's settings for the troubleshooting zip");
             return null;

@@ -149,7 +149,7 @@ internal sealed class DalamudInitializer : IDisposable
     }
 
     // Rotation plugins can raise the same toast many times a second.
-    internal static bool Repeats(string text, string? last, TimeSpan quiet) => text == last && quiet < TimeSpan.FromSeconds(5);
+    internal static bool Repeats(string text, string? last, TimeSpan quiet) => string.Equals(text, last, StringComparison.Ordinal) && quiet < TimeSpan.FromSeconds(5);
 
     private void ToggleQuestWindow()
     {

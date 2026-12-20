@@ -36,7 +36,7 @@ internal static class WaitAtEnd
                         new WaitDelay(TimeSpan.FromSeconds(1)),
                         notInCombat,
                         new WaitDelay(TimeSpan.FromSeconds(1)),
-                        Next(quest, sequence)
+                        Next(quest, sequence),
                     ];
 
                 case EInteractionType.WaitForManualProgress:
@@ -63,7 +63,7 @@ internal static class WaitAtEnd
                     [
                         new ObjectAtPosition(step.DataId.Value, step.Position.Value, step.NpcWaitDistance ?? 0.5f),
                         new WaitDelay(TimeSpan.FromSeconds(1)),
-                        Next(quest, sequence)
+                        Next(quest, sequence),
                     ];
 
                 case EInteractionType.Interact when step.TargetTerritoryId != null:
@@ -72,7 +72,7 @@ internal static class WaitAtEnd
                     [
                         WaitUntilMoved(step, step.TargetTerritoryId.Value),
                         new WaitDelay(),
-                        Next(quest, sequence)
+                        Next(quest, sequence),
                     ];
 
                 case EInteractionType.AcceptQuest:

@@ -80,7 +80,7 @@ internal sealed class QuestSymbols
         {
             _ when actorSymbol.StartsWith("ACTOR", StringComparison.Ordinal) => actorSymbol["ACTOR".Length..],
             _ when actorSymbol.StartsWith("EOBJECT", StringComparison.Ordinal) => actorSymbol["EOBJECT".Length..],
-            _ => string.Empty
+            _ => string.Empty,
         };
 
         if (suffix.Length == 0)

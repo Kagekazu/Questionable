@@ -11,6 +11,7 @@ public sealed class EmbeddedQuest
 {
     public EmbeddedQuest(string manifestName)
     {
+        ArgumentNullException.ThrowIfNull(manifestName);
         ManifestName = manifestName;
         ShortName = manifestName[(manifestName.LastIndexOf('/') + 1)..]
             .Replace(".json", "", System.StringComparison.Ordinal);
@@ -29,7 +30,7 @@ public sealed class EmbeddedQuest
         using Stream stream = OpenStream();
         QuestRoot root = JsonSerializer.Deserialize<QuestRoot>(stream)
                          ?? throw new InvalidDataException($"'{ManifestName}' deserialized to a null quest");
-        if (!Facts.Value.Quests.TryGetValue(ShortName.Split('_', 2)[0], out Quest? quest))
+        if (!Facts.Value.Quests.TryGetValue(ShortName.Split('_', 2)[0], out Quest quest))
             return root;
 
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
@@ -46,11 +47,11 @@ public sealed class EmbeddedQuest
         return JsonSerializer.Deserialize<GameFacts>(stream)!;
     });
 
-    private sealed record GameFacts(Dictionary<string, Quest> Quests);
+    private readonly record struct GameFacts(Dictionary<string, Quest> Quests);
 
-    private sealed record Quest(Filled[] Filled);
+    private readonly record struct Quest(Filled[] Filled);
 
-    private sealed record Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
+    private readonly record struct Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty);
 
     public override string ToString() => ShortName;

@@ -116,12 +116,22 @@ internal sealed class QuestRegistry : IDisposable
             var _ = LoadFromDirectory(new(Path.Combine(_pluginInterface.ConfigDirectory.FullName, "Quests")),
                 Quest.ESource.UserDirectory);
         }
-        catch (Exception e)
+        catch (InvalidDataException e)
         {
-            _logger.LogError(e,
-                "Failed to load all quests from user directory (some may have been successfully loaded)");
+            LogUserDirectoryFailure(e);
+        }
+        catch (IOException e)
+        {
+            LogUserDirectoryFailure(e);
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            LogUserDirectoryFailure(e);
         }
     }
+
+    private void LogUserDirectoryFailure(Exception e) =>
+        _logger.LogError(e, "Failed to load all quests from user directory (some may have been successfully loaded)");
 
     // Written paths and the checked list always win.
     private void AddUntested()
@@ -418,7 +428,7 @@ internal sealed class QuestRegistry : IDisposable
             Id = questId,
             Root = root,
             Info = info,
-            Source = source
+            Source = source,
         };
     }
 
@@ -496,7 +506,7 @@ internal sealed class QuestRegistry : IDisposable
         if (followUp != classJob)
             allQuests.AddRange(_questData.GetClassJobQuests(followUp, includeRoleQuests));
 
-        if (classJob.Equals(Job.FSH) && allQuests.Any(x => x.QuestId.Value.Equals(2898)))
+        if (classJob.Equals(Job.FSH) && allQuests.Exists(x => x.QuestId.Value.Equals(2898)))
             allQuests.Insert(allQuests.IndexOf(x => x.QuestId.Value.Equals(2898)), (QuestInfo)_questData.GetQuestInfo(new QuestId(2922)));
 
         return allQuests
@@ -527,8 +537,8 @@ internal sealed class QuestRegistry : IDisposable
             {
                 Sequence = 0,
                 Steps = [CreateStep(EInteractionType.AcceptQuest, info.IssuerDataId, info.IssuerLocation.Position,
-                    info.IssuerLocation.Territory.RowId)]
-            }
+                    info.IssuerLocation.Territory.RowId)],
+            },
         ];
         for (var i = 0; i <= info.NumSequences; i++)
         {
@@ -543,7 +553,7 @@ internal sealed class QuestRegistry : IDisposable
                 Steps = [CreateStep(objectId != 0 ? EInteractionType.Interact : EInteractionType.WalkTo,
                     objectId != 0 ? objectId : null,
                     level.Position + new System.Numerics.Vector3(0, objectId == 0 ? 30 : 0, 0),
-                    level.Territory.RowId)]
+                    level.Territory.RowId)],
             });
         }
 
@@ -552,13 +562,13 @@ internal sealed class QuestRegistry : IDisposable
         {
             Sequence = 255,
             Steps = [CreateStep(EInteractionType.CompleteQuest, completion.Object.RowId, completion.Position,
-                completion.Territory.RowId)]
+                completion.Territory.RowId)],
         });
         var name = Configuration.Instance().General.DisplayName;
         return new QuestRoot()
         {
             Author = [name],
-            QuestSequence = sequences
+            QuestSequence = sequences,
         };
     }
     private static QuestStep CreateStep(EInteractionType interactionType, uint? dataId,
@@ -727,7 +737,7 @@ internal sealed class QuestRegistry : IDisposable
         {
             FileName = file.FullName,
             WorkingDirectory = file.DirectoryName,
-            UseShellExecute = true
+            UseShellExecute = true,
         });
         return (true, file.FullName);
     }
@@ -740,7 +750,7 @@ internal sealed class QuestRegistry : IDisposable
         {
             FileName = parentDirectory,
             UseShellExecute = true,
-            Verb = "open"
+            Verb = "open",
         });
     }
 

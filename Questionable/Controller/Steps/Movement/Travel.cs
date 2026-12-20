@@ -39,10 +39,9 @@ internal static class Travel
         _ => 0,
     };
 
-    // A fight can end out of reach, and attuning doesn't move closer on its own (4875).
-    internal static bool RedoAfterFight(QuestStep step) => step.InteractionType is EInteractionType.AttuneAetherCurrent
-        or EInteractionType.AttuneAethernetShard or EInteractionType.AttuneAetheryte
-        or EInteractionType.RegisterFreeOrFavoredAetheryte;
+    // A fight can end out of reach, and no step moves closer on its own (4875, 952).
+    internal static bool RedoAfterFight(QuestStep step) => InteractTarget(step) != null ||
+        step.InteractionType is EInteractionType.UseItem or EInteractionType.Emote or EInteractionType.Say;
 
     // A mounted jump misses the landing and never ends (3360).
     internal static bool OnFoot(QuestStep step) =>

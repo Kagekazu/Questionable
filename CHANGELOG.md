@@ -25,3 +25,4 @@
 - Change: Questionable now takes most simple quest steps straight from the game instead of from a written path, so they can't go out of date: talking to NPCs (also several in a row), using a quest item, emotes, actions, /say, many fights, duties and quest battles. -Kage
 - Feature: New setting "Try quests without a path" on the Questing page, off by default. Questionable then also does about 600 quests nobody has made a path for, reading the steps from the game. They're untested, so stay at your keyboard; the journal marks them with a flask. -Kage
 - Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
+- Bug fix: When you're attacked while talking to someone or using something and the fight ends further away, Questionable now walks back instead of stopping with "Too far away". -Kage

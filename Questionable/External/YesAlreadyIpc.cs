@@ -4,14 +4,10 @@
 internal sealed class YesAlreadyIpc : Ipc, IDisposable
 {
     public override string InternalName => "YesAlready";
-    public override bool IsReady() => IpcInvoke.SafeFunc(() =>
-        {
-            var _ = IsPluginEnabled;
-            return IsLoaded();
-        }, fallback: false);
-    private static readonly EzIPCDisposalToken[] _disposalTokens = EzIPC.Init(typeof(YesAlreadyIpc), "YesAlready", SafeWrapper.IPCException);
-    [EzIPC("IsPluginEnabled")] public static readonly Func<bool> IsPluginEnabled;
-    [EzIPC("SetPluginEnabled")] private static readonly Action<bool> SetPluginEnabled;
+    public override bool IsReady() => IsLoaded();
+    private readonly EzIPCDisposalToken[] _disposalTokens;
+    [EzIPC("IsPluginEnabled")] private readonly Func<bool> _isPluginEnabled = null!;
+    [EzIPC("SetPluginEnabled")] private readonly Action<bool> _setPluginEnabled = null!;
     private readonly IClientState _clientState;
 
     private readonly IFramework _framework;
@@ -33,6 +29,7 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
         _territoryData = territoryData;
         _clientState = clientState;
         _logger = logger;
+        _disposalTokens = EzIPC.Init(this, InternalName, SafeWrapper.IPCException);
 
         _framework.Update += OnUpdate;
     }
@@ -42,10 +39,10 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
         _framework.Update -= OnUpdate;
         IpcInvoke.TryOnFrameworkThread(_framework, () =>
         {
-            if (IsPluginLoaded(InternalName) && _disabledByQuestionable && !IsPluginEnabled())
+            if (IsPluginLoaded(InternalName) && _disabledByQuestionable && !_isPluginEnabled())
             {
                 _logger.LogDebug("Re-enabling YesAlready on dispose");
-                SetPluginEnabled(true);
+                _setPluginEnabled(true);
             }
 
             _disabledByQuestionable = false;
@@ -62,11 +59,11 @@ internal sealed class YesAlreadyIpc : Ipc, IDisposable
                                _questController.AutomationType != QuestController.EAutomationType.Manual) &&
                               !_territoryData.IsDutyInstance(_clientState.TerritoryType);
         (bool? setEnabled, _disabledByQuestionable) =
-            DecideToggle(hasActiveQuest, IsPluginEnabled(), _disabledByQuestionable);
+            DecideToggle(hasActiveQuest, _isPluginEnabled(), _disabledByQuestionable);
         if (setEnabled is { } enabled)
         {
             _logger.LogDebug("Requested YesAlready {State}", enabled ? "on" : "off");
-            SetPluginEnabled(enabled);
+            _setPluginEnabled(enabled);
         }
     }
 

@@ -61,9 +61,9 @@ public sealed class DialogueChoiceHandlerTests
             new()
             {
                 Type = EDialogChoiceType.List,
-                Answer = ExcelRef.FromSheetValue("Seek Passage to the Gold Saucer")
-            }
-        ]
+                Answer = ExcelRef.FromSheetValue("Seek Passage to the Gold Saucer"),
+            },
+        ],
     };
 
     private static void AssertMenu(QuestStep nextStep, bool checkAllSteps, bool nextReady, IDataManager? manager = null)
@@ -79,7 +79,7 @@ public sealed class DialogueChoiceHandlerTests
         var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
             StartedQuest = new(started),
-            NextQuest = new(next)
+            NextQuest = new(next),
         };
         var controller = TestQuestController.Create(tracker: tracker);
         Assert.Same(nextReady ? tracker.NextQuest : tracker.StartedQuest, controller.CurrentQuest);
@@ -110,7 +110,7 @@ public sealed class DialogueChoiceHandlerTests
         var manager = Substitute.For<IDataManager>();
         manager.GetExcelSheet<Lumina.Excel.Sheets.Quest>().ReturnsForAnyArgs(quests);
         manager.GetExcelSheet<QuestDialogueText>().ReturnsForAnyArgs(rows);
-        string Text(string key) => rows.First(x => x.Key.ExtractText() == prefix + key).Value.ExtractText();
+        string Text(string key) => rows.First(x => string.Equals(x.Key.ExtractText(), prefix + key, StringComparison.Ordinal)).Value.ExtractText();
 
         var state = new FakeQuestGameState();
         var catalog = new FakeQuestCatalog();
@@ -119,7 +119,7 @@ public sealed class DialogueChoiceHandlerTests
         var functions = new QuestFunctions(catalog, state, new AlliedSocietyData(), new Configuration(), Substitute.For<IChatGui>());
         var tracker = new QuestProgressTracker(functions, null!, null!, NullLogger<QuestProgressTracker>.Instance)
         {
-            StartedQuest = new(quest, stage)
+            StartedQuest = new(quest, stage),
         };
         var resolver = new DialogueReferenceResolver(new ExcelFunctions(manager, Substitute.For<ISeStringEvaluator>(), NullLogger<ExcelFunctions>.Instance));
         List<string?> answers = [.. shown.Select(Text)];

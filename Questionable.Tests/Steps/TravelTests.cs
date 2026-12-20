@@ -78,11 +78,13 @@ public sealed class TravelTests
             Travel.InteractTarget(new QuestStep { InteractionType = type, EnemySpawnType = spawn, DataId = 1007541 }));
 
     [Theory]
-    [InlineData(EInteractionType.AttuneAetherCurrent, true)]
-    [InlineData(EInteractionType.AttuneAethernetShard, true)]
-    [InlineData(EInteractionType.Interact, false)]
-    public void AttuneAfterFight_TravelsBack(EInteractionType type, bool expected) =>
-        Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type }));
+    [InlineData(EInteractionType.AttuneAetherCurrent, 300u, true)]
+    [InlineData(EInteractionType.Interact, 300u, true)]
+    [InlineData(EInteractionType.UseItem, null, true)]
+    [InlineData(EInteractionType.WalkTo, 300u, false)]
+    [InlineData(EInteractionType.WaitForNpcAtPosition, 300u, false)]
+    public void StepAfterFight_TravelsBack(EInteractionType type, uint? dataId, bool expected) =>
+        Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type, DataId = dataId }));
 
     [Theory]
     [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]

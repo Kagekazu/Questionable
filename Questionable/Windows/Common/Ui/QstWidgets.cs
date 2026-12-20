@@ -241,7 +241,7 @@ internal static class QstWidgets
     {
         float scale = ImGuiHelpers.GlobalScale;
         string current = selected;
-        if (!pages.Any(x => x.Id == current))
+        if (!pages.Any(x => string.Equals(x.Id, current, StringComparison.Ordinal)))
             selected = pages[0].Id;
 
         bool narrow = ImGui.GetContentRegionAvail().X < 560f * scale;
@@ -295,7 +295,7 @@ internal static class QstWidgets
                             if (hits != null && !hits.ContainsKey(page.Id))
                                 continue;
 
-                            if (page.Group != group)
+                            if (!string.Equals(page.Group, group, StringComparison.Ordinal))
                             {
                                 group = page.Group;
                                 ImGui.Spacing();
@@ -310,7 +310,7 @@ internal static class QstWidgets
                             }
 
                             string? badge = hits?[page.Id].ToString(CultureInfo.CurrentCulture);
-                            if (MenuRow(page.Id, page.Icon, page.Label, page.Id == selected, iconsOnly, rowHeight, badge))
+                            if (MenuRow(page.Id, page.Icon, page.Label, string.Equals(page.Id, selected, StringComparison.Ordinal), iconsOnly, rowHeight, badge))
                                 selected = page.Id;
                             ImGui.Dummy(new Vector2(0, 2f * scale));
                         }
@@ -327,7 +327,7 @@ internal static class QstWidgets
 
         ImGui.SameLine();
         string open = selected;
-        return new PageScope(id, pages.First(x => x.Id == open).Label);
+        return new PageScope(id, pages.First(x => string.Equals(x.Id, open, StringComparison.Ordinal)).Label);
     }
 
     // The window's own clip rect stops at its padding.
@@ -475,7 +475,7 @@ internal static class QstWidgets
 
     private static float PageFade(string id, string key)
     {
-        if (!PageFades.TryGetValue(id, out (string Key, float Fade) page) || page.Key != key)
+        if (!PageFades.TryGetValue(id, out (string Key, float Fade) page) || !string.Equals(page.Key, key, StringComparison.Ordinal))
             page = (key, PageFades.ContainsKey(id) ? 0f : 1f);
         else if (page.Fade < 1f)
         {

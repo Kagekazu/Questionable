@@ -30,7 +30,7 @@ internal static class MoveTo
                 {
                     InteractionType: EInteractionType.AttuneAetheryte
                             or EInteractionType.RegisterFreeOrFavoredAetheryte,
-                    Aetheryte: { } aetheryteLocation
+                    Aetheryte: { } aetheryteLocation,
                 })
             {
                 return CreateMoveTasks(step, aetheryteData.Locations[aetheryteLocation]);
