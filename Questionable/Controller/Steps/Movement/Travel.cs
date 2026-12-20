@@ -54,7 +54,7 @@ internal static class Travel
             : 0;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false, bool AtPosition = false) : ITask
+        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -94,7 +94,6 @@ internal static class Travel
         private int _walkFails;
         private bool _started;
         private uint _zone;
-        private bool _byPosition;
         private bool _escort;
         private bool _escortTried;
         private DateTime? _catchUpSince;
@@ -135,7 +134,6 @@ internal static class Travel
             if (HeldBack())
                 return false;
 
-            _byPosition = false;
             _escort = Task.DataId is { } escorted && NearPlayer(escorted);
             _escortTried = _escort;
             _catchUpSince = null;
@@ -158,7 +156,10 @@ internal static class Travel
 
         internal string Call => mappingTheRealm.LastCall;
 
-        private bool UseId => Task.DataId != null && !_byPosition && !(Task.AtPosition && Task.Position != null);
+        // By id MappingTheRealm goes to the first spot it knows, not where the NPC or object stands during the quest (4358).
+        private bool UseId => ById(Task.DataId, Task.Position);
+
+        internal static bool ById(uint? dataId, Vector3? position) => dataId != null && position == null;
 
         private bool OnQuestMount => gameFunctions.IsQuestMount(GameFunctions.GetMountId());
 
@@ -350,8 +351,6 @@ internal static class Travel
 
         internal static bool LeftOpening(uint target, uint here) => target != here && QuestFunctions.IsOpeningZone(target);
 
-        internal static bool IsUnindexed(string message) => message.Contains("no indexed location", StringComparison.Ordinal);
-
         private Vector3? Goal => GoalOf(_escort,
             Task.DataId is { } id ? gameFunctions.FindObjectByDataId(id)?.Position : null, Task.Position);
 
@@ -411,16 +410,6 @@ internal static class Travel
 
             if (_route is not { IsCompleted: true })
                 return ETaskResult.StillRunning;
-
-            // Some targets have no known location; only the step's position works for them (1516).
-            if (_route is { IsFaulted: true } byId && UseId && Task.Position != null &&
-                IsUnindexed(byId.Exception!.GetBaseException().Message))
-            {
-                logger.LogInformation("MappingTheRealm doesn't know where {DataId} is, travelling to the step's position", Task.DataId);
-                _byPosition = true;
-                Restart(TimeSpan.Zero);
-                return ETaskResult.StillRunning;
-            }
 
             if (_route is { IsFaulted: true } faulted)
                 throw new TaskException(_LE("MappingTheRealm couldn't reach {0} ({1}): {2}", TerritoryData.GetNameAndId(Task.TerritoryId),

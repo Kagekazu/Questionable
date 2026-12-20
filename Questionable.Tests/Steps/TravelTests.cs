@@ -66,6 +66,14 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.KeepsRoute(routeOpen, pathing));
 
     [Theory]
+    [InlineData(1007541u, true, false)]
+    [InlineData(2001563u, true, false)]
+    [InlineData(1007541u, false, true)]
+    [InlineData(null, true, false)]
+    public void ById_OnlyWithoutPosition(uint? dataId, bool hasPosition, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.ById(dataId, hasPosition ? Vector3.One : null));
+
+    [Theory]
     [InlineData(EInteractionType.Interact, null, true)]
     [InlineData(EInteractionType.WaitForNpcAtPosition, null, false)]
     [InlineData(EInteractionType.Combat, EEnemySpawnType.AutoOnEnterArea, false)]
@@ -85,12 +93,6 @@ public sealed class TravelTests
     [InlineData(EInteractionType.WaitForNpcAtPosition, 300u, false)]
     public void StepAfterFight_TravelsBack(EInteractionType type, uint? dataId, bool expected) =>
         Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type, DataId = dataId }));
-
-    [Theory]
-    [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]
-    [InlineData("local navigation stopped following the path at <25.2, 1.0, 0.4>", false)]
-    public void UnindexedTarget_UsesPosition(string message, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.IsUnindexed(message));
 
     [Theory]
     [InlineData(true, 0, true)]

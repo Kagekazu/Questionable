@@ -26,3 +26,4 @@
 - Feature: New setting "Try quests without a path" on the Questing page, off by default. Questionable then also does about 600 quests nobody has made a path for, reading the steps from the game. They're untested, so stay at your keyboard; the journal marks them with a flask. -Kage
 - Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
 - Bug fix: When you're attacked while talking to someone or using something and the fight ends further away, Questionable now walks back instead of stopping with "Too far away". -Kage
+- Bug fix: Questionable now walks to NPCs where they stand during a quest. Before, it sometimes went to the NPC's usual spot, in some quests hundreds of yalms away. -Kage
