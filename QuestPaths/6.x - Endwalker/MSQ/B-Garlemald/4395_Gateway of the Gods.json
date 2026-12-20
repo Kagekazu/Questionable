@@ -35,14 +35,7 @@
         {
           "DataId": 1042016,
           "Position": [-483.299, 10.889291, -677.4243],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB116_04395_Q3_000_206",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 2012112,
@@ -53,16 +46,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 785,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5

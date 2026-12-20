@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDY702_03132_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

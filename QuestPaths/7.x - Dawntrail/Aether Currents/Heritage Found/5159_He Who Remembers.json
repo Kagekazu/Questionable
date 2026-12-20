@@ -21,14 +21,7 @@
         {
           "DataId": 1050668,
           "Position": [195.08655, 88.5662, 669.36743],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGZF105_05159_Q1_100_006",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

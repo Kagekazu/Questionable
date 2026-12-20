@@ -8,13 +8,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZF001_04256_Q1_000_004",
-          "Answer": "TEXT_AKTKZF001_04256_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

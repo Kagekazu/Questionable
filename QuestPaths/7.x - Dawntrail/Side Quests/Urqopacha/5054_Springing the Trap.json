@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGZB204_05054_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

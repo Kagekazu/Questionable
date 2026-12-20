@@ -28,24 +28,10 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_BANARK001_04545_Q4_000_081",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_BANARK001_04545_Q5_000_115",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

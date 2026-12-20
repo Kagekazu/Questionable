@@ -9,18 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDY301_03015_Q5_000_000",
-          "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDY301_03015_Q6_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -94,13 +82,6 @@
     },
     {
       "Sequence": 10,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDY301_03015_Q7_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANDWA006_03901_Q1_000_000",
-          "Answer": "TEXT_BANDWA006_03901_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

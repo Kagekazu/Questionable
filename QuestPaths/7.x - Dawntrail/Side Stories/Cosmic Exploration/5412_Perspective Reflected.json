@@ -49,13 +49,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGWZ202_05412_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_KINGWZ202_05412_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

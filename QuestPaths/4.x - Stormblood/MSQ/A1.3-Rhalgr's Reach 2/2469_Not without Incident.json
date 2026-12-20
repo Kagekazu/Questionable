@@ -18,14 +18,7 @@
         {
           "DataId": 1020442,
           "Position": [-357.65625, 8.000015, 45.822754],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDA139_02469_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -42,16 +35,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 680,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 238,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5

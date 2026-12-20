@@ -37,13 +37,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBNIN600_01688_Q1_000_000",
-          "Answer": "TEXT_JOBNIN600_01688_A1_000_010"
-        }
-      ],
       "Steps": []
     },
     {
@@ -56,15 +49,8 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1013920,
-          "Position": [259.60168, 4.4031205, 715.3887],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,

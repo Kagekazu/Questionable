@@ -49,14 +49,6 @@
 	},
 	{
 	  "Sequence": 255,
-	  "DialogueChoices":
-	  [
-	  {
-	  	"Prompt": "TEXT_CLSALC700_02440_Q1_00",
-	  	"Answer": "TEXT_CLSALC700_02440_A1_01",
-	  	"Type": "List"
-	  }
-	  ],
 	  "Steps": []
 	}
 	]

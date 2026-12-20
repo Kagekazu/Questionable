@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKZG020_04295_Q1_000_011",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

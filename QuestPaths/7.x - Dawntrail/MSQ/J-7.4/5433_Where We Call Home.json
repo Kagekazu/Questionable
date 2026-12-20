@@ -15,15 +15,7 @@
           "DataId": 1056173,
           "Position": [293.96497, -98, -281.6358],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 1338,
-		  "DialogueChoices":
-			[
-			{
-				"Prompt": "TEXT_KINGMJ108_05433_SYSTEM_000_032",
-				"Type": "YesNo",
-				"Yes": true
-			}
-			]
+          "TargetTerritoryId": 1338
         }
       ]
     },
@@ -47,17 +39,10 @@
       "Sequence": 4
     },
 	{
-      "Sequence": 5,
-      "TerritoryId": 1332,
-      "Steps": [
-        {
-          "DataId": 1056268,
-          "Position": [264.7898, -115, -630.7317],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
-    },
+	  "Sequence": 5,
+	  "SinglePlayerDutyOptions": {"Enabled": true},
+	  "Steps": []
+	},
     {
       "Sequence": 255,
       "Steps": []

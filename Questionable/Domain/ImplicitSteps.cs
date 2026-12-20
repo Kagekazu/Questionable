@@ -22,8 +22,11 @@ internal static class ImplicitSteps
 
     private static bool FillStage(QuestSequence sequence, IReadOnlyList<StageTarget> targets, QuestStep? last)
     {
-        // An answer or a place can't say which of several targets it is for.
-        if (targets.Count == 0 || (targets.Count > 1 && (sequence.DialogueChoices.Count > 0 || sequence.Position != null)))
+        // An answer, a place or a battle can't say which of several targets it is for.
+        if (targets.Count == 0 || (targets.Count > 1 &&
+                (sequence.DialogueChoices.Count > 0 || sequence.Position != null || sequence.SinglePlayerDutyOptions != null)))
+            return false;
+        if (sequence.SinglePlayerDutyOptions != null && targets[0].Type is not (EInteractionType.Interact or EInteractionType.UseItem))
             return false;
 
         List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
@@ -36,10 +39,21 @@ internal static class ImplicitSteps
                     ? Vector3.Distance(x.Position, last.Position!.Value)
                     : float.MaxValue).First();
             left.Remove(next);
+            uint zone = last?.TargetTerritoryId ?? last?.TerritoryId ?? 0;
             last = next.ToStep();
+            // The marker is inside the duty; the player queues from where the last step ended.
+            if (next.Duty != null)
+                last.TerritoryId = zone;
             if (targets.Count > 1)
                 last.CompletionQuestVariablesFlags = [null, null, null, null, null, new((byte)(128 >> targets.IndexOf(next)))];
             sequence.Steps.Add(last);
+        }
+
+        if (sequence.SinglePlayerDutyOptions != null)
+        {
+            last!.InteractionType = EInteractionType.SinglePlayerDuty;
+            last.SinglePlayerDutyOptions = sequence.SinglePlayerDutyOptions;
+            sequence.SinglePlayerDutyOptions = null;
         }
 
         last!.DialogueChoices = sequence.DialogueChoices;

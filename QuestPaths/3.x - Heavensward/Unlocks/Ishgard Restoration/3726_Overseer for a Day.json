@@ -11,11 +11,6 @@
       "Sequence": 1,
       "DialogueChoices": [
         {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKHA102_03726_Q1_000_000",
-          "Yes": true
-        },
-        {
           "Type": "List",
           "Prompt": "TEXT_LUCKHA102_03726_Q2_000_000",
           "Answer": "TEXT_LUCKHA102_03726_A2_000_002"

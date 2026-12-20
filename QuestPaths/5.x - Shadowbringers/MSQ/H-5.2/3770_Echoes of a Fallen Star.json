@@ -24,13 +24,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKMH110_03770_Q1_000_600",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

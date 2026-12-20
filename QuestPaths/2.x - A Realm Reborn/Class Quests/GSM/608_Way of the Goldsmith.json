@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSGLD011_00608_A1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

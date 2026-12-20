@@ -60,13 +60,6 @@
     },
     {
       "Sequence": 8,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL070_01473_Q1_000_000",
-          "Answer": "TEXT_BANALL070_01473_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

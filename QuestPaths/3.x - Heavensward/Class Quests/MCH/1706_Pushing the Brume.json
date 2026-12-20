@@ -92,13 +92,6 @@
     {
       "Sequence": 255,
       "NextQuestId": 1707,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBMCH520_01706_Q1_000_000",
-          "Answer": "TEXT_JOBMCH520_01706_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

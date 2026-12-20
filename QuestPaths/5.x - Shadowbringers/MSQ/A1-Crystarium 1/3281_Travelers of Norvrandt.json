@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKMA103_03281_Q1_000_002",
-          "Answer": "TEXT_LUCKMA103_03281_A1_000_003"
-        }
-      ],
       "Steps": []
     },
     {
@@ -21,19 +14,7 @@
         {
           "DataId": 1030533,
           "Position": [117.997925, 14.649025, 7.156433],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA103_03281_Q2_000_011",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA103_03281_Q0_100_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -81,14 +62,7 @@
         {
           "DataId": 1030610,
           "Position": [65.11023, 1.7160122, 249.7749],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA103_03281_Q3_000_062",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -99,14 +73,7 @@
         {
           "DataId": 1030533,
           "Position": [117.997925, 14.649025, 7.156433],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA103_03281_Q4_000_071",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1028923,

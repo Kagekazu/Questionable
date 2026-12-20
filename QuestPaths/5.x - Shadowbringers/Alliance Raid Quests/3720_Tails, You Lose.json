@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKTA110_03720_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

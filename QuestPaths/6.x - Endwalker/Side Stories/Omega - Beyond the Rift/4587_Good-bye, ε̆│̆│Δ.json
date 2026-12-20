@@ -58,13 +58,6 @@
     },
     {
       "Sequence": 8,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDR602_04587_Q4_000_294",
-          "Answer": "TEXT_STMBDR602_04587_A4_000_295"
-        }
-      ],
       "Steps": []
     },
     {

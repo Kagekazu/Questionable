@@ -40,27 +40,11 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMC113_04909_Q1_000_090",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 829,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6

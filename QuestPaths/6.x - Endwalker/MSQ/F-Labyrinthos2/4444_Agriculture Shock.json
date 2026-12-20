@@ -29,14 +29,7 @@
         {
           "DataId": 1040402,
           "Position": [422.61563, 65.31176, -121.74779],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMF106_04444_Q3_000_125",
-              "Answer": "TEXT_AKTKMF106_04444_A3_000_126"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -86,13 +79,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMF106_04444_Q4_000_272",
-          "Answer": "TEXT_AKTKMF106_04444_A4_000_273"
-        }
-      ],
       "Steps": []
     }
   ]

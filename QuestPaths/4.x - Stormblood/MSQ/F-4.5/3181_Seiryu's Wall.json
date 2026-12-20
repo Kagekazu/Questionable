@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDF103_03181_Q1_000_031",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

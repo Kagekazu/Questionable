@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDA502_02520_Q1_000_081",
-          "Answer": "TEXT_STMBDA502_02520_A1_000_082"
-        }
-      ],
       "Steps": []
     },
     {

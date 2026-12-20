@@ -51,13 +51,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSMIN700_02558_Q1_000_000",
-          "Answer": "TEXT_CLSMIN700_02558_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     }
   ]

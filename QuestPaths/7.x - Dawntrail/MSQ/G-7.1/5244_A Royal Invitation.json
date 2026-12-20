@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMG101_05244_SYSTEM_000_301",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

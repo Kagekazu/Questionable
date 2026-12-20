@@ -15,13 +15,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKCT202_04768_Q2_000_000",
-          "Answer": "TEXT_AKTKCT202_04768_A2_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

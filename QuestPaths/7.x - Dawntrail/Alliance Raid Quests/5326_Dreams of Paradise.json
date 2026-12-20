@@ -5,24 +5,10 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGEA201_05326_Q2_000_000",
-          "Answer": "TEXT_KINGEA201_05326_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGEA201_05326_SYSTEM_000_103",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

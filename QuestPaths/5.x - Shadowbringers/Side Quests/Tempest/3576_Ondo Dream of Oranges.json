@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZJ013_03576_Q1_000_000",
-          "Answer": "TEXT_LUCKZJ013_03576_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -28,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZJ013_03576_Q2_000_000",
-          "Answer": "TEXT_LUCKZJ013_03576_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

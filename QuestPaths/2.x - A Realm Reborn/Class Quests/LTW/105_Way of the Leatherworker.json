@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSTAN000_00105_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

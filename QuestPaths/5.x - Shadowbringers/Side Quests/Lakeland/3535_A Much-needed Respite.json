@@ -16,13 +16,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKZH303_03535_Q3_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

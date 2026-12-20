@@ -23,13 +23,6 @@
           "DataId": 1023368,
           "Position": [-151.04907, 26.307241, -405.66113],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ992_02886_Q3_000_000",
-              "Answer": "TEXT_STMBDZ992_02886_A3_000_001",
-              "Type": "List"
-            }
-          ],
           "CompletionQuestVariablesFlags": [
             null,
             null,
@@ -43,13 +36,6 @@
           "DataId": 1023370,
           "Position": [-171.52673, 27.253004, -434.7448],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ992_02886_Q5_000_000",
-              "Answer": "TEXT_STMBDZ992_02886_A5_000_001",
-              "Type": "List"
-            }
-          ],
           "CompletionQuestVariablesFlags": [
             null,
             null,
@@ -63,13 +49,6 @@
           "DataId": 1023369,
           "Position": [-99.01581, 26.22153, -351.67468],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ992_02886_Q4_000_000",
-              "Answer": "TEXT_STMBDZ992_02886_A4_000_001",
-              "Type": "List"
-            }
-          ],
           "CompletionQuestVariablesFlags": [
             null,
             null,
@@ -83,13 +62,6 @@
           "DataId": 1023367,
           "Position": [-104.84479, 37.903877, -343.34332],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ992_02886_Q2_000_000",
-              "Answer": "TEXT_STMBDZ992_02886_A2_000_001",
-              "Type": "List"
-            }
-          ],
           "CompletionQuestVariablesFlags": [
             null,
             null,
@@ -102,14 +74,7 @@
         {
           "DataId": 1023366,
           "Position": [-82.749695, 37.76457, -351.0338],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDZ992_02886_Q1_000_000",
-              "Answer": "TEXT_STMBDZ992_02886_A1_000_001",
-              "Type": "List"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

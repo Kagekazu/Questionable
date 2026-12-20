@@ -17,16 +17,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1026869,
-          "Position": [67.3685, -8.06071, 110.918],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "$": "auto: todo location -> 1026869 (Kipih Jakkya)"
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 4,

@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDA312_02488_Q1_000_013",
-          "Answer": "TEXT_STMBDA312_02488_A1_000_014"
-        }
-      ],
       "Steps": []
     },
     {

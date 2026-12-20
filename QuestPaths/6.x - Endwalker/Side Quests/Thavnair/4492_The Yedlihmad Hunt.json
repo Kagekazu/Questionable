@@ -23,14 +23,7 @@
             "StepIf": {
               "NotTargetable": true
             }
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA204_04492_Q1_000_054",
-              "Yes": true
-            }
-          ]
+          }
         },
         {
           "DataId": 1041390,

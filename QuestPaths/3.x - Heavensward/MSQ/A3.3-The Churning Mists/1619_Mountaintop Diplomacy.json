@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_HEAVNA318_01619_Q1_000_001",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

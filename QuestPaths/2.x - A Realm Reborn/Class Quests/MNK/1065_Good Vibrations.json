@@ -10,13 +10,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBMNK451_01065_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

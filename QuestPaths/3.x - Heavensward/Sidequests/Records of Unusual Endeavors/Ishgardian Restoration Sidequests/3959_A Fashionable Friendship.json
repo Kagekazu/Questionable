@@ -19,13 +19,6 @@
           "DataId": 1034095,
           "Position": [26.847, -20, 88.9727],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKHZ103_03959_Q1_000_000",
-              "Answer": "TEXT_LUCKHZ103_03959_A1_000_001",
-              "Type": "List"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
         },
         {

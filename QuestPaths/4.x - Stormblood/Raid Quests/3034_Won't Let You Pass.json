@@ -14,14 +14,7 @@
         {
           "DataId": 1021947,
           "Position": [476.73767, 69.83099, 526.604],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDR204_03034_SYSTEM_000_026",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1024853,
@@ -44,16 +37,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 756,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 288,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

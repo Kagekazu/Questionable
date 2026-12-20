@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANSEA001_00107_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

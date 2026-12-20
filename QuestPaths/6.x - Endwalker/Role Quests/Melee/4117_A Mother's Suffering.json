@@ -12,11 +12,6 @@
       "DialogueChoices": [
         {
           "Type": "List",
-          "Prompt": "TEXT_AKTKBA331_04117_Q1_000_000",
-          "Answer": "TEXT_AKTKBA331_04117_A1_000_001"
-        },
-        {
-          "Type": "List",
           "Prompt": "TEXT_AKTKBA331_04117_Q2_000_000",
           "Answer": "TEXT_AKTKBA331_04117_A2_000_002"
         }
@@ -29,13 +24,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKBA331_04117_Q4_000_000",
-          "Answer": "TEXT_AKTKBA331_04117_A4_000_001"
-        }
-      ],
       "Steps": []
     },
     {

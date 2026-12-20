@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANARK006_04550_Q1_000_007",
-          "Answer": "TEXT_BANARK006_04550_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSBSM630_02616_Q1_000_000",
-          "Answer": "TEXT_CLSBSM630_02616_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

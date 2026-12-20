@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKSA350_04096_Q1_000_100",
-          "Answer": "TEXT_LUCKSA350_04096_A1_000_100"
-        }
-      ],
       "Steps": []
     }
   ]

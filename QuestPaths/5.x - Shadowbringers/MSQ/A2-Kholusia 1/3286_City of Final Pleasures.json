@@ -15,14 +15,7 @@
           "DataId": 1027452,
           "Position": [-310.62793, 19.405178, 405.2948],
           "InteractionType": "AcceptQuest",
-          "PickUpQuestId": 3360,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA205_03286_Q0_000_048",
-              "Yes": true
-            }
-          ]
+          "PickUpQuestId": 3360
         },
         {
           "DataId": 1030763,
@@ -88,13 +81,6 @@
     },
     {
       "Sequence": 8,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKMA205_03286_Q1_000_152",
-          "Answer": "TEXT_LUCKMA205_03286_A1_000_153"
-        }
-      ],
       "Steps": []
     },
     {

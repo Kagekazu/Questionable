@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMA104_04360_Q4_000_135",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -47,35 +40,14 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMA104_04360_Q3_000_130",
-          "Answer": "TEXT_AKTKMA104_04360_A3_000_131"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMA104_04360_Q5_000_150",
-          "Answer": "TEXT_AKTKMA104_04360_A5_000_151"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMA104_04360_Q6_000_170",
-          "Answer": "TEXT_AKTKMA104_04360_A6_000_171"
-        }
-      ],
       "Steps": []
     },
     {

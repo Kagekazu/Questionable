@@ -36,16 +36,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1056,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 869,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5

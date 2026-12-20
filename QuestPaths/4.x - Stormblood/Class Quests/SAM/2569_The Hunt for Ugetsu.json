@@ -29,13 +29,6 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBSAM680_02569_Q1_000_041",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

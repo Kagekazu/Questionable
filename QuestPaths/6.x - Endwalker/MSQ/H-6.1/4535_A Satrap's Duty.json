@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMH110_04535_Q3_000_003",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -24,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMH110_04535_Q2_000_000",
-          "Answer": "TEXT_AKTKMH110_04535_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

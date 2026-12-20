@@ -6,13 +6,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSTAN002_00135_Q1_000_1",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

@@ -34,13 +34,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSMIN680_02557_Q1_000_000",
-          "Answer": "TEXT_CLSMIN680_02557_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGBB101_04848_Q3_000_000",
-          "Yes": true
-        }
-      ],
       "NextQuestId": 4849,
       "Steps": []
     }

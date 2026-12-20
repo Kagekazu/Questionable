@@ -36,13 +36,6 @@
               "NotTargetable": true
             }
           },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMC107_04405_Q1_000_043",
-              "Yes": true
-            }
-          ],
           "Comment": "retry point"
         },
         {

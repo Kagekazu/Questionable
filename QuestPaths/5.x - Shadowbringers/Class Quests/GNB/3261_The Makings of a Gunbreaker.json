@@ -22,13 +22,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKBB101_03261_Q1_000_081",
-          "Yes": true
-        }
-      ],
       "NextQuestId": 3262,
       "Steps": []
     }

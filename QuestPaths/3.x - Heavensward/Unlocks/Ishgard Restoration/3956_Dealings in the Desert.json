@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKHA202_03956_Q1_000_000",
-          "Answer": "TEXT_LUCKHA202_03956_A1_000_001"
-        }
-      ],
       "NextQuestId": 3957,
       "Steps": []
     }

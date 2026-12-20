@@ -34,13 +34,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGMC109_04905_Q1_000_000",
-          "Answer": "TEXT_KINGMC109_04905_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

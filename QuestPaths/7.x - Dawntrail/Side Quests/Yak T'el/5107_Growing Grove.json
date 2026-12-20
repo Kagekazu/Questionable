@@ -32,13 +32,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGZD108_05107_Q1_000_000",
-          "Answer": "TEXT_KINGZD108_05107_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

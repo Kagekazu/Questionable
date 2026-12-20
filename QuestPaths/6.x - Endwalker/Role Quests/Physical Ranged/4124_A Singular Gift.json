@@ -41,13 +41,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKBA441_04124_SYSTEM_101_121",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

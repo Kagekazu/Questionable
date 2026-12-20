@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMK102_04736_Q1_000_009",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -24,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMK102_04736_Q2_000_094",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -47,16 +33,7 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 822,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8

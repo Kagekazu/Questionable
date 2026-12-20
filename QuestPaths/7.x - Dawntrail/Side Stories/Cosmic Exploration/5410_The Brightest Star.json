@@ -61,18 +61,6 @@
             2,
             3,
             4
-          ],
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWK202_05410_Q2_000_000",
-              "Type": "YesNo",
-              "Yes": true
-            },
-            {
-              "Prompt": "TEXT_KINGWK202_05410_Q3_000_000",
-              "Type": "List",
-              "Answer": "TEXT_KINGWK202_05410_A3_000_001"
-            }
           ]
         }
       ]

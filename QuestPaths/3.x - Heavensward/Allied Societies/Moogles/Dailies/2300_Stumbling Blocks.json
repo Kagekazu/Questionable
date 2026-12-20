@@ -23,14 +23,7 @@
         {
           "DataId": 1017384,
           "Position": [-651.51447, 73, 217.2732],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANMOG303_02300_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_BANMOG303_02300_A1_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

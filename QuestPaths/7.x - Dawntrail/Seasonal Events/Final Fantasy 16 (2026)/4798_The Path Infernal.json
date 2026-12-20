@@ -8,21 +8,10 @@
     },
     {
       "Sequence": 1,
-      "Steps": [
-        {
-          "DataId": 1046055,
-          "Position": {
-            "X": -30.1977,
-            "Y": 10.2693,
-            "Z": -258.137
-          },
-          "TerritoryId": 133,
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -44,13 +33,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -59,14 +41,7 @@
         {
           "DataId": 1046053,
           "TerritoryId": 145,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1046053,

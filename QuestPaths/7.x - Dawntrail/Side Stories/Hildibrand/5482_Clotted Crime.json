@@ -9,18 +9,10 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 2015340,
-          "Position": [218.085, 88.3212, 633.312],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": false
-          },
-          "$": "auto: todo location -> 2015340 (destination)"
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": false
+      },
+      "Steps": []
     },
     {
       "Sequence": 2

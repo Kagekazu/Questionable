@@ -30,14 +30,7 @@
         {
           "DataId": 1001000,
           "Position": [-32.028687, 41.499985, 208.39233],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSARM451_00283_Q1_000_000",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

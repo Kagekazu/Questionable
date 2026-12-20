@@ -33,13 +33,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKLZ001_03242_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_LUCKLZ001_03242_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

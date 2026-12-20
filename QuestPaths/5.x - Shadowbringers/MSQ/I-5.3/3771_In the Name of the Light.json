@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKMI101_03771_Q3_000_148",
-          "Answer": "TEXT_LUCKMI101_03771_A3_000_149"
-        }
-      ],
       "Steps": []
     },
     {

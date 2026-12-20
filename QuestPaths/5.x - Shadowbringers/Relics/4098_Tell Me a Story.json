@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKSA352_04098_Q1_000_100",
-          "Answer": "TEXT_LUCKSA352_04098_A1_000_100"
-        }
-      ],
       "Steps": []
     },
     {

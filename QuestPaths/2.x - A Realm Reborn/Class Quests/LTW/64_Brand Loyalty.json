@@ -26,13 +26,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSTAN008_00064_Q1_000_1",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

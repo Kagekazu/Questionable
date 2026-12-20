@@ -9,11 +9,6 @@
           "Type": "List",
           "Prompt": "TEXT_AKTKCT103_04732_Q1_000_000",
           "Answer": "TEXT_AKTKCT103_04732_A1_000_002"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKCT103_04732_Q2_000_000",
-          "Answer": "TEXT_AKTKCT103_04732_A2_000_001"
         }
       ],
       "Steps": []

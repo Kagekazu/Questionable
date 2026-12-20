@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL040_01470_Q1_000_000",
-          "Answer": "TEXT_BANALL040_01470_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {
@@ -28,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL040_01470_Q2_000_000",
-          "Answer": "TEXT_BANALL040_01470_A2_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

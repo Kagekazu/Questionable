@@ -17,18 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANANA001_03036_Q2_000_000",
-          "Answer": "TEXT_BANANA001_03036_A2_000_001"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANANA001_03036_Q3_000_000",
-          "Answer": "TEXT_BANANA001_03036_A3_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

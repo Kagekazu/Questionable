@@ -31,24 +31,10 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_FESSUX001_05182_Q1_000_000",
-          "Answer": "TEXT_FESSUX001_05182_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_FESSUX001_05182_Q2_000_000",
-          "Answer": "TEXT_FESSUX001_05182_A2_000_001"
-        }
-      ],
       "NextQuestId": 5183,
       "Steps": []
     }

@@ -38,13 +38,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKUA101_04643_Q2_000_000",
-          "Answer": "TEXT_AKTKUA101_04643_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKBA501_04126_Q1_000_000",
-          "Answer": "TEXT_AKTKBA501_04126_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -41,13 +34,6 @@
     },
     {
       "Sequence": 7,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKBA501_04126_SYSTEM_000_501",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

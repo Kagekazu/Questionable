@@ -60,19 +60,7 @@
           "Position": [-137.194, 30.8449, 233.753],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [12157, 12158, 12159],
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA106_03946_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA106_03946_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "KillEnemyDataIds": [12157, 12158, 12159]
         }
       ]
     },
@@ -92,19 +80,7 @@
         {
           "DataId": 2010479,
           "Position": [-137.163, 30.845, 233.753],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA106_03946_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA106_03946_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -124,19 +100,7 @@
         {
           "DataId": 1034462,
           "Position": [-211.069, 5, 816.343],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA106_03946_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKSA106_03946_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

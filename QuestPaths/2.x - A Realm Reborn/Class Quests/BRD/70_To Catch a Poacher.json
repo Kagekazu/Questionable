@@ -21,11 +21,6 @@
       "DialogueChoices": [
         {
           "Type": "List",
-          "Prompt": "TEXT_CLSARC004_00070_Q1_000_1",
-          "Answer": "TEXT_CLSARC004_00070_A1_000_1"
-        },
-        {
-          "Type": "List",
           "Prompt": "TEXT_CLSARC004_00070_Q2_000_1",
           "Answer": "TEXT_CLSARC004_00070_A2_000_3"
         }
@@ -34,17 +29,10 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2000136,
-          "Position": [-295.85718, 23.575134, -192.34003],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5,

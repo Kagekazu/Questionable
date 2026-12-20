@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_FESYKW001_02141_Q1_000_000",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -47,13 +40,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_FESYKW001_02141_Q2_000_000",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

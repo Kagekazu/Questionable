@@ -51,17 +51,10 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1014883,
-          "Position": [151.6289, -9.190302, -64.9577],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -69,13 +62,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBDRK301_02054_Q1_000_115",
-          "Answer": "TEXT_JOBDRK301_02054_A1_000_116"
-        }
-      ],
       "NextQuestId": 2055,
       "Steps": []
     }

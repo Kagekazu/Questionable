@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSHRV550_02050_Q1_000_000",
-          "Answer": "TEXT_CLSHRV550_02050_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

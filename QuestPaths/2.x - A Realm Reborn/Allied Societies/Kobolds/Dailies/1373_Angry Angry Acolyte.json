@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANKOB310_01373_Q1_000_000",
-          "Answer": "TEXT_BANKOB310_01373_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -59,13 +52,6 @@
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANKOB310_01373_Q1_000_000",
-          "Answer": "TEXT_BANKOB310_01373_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -20,14 +20,7 @@
         {
           "DataId": 1027353,
           "Position": [-146.31879, 28.47206, -128.83197],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZC003_03386_Q1_000_000",
-              "Answer": "TEXT_LUCKZC003_03386_A1_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

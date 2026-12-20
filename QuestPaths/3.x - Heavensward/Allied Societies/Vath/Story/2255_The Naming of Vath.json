@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANGNA001_02255_Q1_000_031",
-          "Answer": "TEXT_BANGNA001_02255_A1_000_032"
-        }
-      ],
       "Steps": []
     },
     {
@@ -55,13 +48,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANGNA001_02255_Q1_000_105",
-          "Answer": "TEXT_BANGNA001_02255_A1_000_106"
-        }
-      ],
       "Steps": []
     }
   ]

@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBDRK350_02055_Q1_000_002",
-          "Answer": "TEXT_JOBDRK350_02055_A1_000_003"
-        }
-      ],
       "Steps": []
     },
     {

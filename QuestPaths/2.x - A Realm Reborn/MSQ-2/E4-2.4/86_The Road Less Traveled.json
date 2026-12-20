@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_GAIUSE416_00086_FORTEMPSGUARD00054_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

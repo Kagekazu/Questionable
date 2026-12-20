@@ -8,29 +8,10 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGKW301_05502_Q1_000_000",
-          "Answer": "TEXT_KINGKW301_05502_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGKW301_05502_Q2_000_000",
-          "Answer": "TEXT_KINGKW301_05502_A2_000_001"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGKW301_05502_Q3_000_000",
-          "Answer": "TEXT_KINGKW301_05502_A3_000_001"
-        }
-      ],
       "Steps": []
     },
     {

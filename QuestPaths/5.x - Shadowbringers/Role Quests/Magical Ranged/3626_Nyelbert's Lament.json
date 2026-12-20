@@ -9,15 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030636,
-          "Position": [342.8855, -35.843185, 76.58496],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 2

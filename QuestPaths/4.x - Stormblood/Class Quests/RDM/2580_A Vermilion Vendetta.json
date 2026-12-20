@@ -13,18 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBRDM560_02580_Q1_000_100",
-          "Answer": "TEXT_JOBRDM560_02580_A1_000_101"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBRDM560_02580_Q2_000_131",
-          "Answer": "TEXT_JOBRDM560_02580_A2_000_131"
-        }
-      ],
       "Steps": []
     },
     {
@@ -33,15 +21,8 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1021469,
-          "Position": [-289.14325, -40.63008, 420.46228],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 5,

@@ -25,23 +25,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSCUL600_02047_Q1_000_122",
-          "Answer": "TEXT_CLSCUL600_02047_A1_000_123",
-          "Type": "List"
-        },
-        {
-          "Prompt": "TEXT_CLSCUL600_02047_Q1_000_127",
-          "Answer": "TEXT_CLSCUL600_02047_A1_000_128",
-          "Type": "List"
-        },
-        {
-          "Prompt": "TEXT_CLSCUL600_02047_Q1_000_134",
-          "Answer": "TEXT_CLSCUL600_02047_A1_000_135",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

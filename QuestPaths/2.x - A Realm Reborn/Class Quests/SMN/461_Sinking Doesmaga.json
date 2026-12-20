@@ -30,26 +30,12 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSACN300_00461_Q1_000_001",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1005235,
-          "Position": [684.3823, 11.594438, 411.94775],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 8,

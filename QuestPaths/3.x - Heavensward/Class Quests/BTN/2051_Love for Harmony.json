@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSHRV580_02051_Q1_000_000",
-          "Answer": "TEXT_CLSHRV580_02051_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

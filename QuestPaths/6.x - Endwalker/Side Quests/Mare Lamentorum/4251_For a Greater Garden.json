@@ -30,14 +30,7 @@
         {
           "DataId": 2012597,
           "Position": [228.522, 98.5295, -62.7299],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZE012_04251_SYSTEM_100_022",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

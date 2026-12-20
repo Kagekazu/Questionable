@@ -12,14 +12,7 @@
           "Position": [39.29187, 1.2148079, 0.8086548],
           "TerritoryId": 212,
           "TargetTerritoryId": 212,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_MANFST207_00510_Q1_000_1",
-              "Answer": "TEXT_MANFST207_00510_A1_000_1"
-            }
-          ]
+          "InteractionType": "AcceptQuest"
         }
       ]
     },

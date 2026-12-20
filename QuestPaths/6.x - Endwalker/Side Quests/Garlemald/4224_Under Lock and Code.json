@@ -40,13 +40,6 @@
           "DataId": 1039392,
           "Position": [-378.4085, 22.105467, 535.33215],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZC015_04224_Q1_000_000",
-              "Answer": "TEXT_AKTKZC015_04224_A1_000_000"
-            }
-          ],
           "$": "any answer works, but you need all 3 to continue"
         }
       ]

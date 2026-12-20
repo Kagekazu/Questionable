@@ -6,14 +6,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSARC999_00181_Q1_000_1",
-          "Yes": true,
-          "$": "No Godbert prompt"
-        }
-      ],
       "Steps": []
     }
   ]

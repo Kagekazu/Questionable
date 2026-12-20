@@ -22,13 +22,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBSAM630_02567_Q1_000_054",
-          "Yes": true
-        }
-      ],
       "NextQuestId": 2568,
       "Steps": []
     }

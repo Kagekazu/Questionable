@@ -42,14 +42,7 @@
         {
           "DataId": 1024970,
           "Position": [40.238037, 0, 5.874695],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDC105_03026_Q1_000_000",
-              "Answer": "TEXT_STMBDC105_03026_A1_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -61,13 +54,6 @@
           "DataId": 1024974,
           "Position": [-10.330383, 0.19997318, 12.893799],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDC105_03026_EVENTAREA_WARP_000_000",
-              "Yes": true
-            }
-          ],
           "TargetTerritoryId": 744
         }
       ]

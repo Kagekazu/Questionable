@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBPST030_00362_Q1_000_000",
-          "Answer": "TEXT_SUBPST030_00362_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -40,13 +33,6 @@
     },
     {
       "Sequence": 7,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBPST030_00362_Q2_000_000",
-          "Answer": "TEXT_SUBPST030_00362_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -18,13 +18,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBBLM560_01681_Q1_000_000",
-          "Answer": "TEXT_JOBBLM560_01681_A1_000_001"
-        }
-      ],
       "NextQuestId": 1682,
       "Steps": []
     }

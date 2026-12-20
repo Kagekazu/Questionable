@@ -22,17 +22,10 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "DataId": 2001756,
-          "Position": [27.206787, 12.985352, 51.83484],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -40,13 +33,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CLSGLA101_00288_Q1_000_160",
-          "Answer": "TEXT_CLSGLA101_00288_A1_000_161"
-        }
-      ],
       "NextQuestId": 262,
       "Steps": []
     }

@@ -15,13 +15,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKSA050_03844_Q2_000_100",
-          "Answer": "TEXT_LUCKSA050_03844_A1_000_100"
-        }
-      ],
       "Steps": []
     },
     {

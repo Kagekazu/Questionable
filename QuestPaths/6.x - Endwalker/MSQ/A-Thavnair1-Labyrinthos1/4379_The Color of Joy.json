@@ -52,13 +52,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMA123_04379_Q1_000_163",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

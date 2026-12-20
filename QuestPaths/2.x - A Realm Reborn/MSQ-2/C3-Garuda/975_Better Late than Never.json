@@ -14,14 +14,7 @@
         {
           "DataId": 1000106,
           "Position": [29.007324, -19.000002, 105.485596],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSC308_00975_Q1_000_040",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1006492,

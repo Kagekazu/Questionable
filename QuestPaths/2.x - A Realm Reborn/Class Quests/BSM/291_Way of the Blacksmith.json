@@ -5,24 +5,10 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSBSM011_00291_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSBSM011_00291_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKLA203_03232_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_LUCKLA203_03232_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKBB201_04073_Q5_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -30,13 +23,6 @@
           "DataId": 1037014,
           "Position": [0.9002075, 0.014807776, -4.3793945],
           "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBB201_04073_Q4_000_000",
-              "Answer": "TEXT_AKTKBB201_04073_A4_000_002"
-            }
-          ],
           "NextQuestId": 4074
         }
       ]

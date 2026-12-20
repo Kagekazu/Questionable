@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANNAM602_03124_Q1_000_000",
-          "Answer": "TEXT_BANNAM602_03124_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

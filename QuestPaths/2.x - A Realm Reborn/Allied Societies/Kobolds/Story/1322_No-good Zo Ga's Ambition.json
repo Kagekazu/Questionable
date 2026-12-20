@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANKOB003_01322_Q1_000_000",
-          "Answer": "TEXT_BANKOB003_01322_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

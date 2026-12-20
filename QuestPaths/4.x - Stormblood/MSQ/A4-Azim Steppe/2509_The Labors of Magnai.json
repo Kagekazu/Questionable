@@ -41,14 +41,7 @@
         {
           "DataId": 1023089,
           "Position": [66.178345, 114.904976, -8.0720825],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDA410_02509_SYSTEM_000_051",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

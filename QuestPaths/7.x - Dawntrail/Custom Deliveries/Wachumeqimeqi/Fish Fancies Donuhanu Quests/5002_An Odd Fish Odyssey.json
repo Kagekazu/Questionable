@@ -58,13 +58,6 @@
     {
       "Sequence": 255,
       "NextQuestId": 4967,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGLA507_05002_Q2_000_000",
-          "Answer": "TEXT_KINGLA507_05002_A2_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     }
   ]

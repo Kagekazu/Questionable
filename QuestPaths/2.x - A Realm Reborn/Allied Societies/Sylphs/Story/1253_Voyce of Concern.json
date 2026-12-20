@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANSYL002_01253_SYSYTEM_Q1_000_1",
-          "Answer": "TEXT_BANSYL002_01253_SYSYTEM_A1_000_1"
-        }
-      ],
       "Steps": []
     }
   ]

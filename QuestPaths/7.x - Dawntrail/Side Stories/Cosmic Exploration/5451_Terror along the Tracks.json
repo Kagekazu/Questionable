@@ -31,14 +31,7 @@
         {
           "DataId": 1053359,
           "Position": [-274.86078, 0.3795071, 130.57141],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWZ302_05451_Q1_000_000",
-              "Answer": "TEXT_KINGWZ302_05451_A1_000_001",
-              "Type": "List"
-            }
-          ]
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

@@ -14,14 +14,7 @@
           "DataId": 1054484,
           "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX101_05375_EVENTAREA_WARP_000_031",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ]
+          "TargetTerritoryId": 1305
         }
       ]
     },
@@ -34,13 +27,6 @@
           "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX101_05375_EVENTAREA_WARP_000_031",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -74,13 +60,6 @@
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX101_05375_EVENTAREA_WARP_000_031",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -121,13 +100,6 @@
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX101_05375_EVENTAREA_WARP_000_031",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -177,13 +149,6 @@
           "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX101_05375_EVENTAREA_WARP_000_031",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [

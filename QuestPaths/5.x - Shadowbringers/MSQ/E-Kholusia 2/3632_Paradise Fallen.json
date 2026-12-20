@@ -44,13 +44,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKME103_03632_Q1_000_000",
-          "Answer": "TEXT_LUCKME103_03632_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

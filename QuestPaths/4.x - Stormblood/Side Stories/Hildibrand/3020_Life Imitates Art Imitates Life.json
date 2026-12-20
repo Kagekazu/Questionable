@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CHRHDB721_03020_Q1_000_004",
-          "Answer": "TEXT_CHRHDB721_03020_A1_000_005"
-        }
-      ],
       "Steps": []
     },
     {

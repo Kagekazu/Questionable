@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBDRK650_02917_Q1_000_052",
-          "Answer": "TEXT_JOBDRK650_02917_A1_000_053"
-        }
-      ],
       "Steps": []
     },
     {
@@ -32,17 +25,10 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1022897,
-          "Position": [-166.24707, -22.88001, 289.38733],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 6

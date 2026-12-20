@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_AKTKLA101_04132_Q1_000_000",
-          "Answer": "TEXT_AKTKLA101_04132_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

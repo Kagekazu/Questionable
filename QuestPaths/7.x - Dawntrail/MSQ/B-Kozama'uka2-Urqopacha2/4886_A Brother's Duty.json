@@ -9,18 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMB107_04886_Q1_000_000",
-          "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMB107_04886_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

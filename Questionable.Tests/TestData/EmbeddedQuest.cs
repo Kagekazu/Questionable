@@ -35,7 +35,7 @@ public sealed class EmbeddedQuest
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
             .Select(x => new StageTarget(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
             {
-                Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies,
+                Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty,
             })]);
         return root;
     }
@@ -51,7 +51,7 @@ public sealed class EmbeddedQuest
     private sealed record Quest(Filled[] Filled);
 
     private sealed record Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
-        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies);
+        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty);
 
     public override string ToString() => ShortName;
 }

@@ -61,19 +61,7 @@
           "DataId": 2015406,
           "Position": [-324.0713, 164.5286, -160.31],
           "InteractionType": "Interact",
-          "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7],
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWK402_05484_Q3_000_000",
-              "Type": "YesNo",
-              "Yes": true
-            },
-            {
-              "Prompt": "TEXT_KINGWK402_05484_Q4_000_000",
-              "Type": "List",
-              "Answer": "TEXT_KINGWK402_05484_A4_000_001"
-            }
-          ]
+          "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7]
         }
       ]
     },

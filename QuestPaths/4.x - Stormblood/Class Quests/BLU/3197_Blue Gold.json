@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBAOZ400_03197_Q1_000_013",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

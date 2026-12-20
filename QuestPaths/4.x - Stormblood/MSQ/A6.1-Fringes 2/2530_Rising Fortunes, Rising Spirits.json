@@ -15,13 +15,6 @@
           "DataId": 1020573,
           "Position": [-90.68439, 50.00444, 210.46765],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDA604_02530_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ],
           "TargetTerritoryId": 612
         }
       ]

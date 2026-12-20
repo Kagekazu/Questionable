@@ -11,14 +11,7 @@
           "DataId": 1004883,
           "Position": [37.88806, 1.2000012, 4.135132],
           "TargetTerritoryId": 212,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_MANWIL302_00682_Q1_000_1",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "AcceptQuest"
         }
       ]
     },

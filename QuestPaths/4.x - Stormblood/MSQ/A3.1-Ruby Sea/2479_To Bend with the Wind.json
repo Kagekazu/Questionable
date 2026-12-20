@@ -24,14 +24,7 @@
         {
           "DataId": 1019915,
           "Position": [576.5315, 0.94003797, 849.3323],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDA303_02479_Q1_000_021",
-              "Answer": "TEXT_STMBDA303_02479_A1_000_022"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

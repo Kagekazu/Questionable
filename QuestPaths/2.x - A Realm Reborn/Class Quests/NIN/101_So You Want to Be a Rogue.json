@@ -6,13 +6,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSROG001_00101_Q1_000_040",
-          "Yes": true
-        }
-      ],
       "NextQuestId": 102,
       "Steps": []
     }

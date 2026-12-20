@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKHA001_03672_Q3_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -28,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKHA001_03672_EVENTAREA_WARP_000_117",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

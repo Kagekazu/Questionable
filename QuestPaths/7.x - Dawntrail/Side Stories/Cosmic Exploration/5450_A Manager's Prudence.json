@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGWZ301_05450_Q1_000_000",
-          "Answer": "TEXT_KINGWZ301_05450_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

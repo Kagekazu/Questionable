@@ -24,13 +24,6 @@
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGRA201_05289_SYSTEM_100_171",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

@@ -22,11 +22,6 @@
           "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_000_020",
           "PromptIsRegularExpression": true,
           "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_100_021",
-          "Yes": true
         }
       ],
       "Steps": []
@@ -45,11 +40,6 @@
               "Type": "YesNo",
               "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_000_020",
               "PromptIsRegularExpression": true,
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZA008_04187_SYSTEM_100_021",
               "Yes": true
             }
           ]

@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANDWA001_03896_Q3_000_000",
-          "Answer": "TEXT_BANDWA001_03896_A3_000_001"
-        }
-      ],
       "Steps": []
     },
     {

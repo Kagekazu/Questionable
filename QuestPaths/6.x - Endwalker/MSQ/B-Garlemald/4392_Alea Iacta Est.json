@@ -30,24 +30,10 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMB113_04392_Q1_000_031",
-          "Answer": "TEXT_AKTKMB113_04392_A1_000_032"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMB113_04392_Q2_000_051",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

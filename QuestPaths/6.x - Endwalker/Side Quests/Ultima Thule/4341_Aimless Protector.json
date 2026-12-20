@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZJ005_04341_Q1_000_001",
-          "Answer": "TEXT_AKTKZJ005_04341_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -27,14 +27,7 @@
         {
           "DataId": 1000254,
           "Position": [157.7019, 15.900381, -270.34418],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSLNC000_00023_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

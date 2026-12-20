@@ -49,13 +49,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDZ710_02813_Q1_000_031",
-          "Answer": "TEXT_STMBDZ710_02813_A1_000_032"
-        }
-      ],
       "Steps": []
     }
   ]

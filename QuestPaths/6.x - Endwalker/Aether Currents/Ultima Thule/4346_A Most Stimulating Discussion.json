@@ -23,13 +23,6 @@
           "InteractionType": "Interact",
           "$.0": "[2]",
           "$.1": "QuestVariables if done after [3]: 32 17 0 0 0 160",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZJ010_04346_Q1_000_000",
-              "Answer": "TEXT_AKTKZJ010_04346_A1_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {

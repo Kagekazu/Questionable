@@ -73,13 +73,6 @@
           "DataId": 1054935,
           "Position": [47.287598, -8.0940923E-13, -21.561035],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI106_05369_Q5_000_000",
-              "Answer": "TEXT_KINGMI106_05369_A5_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,128,null,null],
           "SkipConditions": {
             "StepIf": {
@@ -92,11 +85,6 @@
           "Position": [39.08986, 1.296936, -24.0025],
           "InteractionType": "Interact",
           "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMI106_05369_SYSTEM_000_350",
-              "Yes": true
-            },
             {
               "Type": "List",
               "Prompt": "TEXT_KINGMI106_05369_Q7_000_000",
@@ -116,13 +104,6 @@
           "DataId": 1054931,
           "Position": [38.223755, 0, -13.443237],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGMI106_05369_Q6_000_000",
-              "Answer": "TEXT_KINGMI106_05369_A6_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,16,null,null],
           "SkipConditions": {
             "StepIf": {

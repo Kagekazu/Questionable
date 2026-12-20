@@ -14,14 +14,7 @@
         {
           "DataId": 1000423,
           "Position": [232.04382, 1.999974, 45.578613],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST007_00447_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1003061,
@@ -55,14 +48,7 @@
         {
           "DataId": 1000423,
           "Position": [232.04382, 1.999974, 45.578613],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST007_00447_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1003061,

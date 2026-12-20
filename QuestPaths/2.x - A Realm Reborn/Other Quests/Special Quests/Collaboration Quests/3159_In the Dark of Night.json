@@ -58,27 +58,12 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_FESBKC002_03159_Q1_000_000",
-          "Answer": "TEXT_FESBKC002_03159_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2009664,
-          "Position": [-237.671, 12, 18.2585],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": { "Enabled": true },
-          "$": "auto: lua EOBJECT0 -> 2009664 (destination)"
-        }
-      ]
+      "SinglePlayerDutyOptions": { "Enabled": true },
+      "Steps": []
     },
     {
       "Sequence": 4,

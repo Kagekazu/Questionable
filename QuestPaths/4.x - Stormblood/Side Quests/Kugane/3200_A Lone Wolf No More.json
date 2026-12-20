@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBCTS825_03200_Q1_000_000",
-          "Answer": "TEXT_SUBCTS825_03200_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -48,18 +48,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGKW201_05454_Q3_000_000",
-          "Answer": "TEXT_KINGKW201_05454_A3_000_001"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGKW201_05454_Q4_000_000",
-          "Answer": "TEXT_KINGKW201_05454_A4_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

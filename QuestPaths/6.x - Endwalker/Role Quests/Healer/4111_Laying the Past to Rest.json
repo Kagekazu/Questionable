@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKBA231_04111_SYSTEM_000_060",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

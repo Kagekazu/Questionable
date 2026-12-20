@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDR301_03154_Q2_000_051",
-          "Answer": "TEXT_STMBDR301_03154_A2_000_052"
-        }
-      ],
       "Steps": []
     },
     {
@@ -34,16 +27,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 807,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 587,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBRDM680_02586_Q1_000_155",
-          "Answer": "TEXT_JOBRDM680_02586_A2_000_156"
-        }
-      ],
       "Steps": []
     },
     {

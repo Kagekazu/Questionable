@@ -20,13 +20,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_BANALL240_03164_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

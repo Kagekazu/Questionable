@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_COMGRD101_02389_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

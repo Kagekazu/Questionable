@@ -21,14 +21,7 @@
           "DataId": 1001029,
           "Position": [9.170593, 20.999403, -15.213318],
           "TerritoryId": 129,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNA201_01599_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

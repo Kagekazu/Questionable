@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CHRHDB852_04800_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

@@ -26,13 +26,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKRA105_03259_Q2_000_000",
-          "Answer": "TEXT_LUCKRA105_03259_A2_000_001"
-        }
-      ],
       "NextQuestId": 3260,
       "Steps": []
     }

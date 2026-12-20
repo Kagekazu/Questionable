@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_HEAVNA115_01594_Q1_000_000",
-          "Answer": "TEXT_HEAVNA115_01594_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

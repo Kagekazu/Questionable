@@ -77,11 +77,6 @@
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMC114_03335_Q1_000_000",
-              "Yes": true
-            },
-            {
               "Type": "List",
               "Prompt": "TEXT_LUCKMC114_03335_Q2_000_000",
               "Answer": "TEXT_LUCKMC114_03335_A2_000_004"

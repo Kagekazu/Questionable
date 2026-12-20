@@ -33,13 +33,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBDRG650_02912_Q1_000_000",
-          "Answer": "TEXT_JOBDRG650_02912_A1_000_001"
-        }
-      ],
       "NextQuestId": 2913,
       "Steps": []
     }

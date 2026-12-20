@@ -27,14 +27,7 @@
         {
           "DataId": 1003817,
           "Position": [-74.57086, 1.9999951, -42.404846],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSPGL020_00533_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKHT001_03848_Q1_000_000",
-          "Answer": "TEXT_LUCKHT001_03848_A1_000_000",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

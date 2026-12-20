@@ -77,14 +77,7 @@
         {
           "DataId": 1040971,
           "Position": [92.851074, 10.665586, 107.133545],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME105_04423_Q7_000_313",
-              "Answer": "TEXT_AKTKME105_04423_A7_000_314"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

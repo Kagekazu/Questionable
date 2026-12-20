@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_COMLIM101_02390_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

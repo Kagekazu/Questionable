@@ -48,25 +48,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 1005200,
-          "Position": [-106.79791, 45.688404, -252.33844],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CLSACN101_00457_Q1_000_000",
-          "Answer": "TEXT_CLSACN101_00457_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

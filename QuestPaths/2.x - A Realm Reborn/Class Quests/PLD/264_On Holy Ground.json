@@ -26,24 +26,17 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 145,
-      "Steps": [
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "DialogueChoices": [
         {
-          "DataId": 1004141,
-          "Position": [-520.5005, -21.460285, 123.46069],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          },
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSGLA250_00264_Q1_000_170",
-              "Answer": "TEXT_CLSGLA250_00264_A1_000_180"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CLSGLA250_00264_Q1_000_170",
+          "Answer": "TEXT_CLSGLA250_00264_A1_000_180"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

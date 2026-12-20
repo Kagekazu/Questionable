@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL420_05463_Q1_000_001",
-          "Answer": "TEXT_BANALL420_05463_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {
@@ -29,24 +22,10 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL420_05463_Q5_000_107",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL420_05463_Q6_000_001",
-          "Answer": "TEXT_BANALL420_05463_A6_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

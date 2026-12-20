@@ -10,13 +10,6 @@
     {
       "Sequence": 255,
       "Position": [-103.62651, 41.50014, 120.44341],
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSALC011_00575_Q1_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

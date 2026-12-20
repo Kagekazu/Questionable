@@ -5,18 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKLA102_03228_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_LUCKLA102_03228_A1_000_001"
-        },
-        {
-          "Prompt": "TEXT_LUCKLA102_03228_Q2_000_000",
-          "Type": "List",
-          "Answer": "TEXT_LUCKLA102_03228_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

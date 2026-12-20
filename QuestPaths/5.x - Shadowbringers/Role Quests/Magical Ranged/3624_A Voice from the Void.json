@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKBA411_03624_Q1_000_100",
-          "Answer": "TEXT_LUCKBA411_03624_A1_000_100"
-        }
-      ],
       "NextQuestId": 3625,
       "Steps": []
     }

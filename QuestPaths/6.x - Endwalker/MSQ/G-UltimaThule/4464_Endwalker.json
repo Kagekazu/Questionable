@@ -47,14 +47,7 @@
           "DataId": 1041180,
           "Position": [-0.80877686, 637.10297, -3.5858765],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 1026,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKMG115_04464_Q4_000_090",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 1026
         },
         {
           "DataId": 1041179,
@@ -127,13 +120,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMG115_04464_Q13_000_391",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

@@ -4,24 +4,10 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKSA150_03969_Q1_000_100",
-          "Answer": "TEXT_LUCKSA150_03969_A1_000_100"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKSA150_03969_Q2_000_200",
-          "Answer": "TEXT_LUCKSA150_03969_A1_000_200"
-        }
-      ],
       "Steps": []
     }
   ]

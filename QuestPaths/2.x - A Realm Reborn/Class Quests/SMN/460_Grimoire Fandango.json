@@ -87,13 +87,6 @@
     },
     {
       "Sequence": 9,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSACN250_00460_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

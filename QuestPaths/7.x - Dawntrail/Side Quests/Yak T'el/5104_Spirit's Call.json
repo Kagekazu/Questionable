@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGZD105_05104_SYSTEM_100_004",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

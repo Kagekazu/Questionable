@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBPST026_00496_Q1_000_000",
-          "Answer": "TEXT_SUBPST026_00496_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

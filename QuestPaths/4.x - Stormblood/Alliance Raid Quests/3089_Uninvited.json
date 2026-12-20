@@ -15,14 +15,7 @@
           "DataId": 1024157,
           "Position": [-59.098206, 79.05602, 45.303955],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 735,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDI201_03089_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 735
         }
       ]
     },

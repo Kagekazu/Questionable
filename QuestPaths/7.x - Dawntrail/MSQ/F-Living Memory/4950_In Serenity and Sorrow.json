@@ -79,14 +79,7 @@
         {
           "DataId": 1047879,
           "Position": [-701.9303, 14.9, 308.76624],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMF105_04950_SYSTEM_000_197",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

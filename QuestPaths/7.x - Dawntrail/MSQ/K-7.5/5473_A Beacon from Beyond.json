@@ -16,14 +16,7 @@
           "Position": [7.9804688, 57.865685, 429.22095],
           "TerritoryId": 1162,
           "InteractionType": "Interact",
-          "TargetTerritoryId": 1077,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMK104_05473_SYSTEM_000_105",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 1077
         }
       ]
     },
@@ -82,14 +75,7 @@
           "DataId": 1058830,
           "Position": [132.06677, 24.30001, 59.830566],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 959,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMK104_05473_SYSTEM_000_502",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 959
         }
       ]
     },

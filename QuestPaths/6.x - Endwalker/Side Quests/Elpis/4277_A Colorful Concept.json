@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZG002_04277_Q1_000_000",
-          "Answer": "TEXT_AKTKZG002_04277_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

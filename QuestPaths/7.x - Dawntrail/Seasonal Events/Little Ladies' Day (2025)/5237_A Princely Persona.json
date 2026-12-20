@@ -16,13 +16,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_FESPDX001_05237_Q2_000_000",
-          "Answer": "TEXT_FESPDX001_05237_A2_000_001"
-        }
-      ],
       "NextQuestId": 5238,
       "Steps": []
     }

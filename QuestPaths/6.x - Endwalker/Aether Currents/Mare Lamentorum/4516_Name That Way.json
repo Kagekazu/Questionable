@@ -40,13 +40,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZE101_04516_Q3_000_000",
-          "Answer": "TEXT_AKTKZE101_04516_A3_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

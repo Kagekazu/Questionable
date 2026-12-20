@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBRDM500_02576_Q1_000_010",
-          "Answer": "TEXT_JOBRDM500_02576_A1_000_011"
-        }
-      ],
       "Steps": []
     },
     {
@@ -32,13 +25,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBRDM500_02576_Q1_000_310",
-          "Yes": true
-        }
-      ],
       "NextQuestId": 2577,
       "Steps": []
     }

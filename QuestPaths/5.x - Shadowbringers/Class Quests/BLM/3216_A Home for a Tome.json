@@ -9,18 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKBC007_03216_Q1_000_300",
-          "Type": "List",
-          "Answer": "TEXT_LUCKBC007_03216_A1_000_301"
-        },
-        {
-          "Prompt": "TEXT_LUCKBC007_03216_Q1_000_100",
-          "Type": "List",
-          "Answer": "TEXT_LUCKBC007_03216_A1_000_101"
-        }
-      ],
       "Steps": []
     },
     {

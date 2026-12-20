@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDI302_03188_Q3_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -43,13 +36,6 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDI302_03188_Q1_000_000",
-          "Answer": "TEXT_STMBDI302_03188_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

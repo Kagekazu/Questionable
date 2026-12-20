@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZF103_04495_Q1_000_016",
-          "Answer": "TEXT_AKTKZF103_04495_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -52,13 +45,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZF103_04495_Q2_000_045",
-          "Answer": "TEXT_AKTKZF103_04495_A2_000_001"
-        }
-      ],
       "NextQuestId": 4496,
       "Steps": []
     }

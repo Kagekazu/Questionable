@@ -5,35 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMJ108_04677_Q1_000_000",
-          "Answer": "TEXT_AKTKMJ108_04677_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMJ108_04677_Q2_000_071",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMJ108_04677_Q2_000_063",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

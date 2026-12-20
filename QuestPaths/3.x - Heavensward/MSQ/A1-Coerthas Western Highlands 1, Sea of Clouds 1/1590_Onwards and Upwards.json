@@ -12,13 +12,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_HEAVNA111_01590_SCENE00007_EVENTAREA_WARP_YESNO_TITLE",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

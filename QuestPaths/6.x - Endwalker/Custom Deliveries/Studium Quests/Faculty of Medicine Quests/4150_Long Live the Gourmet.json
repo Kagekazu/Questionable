@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_AKTKLA305_04150_Q1_000_000",
-          "Answer": "TEXT_AKTKLA305_04150_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {
@@ -54,13 +47,6 @@
           "DataId": 1039230,
           "Position": [-13.850028, 3.0150015, -215.53165],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKLA305_04150_Q3_000_000",
-              "Answer": "TEXT_AKTKLA305_04150_A3_000_001",
-              "Type": "List"
-            }
-          ],
           "$": "auto: lua ACTOR2 -> 1039230 (Debroye)"
         }
       ]

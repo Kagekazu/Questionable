@@ -15,14 +15,7 @@
           "DataId": 1001029,
           "Position": [9.170593, 20.999403, -15.213318],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 198,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSE216_01360_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 198
         },
         {
           "DataId": 1002694,
@@ -40,14 +33,7 @@
           "DataId": 1001029,
           "Position": [9.170593, 20.999403, -15.213318],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 198,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSE216_01360_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 198
         },
         {
           "DataId": 1008679,

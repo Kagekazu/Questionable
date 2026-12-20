@@ -32,13 +32,6 @@
           "DataId": 1009273,
           "Position": [-120.74469, 41.50016, 134.5083],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBPST007_01533_Q2_000_000",
-              "Answer": "TEXT_SUBPST007_01533_A2_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
       ]

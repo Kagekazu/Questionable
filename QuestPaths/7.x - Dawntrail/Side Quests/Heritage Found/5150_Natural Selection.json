@@ -18,14 +18,7 @@
         {
           "DataId": 2014084,
           "Position": [-69.68799, 36.972534, -215.7168],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGZF002_05150_Q1_100_008",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

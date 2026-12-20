@@ -20,13 +20,6 @@
           "Position": [0.59503174, -6.0500035, 226.6117],
           "TerritoryId": 1186,
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMH102_05300_Q1_000_034",
-              "Yes": true
-            }
-          ],
           "PointMenuChoices": [0, 1, 2, 3]
         }
       ]

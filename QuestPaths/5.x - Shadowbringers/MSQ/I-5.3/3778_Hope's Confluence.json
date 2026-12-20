@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKMI108_03778_Q1_000_001",
-          "Answer": "TEXT_LUCKMI108_03778_A1_000_002"
-        }
-      ],
       "Steps": []
     },
     {
@@ -26,14 +19,7 @@
           "DutyOptions": {
             "ContentFinderConditionId": 738,
             "Enabled": false
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMI108_03778_Q2_000_0011",
-              "Yes": true
-            }
-          ]
+          }
         }
       ]
     },

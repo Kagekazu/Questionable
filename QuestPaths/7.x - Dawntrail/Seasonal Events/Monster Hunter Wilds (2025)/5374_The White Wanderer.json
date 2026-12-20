@@ -85,24 +85,10 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGYX901_05374_SYSTEM_000_301",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 7,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGYX901_05374_SYSTEM_200_402",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -117,13 +103,6 @@
           "Position": [-215.04541, 45.13145, -756.89325],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1301,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGYX901_05374_SYSTEM_000_410",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -149,13 +128,6 @@
           "Position": [-215.04541, 45.13145, -756.89325],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1301,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGYX901_05374_SYSTEM_000_410",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [

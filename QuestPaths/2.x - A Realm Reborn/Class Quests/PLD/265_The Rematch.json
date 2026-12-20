@@ -10,13 +10,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CLSGLA300_00265_Q1_000_40",
-          "Answer": "TEXT_CLSGLA300_00265_A1_000_50"
-        }
-      ],
       "Steps": []
     },
     {
@@ -65,17 +58,10 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1004142,
-          "Position": [-19.97406, -30.999985, -33.951355],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -17,24 +17,10 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKHA302_04000_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKHA302_04000_Q3_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

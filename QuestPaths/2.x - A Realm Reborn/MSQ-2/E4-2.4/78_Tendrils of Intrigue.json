@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_GAIUSE410_00078_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

@@ -34,11 +34,6 @@
       "Sequence": 4,
       "DialogueChoices": [
         {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKME112_04430_Q1_000_072",
-          "Yes": true
-        },
-        {
           "Type": "List",
           "Prompt": "TEXT_AKTKME112_04430_Q2_000_076",
           "Answer": "TEXT_AKTKME112_04430_A2_000_077"
@@ -69,11 +64,6 @@
           "Position": [-442.43536, 140.56909, -155.5047],
           "InteractionType": "Interact",
           "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME112_04430_Q5_000_152",
-              "Yes": true
-            },
             {
               "Type": "List",
               "Prompt": "TEXT_AKTKME112_04430_Q6_000_154",

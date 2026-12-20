@@ -25,24 +25,17 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 397,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013065,
-          "Position": [-67.00244, 98.04463, 189.99011],
-          "InteractionType": "SinglePlayerDuty",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBBLM580_01682_Q1_000_000",
-              "Answer": "TEXT_JOBBLM580_01682_A1_000_001"
-            }
-          ],
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
+          "Type": "List",
+          "Prompt": "TEXT_JOBBLM580_01682_Q1_000_000",
+          "Answer": "TEXT_JOBBLM580_01682_A1_000_001"
         }
-      ]
+      ],
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

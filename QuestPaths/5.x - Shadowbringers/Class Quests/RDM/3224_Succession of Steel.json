@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKBC015_03224_Q1_000_100",
-          "Type": "List",
-          "Answer": "TEXT_LUCKBC015_03224_A1_000_101"
-        }
-      ],
       "Steps": []
     },
     {

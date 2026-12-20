@@ -23,14 +23,7 @@
           "DataId": 1019130,
           "Position": [-665.3696, 43.594574, 364.40063],
           "InteractionType": "Emote",
-          "Emote": "soothe",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBWHM700_02418_Q1_000_000",
-              "Answer": "TEXT_JOBWHM700_02418_A1_000_001"
-            }
-          ]
+          "Emote": "soothe"
         }
       ]
     },
@@ -41,16 +34,8 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019127,
-          "Position": [-381.88757, 40.283813, 484.82483],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "ItemId": 2002053
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,

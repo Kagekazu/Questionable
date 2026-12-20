@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDA505_02523_Q1_000_122",
-          "Answer": "TEXT_STMBDA505_02523_A1_000_123"
-        }
-      ],
       "Steps": []
     }
   ]

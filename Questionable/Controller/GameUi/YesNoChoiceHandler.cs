@@ -178,6 +178,9 @@ internal sealed class YesNoChoiceHandler : IDisposable
         if (step != null && HandleDefaultYesNo(addonSelectYesno, quest, step, step.DialogueChoices, actualPrompt))
             return true;
 
+        if (HandleOwnQuestion(addonSelectYesno, currentQuest, actualPrompt))
+            return true;
+
         if (HandleTravelYesNo(addonSelectYesno, currentQuest, actualPrompt))
             return true;
 
@@ -202,8 +205,16 @@ internal sealed class YesNoChoiceHandler : IDisposable
             return false;
 
         string? prompt = AtkValueAdapter.ReadString(addon->AtkUnitBase.AtkValues[0]);
-        return prompt != null && HandleExplicitQuestYesNo(addon, quest, prompt);
+        return prompt != null && (HandleExplicitQuestYesNo(addon, quest, prompt) || HandleOwnQuestion(addon, quest, prompt));
     }
+
+    // Paths only hold a yes/no answer when it is No; a quest battle step takes its own prompts.
+    private unsafe bool HandleOwnQuestion(AddonSelectYesno* addon, QuestController.QuestProgress progress, string prompt) =>
+        progress.FindStep() is not { InteractionType: EInteractionType.SinglePlayerDuty } &&
+        _dialogueReferenceResolver.IsOwnQuestion(progress.Quest, prompt) &&
+        (HandleExplicitQuestYesNo(addon, progress, prompt) ||
+         HandleDefaultYesNo(addon, progress.Quest, null,
+             [new DialogueChoice { Type = EDialogChoiceType.YesNo, Prompt = ExcelRef.FromSheetValue(prompt), Yes = true }], prompt));
 
     private unsafe bool HandleExplicitQuestYesNo(AddonSelectYesno* addon, QuestController.QuestProgress progress, string prompt)
     {

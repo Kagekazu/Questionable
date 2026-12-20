@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_GAIUSE615_00427_Q1_000_012",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

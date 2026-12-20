@@ -21,13 +21,6 @@
     {
       "Sequence": 255,
       "NextQuestId": 5054,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGZB203_05053_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

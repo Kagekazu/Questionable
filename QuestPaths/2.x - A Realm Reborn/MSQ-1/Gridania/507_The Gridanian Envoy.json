@@ -13,24 +13,10 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANFST200_00507_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANFST200_00507_Q2_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -41,13 +27,6 @@
           "DataId": 1002703,
           "Position": [-12.375122, 91.499985, -0.5340576],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q5_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Limsa Arrivals Attendant"
         },
         {
@@ -104,26 +83,12 @@
           "DataId": 1002695,
           "Position": [-25.92511, 91.999954, -3.6774292],
           "TerritoryId": 128,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q6_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 7,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANFST200_00507_Q4_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -134,13 +99,6 @@
           "DataId": 1004434,
           "Position": [-27.17633, 83.19998, 2.304016],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q7_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Ul'dah Arrivals Attendant"
         },
         {

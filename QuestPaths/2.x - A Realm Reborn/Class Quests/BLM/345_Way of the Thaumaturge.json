@@ -28,13 +28,6 @@
           "DataId": 1001709,
           "Position": [-240.4975, 18.7, 85.58777],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSTHM020_00345_Q1_001_1",
-              "Yes": true
-            }
-          ],
           "NextQuestId": 351
         }
       ]

@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZH013_04308_Q1_000_000",
-          "Answer": "TEXT_AKTKZH013_04308_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -27,13 +20,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZH013_04308_Q2_000_000",
-          "Answer": "TEXT_AKTKZH013_04308_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

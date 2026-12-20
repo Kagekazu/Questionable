@@ -27,13 +27,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZD203_03433_Q1_000_020",
-          "Answer": "TEXT_LUCKZD203_03433_A1_000_021"
-        }
-      ],
       "Steps": []
     }
   ]

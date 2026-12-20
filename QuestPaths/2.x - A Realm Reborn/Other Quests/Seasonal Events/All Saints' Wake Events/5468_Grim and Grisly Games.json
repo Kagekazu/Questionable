@@ -16,13 +16,6 @@
           "Position": [-45.5734, 6.1771, -104.066],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1369,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX202_05468_SYSTEM_000_021",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ],
           "$": "auto: todo location -> 1058689 (grave guide)"
         }
       ]
@@ -142,13 +135,6 @@
           "DataId": 1058689,
           "Position": [-45.5734, 6.1771, -104.066],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX202_05468_SYSTEM_000_021",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {

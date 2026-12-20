@@ -17,18 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZC103_04500_Q1_000_000",
-          "Answer": "TEXT_AKTKZC103_04500_A1_000_001"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZC103_04500_Q2_000_000",
-          "Answer": "TEXT_AKTKZC103_04500_A2_000_001"
-        }
-      ],
       "NextQuestId": 4501,
       "Steps": []
     }

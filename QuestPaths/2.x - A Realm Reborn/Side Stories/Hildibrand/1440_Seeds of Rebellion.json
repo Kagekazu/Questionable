@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CHRHDB303_01440_Q1_000_010",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

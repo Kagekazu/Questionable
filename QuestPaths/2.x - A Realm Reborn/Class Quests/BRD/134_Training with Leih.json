@@ -163,13 +163,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSARC997_00134_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "NextQuestId": 68,
       "Steps": []
     }

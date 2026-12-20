@@ -5,26 +5,12 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBNIN700_02952_Q1_100_004",
-          "Answer": "TEXT_JOBNIN700_02952_A1_100_005"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 2008939,
-          "Position": [-174.60901, 1.1138916, 767.5134],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,

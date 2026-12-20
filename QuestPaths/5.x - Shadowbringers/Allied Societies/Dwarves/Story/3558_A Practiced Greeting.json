@@ -5,18 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZI103_03558_Q1_000_000",
-          "Answer": "TEXT_LUCKZI103_03558_A1_000_001"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZI103_03558_Q2_000_000",
-          "Answer": "TEXT_LUCKZI103_03558_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

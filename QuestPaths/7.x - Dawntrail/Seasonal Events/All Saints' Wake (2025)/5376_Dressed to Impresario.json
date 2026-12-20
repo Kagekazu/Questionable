@@ -15,13 +15,6 @@
           "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -47,13 +40,6 @@
           "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -80,13 +66,6 @@
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -139,13 +118,6 @@
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -207,13 +179,6 @@
           "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_EVENTAREA_WARP_110_005",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "InTerritory": [
@@ -227,14 +192,7 @@
           "Position": [72.129395, 0, -0.5340576],
           "Mount": false,
           "TerritoryId": 1305,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_FESHLX102_05376_A1_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -246,14 +204,7 @@
           "DataId": 1054496,
           "Position": [-49.485046, 6.4999943, -90.836975],
           "TerritoryId": 133,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX102_05376_Q2_000_000",
-              "Type": "List",
-              "Answer": "TEXT_FESHLX102_05376_A2_000_001"
-            }
-          ]
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

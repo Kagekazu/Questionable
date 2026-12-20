@@ -37,13 +37,6 @@
           "DataId": 2014455,
           "Position": [71.213745, 43.411865, -84.00098],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGEA102_05234_Q2_000_000",
-              "Answer": "TEXT_KINGEA102_05234_A2_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
       ]

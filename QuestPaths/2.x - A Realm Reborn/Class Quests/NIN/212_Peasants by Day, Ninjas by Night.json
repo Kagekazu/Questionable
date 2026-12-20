@@ -25,13 +25,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBNIN300_00212_Q1_000_000",
-          "Answer": "TEXT_JOBNIN300_00212_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -44,13 +37,6 @@
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBNIN300_00212_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -61,14 +47,7 @@
           "DataId": 1010601,
           "Position": [-14.755493, 41.39178, 258.13684],
           "TargetTerritoryId": 137,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBNIN300_00212_Q3_000_000",
-              "Answer": "TEXT_JOBNIN300_00212_A3_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

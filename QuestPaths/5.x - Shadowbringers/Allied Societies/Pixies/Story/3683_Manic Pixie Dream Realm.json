@@ -30,13 +30,6 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_BANPIX001_03683_EVENTAREA_WARP_000_133",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -69,13 +62,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANPIX001_03683_Q3_000_000",
-          "Answer": "TEXT_BANPIX001_03683_A3_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

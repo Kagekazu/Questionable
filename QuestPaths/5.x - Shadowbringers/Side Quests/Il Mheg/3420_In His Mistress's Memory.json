@@ -13,14 +13,7 @@
         {
           "DataId": 2010699,
           "Position": [55.22229, 0.015197754, -282.36823],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKZD013_03420_SYSTEM_110_010",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

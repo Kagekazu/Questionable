@@ -26,14 +26,7 @@
         {
           "DataId": 1025697,
           "Position": [-627.83246, 40.01948, 100.20593],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANNAM000_03096_Q4_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 128,

@@ -47,13 +47,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSFSH630_02896_Q1_000_000",
-          "Answer": "TEXT_CLSFSH630_02896_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     }
   ]

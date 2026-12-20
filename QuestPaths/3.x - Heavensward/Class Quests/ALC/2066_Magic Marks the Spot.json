@@ -14,13 +14,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSALC530_02066_Q1_100_090",
-          "Answer": "TEXT_CLSALC530_02066_A1_101_090",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKMD117_03622_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

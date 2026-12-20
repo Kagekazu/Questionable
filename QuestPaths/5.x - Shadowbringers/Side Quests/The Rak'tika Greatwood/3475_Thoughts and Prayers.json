@@ -8,13 +8,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZF016_03475_Q1_000_000",
-          "Answer": "TEXT_LUCKZF016_03475_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

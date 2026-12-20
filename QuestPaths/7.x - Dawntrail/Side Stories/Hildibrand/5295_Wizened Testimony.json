@@ -62,13 +62,6 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CHRHDB921_05295_SYSTEM_000_122",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

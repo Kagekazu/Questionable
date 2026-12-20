@@ -10,14 +10,6 @@
 	},
 	{
 	  "Sequence": 1,
-	  "DialogueChoices":
-	  [
-	  {
-	  	"Prompt": "TEXT_CLSWVR650_02433_Q1_000_000",
-	  	"Answer": "TEXT_CLSWVR650_02433_A1_000_001",
-	  	"Type": "List"
-	  }
-	  ],
 	  "Steps": []
 	},
 	{

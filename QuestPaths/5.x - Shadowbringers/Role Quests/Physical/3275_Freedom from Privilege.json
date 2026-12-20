@@ -30,13 +30,6 @@
     {
       "Sequence": 255,
       "NextQuestId": 3276,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKBA321_03275_Q1_000_000",
-          "Answer": "TEXT_LUCKBA321_03275_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

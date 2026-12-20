@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDF102_03180_Q1_000_021",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -30,13 +23,6 @@
           "DataId": 1024974,
           "Position": [-10.330383, 0.19997318, 12.893799],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDF102_03180_EVENTAREA_WARP_000_043",
-              "Yes": true
-            }
-          ],
           "TargetTerritoryId": 744
         },
         {

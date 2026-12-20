@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZC009_04218_Q1_000_000",
-          "Answer": "TEXT_AKTKZC009_04218_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

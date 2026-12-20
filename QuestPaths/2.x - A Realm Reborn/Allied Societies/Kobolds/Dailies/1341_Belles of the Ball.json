@@ -19,13 +19,6 @@
           "DataId": 1005960,
           "Position": [97.3678, 56.809326, -502.06763],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANKOB207_01341_SCENE00018_EVENTAREA_WARP_YESNO_TITLE",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {

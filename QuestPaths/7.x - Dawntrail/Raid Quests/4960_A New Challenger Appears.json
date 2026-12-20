@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGRA101_04960_SYSTEM_100_030",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

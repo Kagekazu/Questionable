@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBPST014_01574_Q1_000_000",
-          "Answer": "TEXT_SUBPST014_01574_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

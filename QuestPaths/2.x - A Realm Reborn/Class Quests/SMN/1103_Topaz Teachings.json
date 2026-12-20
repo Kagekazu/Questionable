@@ -10,13 +10,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CLSACN149_01103_Q1_000_000",
-          "Answer": "TEXT_CLSACN149_01103_A1_000_000"
-        }
-      ],
       "Steps": []
     },
     {

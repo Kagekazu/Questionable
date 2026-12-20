@@ -10,14 +10,6 @@
 	},
 	{
 	  "Sequence": 1,
-	  "DialogueChoices":
-	  [
-	  {
-	  	"Prompt": "TEXT_CLSTAN700_02615_Q1_100_000",
-	  	"Answer": "TEXT_CLSTAN700_02615_A1_100_001",
-	  	"Type": "List"
-	  }
-	  ],
 	  "Steps": []
 	},
 	{
@@ -26,14 +18,6 @@
 	},
 	{
 	  "Sequence": 3,
-	  "DialogueChoices":
-	  [
-	  {
-	  	"Prompt": "TEXT_CLSTAN700_02615_Q1_000_000",
-	  	"Answer": "TEXT_CLSTAN700_02615_A1_000_001",
-	  	"Type": "List"
-	  }
-	  ],
 	  "Steps": []
 	},
 	{

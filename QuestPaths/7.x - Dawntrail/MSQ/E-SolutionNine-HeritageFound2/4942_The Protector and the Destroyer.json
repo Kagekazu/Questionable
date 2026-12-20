@@ -13,29 +13,22 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1191,
-      "Steps": [
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "DialogueChoices": [
         {
-          "DataId": 1048122,
-          "Position": [647.60803, 145.90308, 679.1333],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 357,
-              "Answer": 358
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 364,
-              "Answer": 366
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 357,
+          "Answer": 358
+        },
+        {
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 364,
+          "Answer": 366
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -221,13 +221,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKMF107_03650_A3_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

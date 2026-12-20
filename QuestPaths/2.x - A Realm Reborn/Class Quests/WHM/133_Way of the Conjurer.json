@@ -10,13 +10,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSCNJ998_00133_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

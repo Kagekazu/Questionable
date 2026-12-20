@@ -25,13 +25,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDA101_02446_WARP_YESNO_TITLE_001",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

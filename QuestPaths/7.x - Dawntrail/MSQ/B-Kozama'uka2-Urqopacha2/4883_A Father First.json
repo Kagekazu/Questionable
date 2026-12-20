@@ -13,27 +13,13 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1046681,
-          "Position": [-194.78143, 120.795235, -359.24316],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGMB104_04883_Q1_000_000",
-          "Answer": "TEXT_KINGMB104_04883_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

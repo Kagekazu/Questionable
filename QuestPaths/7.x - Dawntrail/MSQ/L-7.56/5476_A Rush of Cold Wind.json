@@ -37,18 +37,10 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 1058865,
-          "Position": [0.560856, 0.2, -24.7786],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          },
-          "$": "auto: todo location -> 1058865 (Estinien)"
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 4,

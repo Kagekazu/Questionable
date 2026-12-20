@@ -32,18 +32,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKTA501_04034_Q5_000_000",
-          "Answer": "TEXT_LUCKTA501_04034_A5_000_001"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKTA501_04034_Q6_000_000",
-          "Answer": "TEXT_LUCKTA501_04034_A6_000_001"
-        }
-      ],
       "NextQuestId": 4035,
       "Steps": []
     }

@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANMOG004_02323_Q1_000_000",
-          "Answer": "TEXT_BANMOG004_02323_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

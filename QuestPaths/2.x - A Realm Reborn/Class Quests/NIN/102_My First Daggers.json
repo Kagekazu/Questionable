@@ -21,14 +21,7 @@
         {
           "DataId": 1009943,
           "Position": [-153.36847, -129.4397, 265.88843],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSROG011_00102_Q1_000_030",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

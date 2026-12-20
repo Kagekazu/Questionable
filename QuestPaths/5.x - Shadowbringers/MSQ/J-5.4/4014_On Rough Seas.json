@@ -15,14 +15,7 @@
           "DataId": 1001029,
           "Position": [9.170593, 20.999403, -15.213318],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 198,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMJ108_04014_SYSTEM_100_010",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 198
         },
         {
           "DataId": 1002694,

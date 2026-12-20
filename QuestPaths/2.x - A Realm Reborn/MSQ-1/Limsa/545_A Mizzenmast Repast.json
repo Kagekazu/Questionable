@@ -32,14 +32,7 @@
           "Position": [9.170593, 20.999403, -15.213318],
           "TerritoryId": 129,
           "InteractionType": "Interact",
-          "TargetTerritoryId": 198,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANSEA009_00545_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 198
         },
         {
           "DataId": 1002694,

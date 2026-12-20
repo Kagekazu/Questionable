@@ -20,13 +20,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDA207_02476_Q1_000_000",
-          "Answer": "TEXT_STMBDA207_02476_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

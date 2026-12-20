@@ -14,14 +14,7 @@
         {
           "DataId": 1011223,
           "Position": [114.579956, 24.412834, -11.062805],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNC108_02238_Q1_000_031",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1013183,
@@ -56,13 +49,6 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_HEAVNC108_02238_Q3_000_223",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

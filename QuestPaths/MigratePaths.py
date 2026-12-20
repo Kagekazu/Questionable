@@ -22,10 +22,13 @@ Rewrites quest path files in place, touching only the text that changes.
                    game data. --list names the sequences (<path> TAB <sequence>, TAB "Position" to keep the place);
                    the list comes from game data (same step, within 3 yalms), which this script can't read.
 
+    strip-answers  Remove answers Questionable gives by itself: Yes, or the first answer, to the quest's own question.
+                   --list names them (<path> TAB <sequence> TAB <step, -1 for the sequence> TAB <choice>).
+
 Every edited file is checked to parse to exactly the expected data. Re-runnable after merging from new-main.
 
 Usage:
-    python MigratePaths.py strip-routing|v2|strip-travel|strip-fly|strip-implicit [ROOT] [--write] [--list FILE]
+    python MigratePaths.py strip-routing|v2|strip-travel|strip-fly|strip-implicit|strip-answers [ROOT] [--write] [--list FILE]
 """
 from __future__ import annotations
 
@@ -410,7 +413,7 @@ def strip_travel(text: str, kind_of=travel_kind) -> tuple[str, list[tuple[int, i
 
 
 # What the game data can't say stays next to the empty "Steps".
-SHORT_ENTRY = ("DialogueChoices", "NextQuestId")
+SHORT_ENTRY = ("DialogueChoices", "NextQuestId", "SinglePlayerDutyOptions")
 SHORT_PLACE = ("Position", *SHORT_ENTRY)
 
 
@@ -447,6 +450,44 @@ def strip_implicit(text: str, numbers: set[int], placed: set[int] = frozenset())
         text = text[:start] + replacement + text[end:]
     assert json.loads(text.lstrip("﻿")) == expected, "edited text doesn't parse to the expected data"
     return text
+
+
+def strip_answers(text: str, drop: set[tuple[int, int, int]]) -> str:
+    """Remove the listed (sequence, step or -1 for the sequence itself, choice) answers."""
+    data = json.loads(text.lstrip("\ufeff"))
+    root, _ = parse(text, 1 if text.startswith("\ufeff") else 0)
+    sequences = next(n for k, _, n in root["members"] if k == "QuestSequence")["items"]
+    ranges = []
+    for seq, node in zip(data["QuestSequence"], sequences):
+        steps = next((n["items"] for k, _, n in node["members"] if k == "Steps"), [])
+        for index, (owner, value) in enumerate([(node, seq), *zip(steps, seq.get("Steps", []))], start=-1):
+            remove = [(seq["Sequence"], index, i) in drop for i in range(len(value.get("DialogueChoices", [])))]
+            if not any(remove):
+                continue
+            if all(remove):
+                ranges += removal_ranges(member_spans(owner), [k == "DialogueChoices" for k, _, _ in owner["members"]])
+                del value["DialogueChoices"]
+            else:
+                choices = next(n for k, _, n in owner["members"] if k == "DialogueChoices")["items"]
+                ranges += removal_ranges([(x["start"], x["end"]) for x in choices], remove)
+                value["DialogueChoices"] = [x for x, gone in zip(value["DialogueChoices"], remove) if not gone]
+    text = apply(text, ranges)
+    assert json.loads(text.lstrip("\ufeff")) == data, "edited text doesn't parse to the expected data"
+    return text
+
+
+def run_strip_answers(root: Path, write: bool, listing: Path) -> int:
+    wanted: dict[str, set[tuple[int, int, int]]] = {}
+    for line in listing.read_text(encoding="utf-8").splitlines():
+        rel, *numbers = line.split("\t")
+        wanted.setdefault(rel, set()).add(tuple(map(int, numbers)))
+    for rel, drop in sorted(wanted.items()):
+        path = root / rel
+        new = strip_answers(path.read_bytes().decode("utf-8"), drop)
+        if write:
+            path.write_bytes(new.encode("utf-8"))
+    print(f"{'Removed' if write else 'Would remove'} {sum(map(len, wanted.values()))} answers in {len(wanted)} files")
+    return 0
 
 
 def run_strip_implicit(root: Path, write: bool, listing: Path) -> int:
@@ -511,11 +552,11 @@ def run_strip_travel(root: Path, write: bool, listing: Path | None, kind_of=trav
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["strip-routing", "v2", "strip-travel", "strip-fly", "strip-implicit"])
+    ap.add_argument("command", choices=["strip-routing", "v2", "strip-travel", "strip-fly", "strip-implicit", "strip-answers"])
     ap.add_argument("root", nargs="?", default=Path(__file__).resolve().parent, type=Path)
     ap.add_argument("--write", action="store_true", help="write changes (default: dry run)")
     ap.add_argument("--list", type=Path, help="strip-travel/strip-fly: write a TSV of every removed step; "
-                                              "strip-implicit: read the TSV of <path>\\t<sequence> to empty")
+                                              "strip-implicit, strip-answers: read the TSV that names what to empty or remove")
     args = ap.parse_args()
 
     root = args.root.resolve()
@@ -525,10 +566,10 @@ def main() -> int:
         return run_strip_travel(root, args.write, args.list)
     if args.command == "strip-fly":
         return run_strip_travel(root, args.write, args.list, fly_kind)
-    if args.command == "strip-implicit":
+    if args.command in ("strip-implicit", "strip-answers"):
         if args.list is None:
-            ap.error("strip-implicit needs --list with the qualifying sequences")
-        return run_strip_implicit(root, args.write, args.list)
+            ap.error(f"{args.command} needs --list")
+        return (run_strip_implicit if args.command == "strip-implicit" else run_strip_answers)(root, args.write, args.list)
     totals = {"files": 0, "keys": 0, "steps": 0, "kept_only_step": 0, "errors": 0}
     for path in sorted(root.rglob("*.json")):
         if path.parent == root or "obj" in path.relative_to(root).parts:

@@ -22,14 +22,7 @@
         {
           "DataId": 1056373,
           "Position": [125.10864, 4.100009, -32.303406],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESGSX001_05443_Q2_000_000",
-              "Answer": "TEXT_FESGSX001_05443_A2_000_001",
-              "Type": "List"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -40,14 +33,7 @@
         {
           "DataId": 1056377,
           "Position": [128.58777, 7.992012, 75.791504],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESGSX001_05443_Q3_000_000",
-              "Answer": "TEXT_FESGSX001_05443_A3_000_001",
-              "Type": "List"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

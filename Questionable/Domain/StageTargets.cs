@@ -1,5 +1,6 @@
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen;
+using Questionable.AutoGen.Analysis;
 using ExcelQuest = Lumina.Excel.Sheets.Quest;
 
 namespace Questionable.Domain;
@@ -12,11 +13,17 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint FirstLevel = 3_000_000;
     private const byte Bystander = 255;
     private const byte EnterArea = 10;
+    private const uint DutyCleared = 5_010_000;
     private const int MaxFlags = 8;
 
     internal readonly record struct Listener(byte Stage, byte Todo, uint Id, byte Use);
 
     internal readonly record struct Marker(byte Stage, uint Id, uint TerritoryId, Vector3 Position);
+
+    private readonly Lazy<Dictionary<uint, uint>> _duties = new(() => gameData.GameData.GetExcelSheet<ContentFinderCondition>()!
+        .Where(x => x is { ContentLinkType: 1, Content.RowId: not 0 })
+        .GroupBy(x => x.Content.RowId)
+        .ToDictionary(x => x.Key, x => x.First().RowId));
 
     internal IReadOnlyList<StageTarget> For(ushort questId, byte stage)
     {
@@ -32,17 +39,23 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         }
 
         // Lumina names these columns wrong: ActorSpawnSeq is the stage, ActorDespawnSeq the to-do, QuestUInt8A what to do.
+        if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
+            return DutyOf(quest) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty }] : [];
+
         return Read(stage, quest.TargetEnd.RowId,
             [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))],
             [
-                .. quest.TodoParams.SelectMany(x => x.ToDoLocation, (x, place) => (x.ToDoCompleteSeq, Level: place.ValueNullable))
-                    .Where(x => x.Level is { Territory.RowId: > 0 })
-                    .Select(x => ToMarker(x.ToDoCompleteSeq, x.Level!.Value)),
+                .. quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
+                    .Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)),
             ],
             id => [.. gameData.LevelsForObject(id).Take(2).Select(x => ToMarker(stage, x))],
             id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id),
             () => uses.Enemies(questId, stage));
     }
+
+    private uint? DutyOf(ExcelQuest quest) =>
+        QuestUses.Only(QuestSymbols.From(quest).All.Where(x => x.Key.StartsWith("INSTANCEDUNGEON", StringComparison.Ordinal)).Select(x => x.Value)) is { } instance &&
+        _duties.Value.TryGetValue(instance, out uint duty) ? duty : null;
 
     private static Marker ToMarker(byte stage, Level level) =>
         new(stage, level.Object.RowId, level.Territory.RowId, new(level.X, level.Y, level.Z));
@@ -121,6 +134,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public string? SayKey { get; init; }
     public EEnemySpawnType? Spawn { get; init; }
     public IReadOnlyList<uint>? Enemies { get; init; }
+    public uint? Duty { get; init; }
 
     internal StageTarget With(Use use) => use.Kind switch
     {
@@ -144,7 +158,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         Enemies = enemies,
     };
 
-    internal QuestStep ToStep() => new(Type, DataId == 0 ? null : DataId, Position, TerritoryId)
+    internal QuestStep ToStep() => new(Type, DataId == 0 ? null : DataId, Duty == null ? Position : null, TerritoryId)
     {
         ItemId = ItemId,
         GroundTarget = Ground,
@@ -153,5 +167,6 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         ChatMessage = SayKey == null ? null : new ChatMessage { Key = SayKey },
         EnemySpawnType = Spawn,
         KillEnemyDataIds = [.. Enemies ?? []],
+        DutyOptions = Duty is { } duty ? new DutyOptions { ContentFinderConditionId = duty, Enabled = true } : null,
     };
 }

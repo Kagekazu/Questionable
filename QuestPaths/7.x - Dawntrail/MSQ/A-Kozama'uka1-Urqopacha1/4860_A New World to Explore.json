@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMA101_04860_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

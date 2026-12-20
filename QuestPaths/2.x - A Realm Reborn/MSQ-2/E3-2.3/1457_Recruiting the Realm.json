@@ -75,13 +75,6 @@
           "DataId": 1009138,
           "Position": [-35.324707, 7.117063, -110.76526],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_GAIUSE316_01457_Q1_000_142",
-              "Answer": "TEXT_GAIUSE316_01457_A1_000_143"
-            }
-          ],
           "$": "0 0  0 0  0 0 -> 1 0  0 0  0 128",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },

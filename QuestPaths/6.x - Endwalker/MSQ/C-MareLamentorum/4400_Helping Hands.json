@@ -9,18 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMC102_04400_Q3_000_170",
-          "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMC102_04400_Q4_000_190",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -37,13 +25,6 @@
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMC102_04400_Q1_000_151",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

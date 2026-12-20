@@ -26,13 +26,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGVA101_05441_Q4_000_096",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

@@ -8,13 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_BANSAH003_01376_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

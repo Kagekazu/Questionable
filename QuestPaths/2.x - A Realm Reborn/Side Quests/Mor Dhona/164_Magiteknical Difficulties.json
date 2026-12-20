@@ -17,13 +17,6 @@
           "Position": [21.927185, 20.746975, -682.06305],
           "InteractionType": "Interact",
           "TargetTerritoryId": 156,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_SUBCTS818_00164_Q1_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {
@@ -91,13 +84,6 @@
           "Position": [21.927185, 20.746975, -682.06305],
           "InteractionType": "Interact",
           "TargetTerritoryId": 156,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_SUBCTS818_00164_Q1_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "NearPosition": {

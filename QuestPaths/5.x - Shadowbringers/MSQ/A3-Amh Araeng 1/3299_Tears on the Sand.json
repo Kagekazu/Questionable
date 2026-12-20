@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_LUCKMA309_03299_Q2_000_000",
-          "Answer": "TEXT_LUCKMA309_03299_A2_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

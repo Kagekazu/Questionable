@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANALL230_03163_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_BANALL230_03163_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

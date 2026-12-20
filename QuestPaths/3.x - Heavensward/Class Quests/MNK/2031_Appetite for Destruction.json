@@ -9,28 +9,14 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_JOBMNK600_02031_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_JOBMNK600_02031_A1_000_010"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1014011,
-          "Position": [-143.08392, 26.654997, -358.114],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 255,

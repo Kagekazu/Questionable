@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSMIN600_02084_Q1_000_050",
-          "Type": "List",
-          "Answer": "TEXT_CLSMIN600_02084_A1_001_050"
-        }
-      ],
       "Steps": []
     },
     {

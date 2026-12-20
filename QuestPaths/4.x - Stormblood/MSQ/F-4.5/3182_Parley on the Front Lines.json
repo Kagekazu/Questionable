@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDF104_03182_Q1_000_021",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -28,14 +21,7 @@
         {
           "DataId": 1026805,
           "Position": [-477.77527, 107.62999, 102.433716],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDF104_03182_Q1_000_031",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -58,39 +44,18 @@
           "DataId": 1026821,
           "Position": [4.2266846, -3.7252903E-09, 5.1116943],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDF104_03182_Q3_000_000",
-              "Answer": "TEXT_STMBDF104_03182_A3_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1026817,
           "Position": [-3.7080078, -1.1059713E-09, 5.2643433],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDF104_03182_Q2_000_000",
-              "Answer": "TEXT_STMBDF104_03182_A2_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1026818,
           "Position": [-1.9990234, -1.8626451E-09, 12.344482],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDF104_03182_Q1_000_000",
-              "Answer": "TEXT_STMBDF104_03182_A1_000_001"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         }
       ]

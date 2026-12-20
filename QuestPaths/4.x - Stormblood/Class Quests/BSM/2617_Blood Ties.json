@@ -9,24 +9,10 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSBSM650_02617_Q1_000_000",
-          "Yes": true,
-          "Type": "YesNo"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSBSM650_02617_Q2_000_000",
-          "Yes": true,
-          "Type": "YesNo"
-        }
-      ],
       "Steps": []
     },
     {

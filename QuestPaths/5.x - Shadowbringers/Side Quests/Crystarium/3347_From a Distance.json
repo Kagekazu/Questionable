@@ -11,18 +11,8 @@
       "DialogueChoices": [
         {
           "Type": "List",
-          "Prompt": "TEXT_LUCKZA005_03347_Q1_000_012",
-          "Answer": "TEXT_LUCKZA005_03347_A1_000_013"
-        },
-        {
-          "Type": "List",
           "Prompt": "TEXT_LUCKZA005_03347_Q2_000_017",
           "Answer": "TEXT_LUCKZA005_03347_A2_000_019"
-        },
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZA005_03347_Q3_000_022",
-          "Answer": "TEXT_LUCKZA005_03347_A3_000_023"
         }
       ],
       "Steps": []

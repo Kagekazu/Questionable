@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CHRHDB922_05296_Q1_000_000",
-          "Answer": "TEXT_CHRHDB922_05296_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

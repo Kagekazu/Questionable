@@ -37,14 +37,7 @@
         {
           "DataId": 2012794,
           "Position": [440.7262, 285.29785, -319.50867],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMG110_04459_Q1_000_041",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 2012286,

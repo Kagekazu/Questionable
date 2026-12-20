@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSWVR011_00534_SYSTEM_Q0",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

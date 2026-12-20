@@ -27,14 +27,7 @@
         {
           "DataId": 1000927,
           "Position": [-1.2055054, 44.999886, -255.8786],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSEXC020_00311_Q2_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

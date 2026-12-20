@@ -18,11 +18,6 @@
           "Type": "List",
           "Prompt": "TEXT_AKTKMK101_04735_Q1_000_000",
           "Answer": "TEXT_AKTKMK101_04735_A1_000_003"
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMK101_04735_Q1_000_065",
-          "Yes": true
         }
       ],
       "Steps": []
@@ -44,13 +39,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMK101_04735_Q2_000_182",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

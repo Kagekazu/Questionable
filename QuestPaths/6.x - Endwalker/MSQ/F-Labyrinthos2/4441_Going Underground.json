@@ -18,14 +18,7 @@
         {
           "DataId": 1039545,
           "Position": [361.80652, 170.1, -393.36237],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMF103_04441_Q1_000_096",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1039711,
@@ -52,14 +45,7 @@
         {
           "DataId": 1039721,
           "Position": [362.02026, 79.691376, 302.11328],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMF103_04441_Q1_000_181",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

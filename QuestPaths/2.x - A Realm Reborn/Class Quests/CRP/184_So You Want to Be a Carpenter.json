@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSWDK999_00184_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

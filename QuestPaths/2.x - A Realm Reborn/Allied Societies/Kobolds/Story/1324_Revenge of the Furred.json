@@ -81,13 +81,6 @@
     },
     {
       "Sequence": 8,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANKOB005_01324_Q1_000_000",
-          "Answer": "TEXT_BANKOB005_01324_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

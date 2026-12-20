@@ -19,13 +19,6 @@
           "DataId": 1024974,
           "Position": [-10.330383, 0.19997318, 12.893799],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDC107_03028_EVENTAREA_WARP_000_056",
-              "Yes": true
-            }
-          ],
           "TargetTerritoryId": 744
         },
         {

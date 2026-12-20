@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDA507_02525_Q1_000_092",
-          "Answer": "TEXT_STMBDA507_02525_A1_000_093"
-        }
-      ],
       "Steps": []
     },
     {
@@ -41,13 +34,6 @@
           "DataId": 1020263,
           "Position": [-472.12946, 1.2306242, 557.09155],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDA507_02525_Q2_000_191",
-              "Answer": "TEXT_STMBDA507_02525_A2_000_192"
-            }
-          ],
           "TargetTerritoryId": 628
         }
       ]

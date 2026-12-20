@@ -23,13 +23,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBREL400_02379_Q2_000_000",
-          "Answer": "TEXT_JOBREL400_02379_A2_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

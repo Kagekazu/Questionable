@@ -30,14 +30,7 @@
         {
           "DataId": 1045667,
           "Position": [-374.19702, -567.3385, -440.63483],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKML105_04748_SYSTEM_000_406",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

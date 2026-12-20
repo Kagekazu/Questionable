@@ -50,27 +50,13 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 621,
-      "Steps": [
-        {
-          "DataId": 1022738,
-          "Position": [509.60547, 111.16203, -107.133606],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDA705_02552_Q1_000_075",
-          "Answer": "TEXT_STMBDA705_02552_A1_000_076"
-        }
-      ],
       "Steps": []
     },
     {

@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_STMBDB104_02965_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

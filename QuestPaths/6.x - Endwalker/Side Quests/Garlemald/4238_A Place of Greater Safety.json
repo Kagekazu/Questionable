@@ -5,14 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKZD014_04238_Q1_000_000",
-          "Yes": true,
-          "$": "history's least necessary YesNo"
-        }
-      ],
       "Steps": []
     },
     {

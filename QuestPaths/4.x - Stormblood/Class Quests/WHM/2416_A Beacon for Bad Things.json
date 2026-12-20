@@ -21,25 +21,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019090,
-          "Position": [-638.3002, 38.30705, 374.92932],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true}
-        }
-      ]
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBWHM650_02416_Q1_000_000",
-          "Answer": "TEXT_JOBWHM650_02416_A1_000_001"
-        }
-      ],
       "NextQuestId": 2417,
       "Steps": []
     }

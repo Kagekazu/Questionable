@@ -15,14 +15,7 @@
           "DataId": 1026804,
           "Position": [-524.55945, 8.698304, -15.487976],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 829,
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDG102_03185_Q1_000_002",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 829
         },
         {
           "DataId": 1026845,

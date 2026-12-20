@@ -4,24 +4,10 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZH017_04312_Q1_000_000",
-          "Answer": "TEXT_AKTKZH017_04312_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZH017_04312_Q2_000_000",
-          "Answer": "TEXT_AKTKZH017_04312_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -41,13 +27,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZH017_04312_Q3_000_000",
-          "Answer": "TEXT_AKTKZH017_04312_A3_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -46,14 +46,7 @@
         {
           "DataId": 1036751,
           "Position": [697.902, 296.071, 678.218],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKSA301_04084_Q1_000_100",
-              "Answer": "TEXT_LUCKSA301_04084_A1_000_100"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

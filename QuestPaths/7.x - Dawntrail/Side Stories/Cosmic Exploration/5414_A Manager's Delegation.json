@@ -47,11 +47,6 @@
       "Sequence": 4,
       "DialogueChoices": [
         {
-          "Prompt": "TEXT_KINGWZ204_05414_Q9_000_000",
-          "Type": "YesNo",
-          "Yes": true
-        },
-        {
           "Prompt": "TEXT_KINGWZ204_05414_Q3_000_000",
           "Type": "List",
           "Answer": "TEXT_KINGWZ204_05414_A3_000_001"

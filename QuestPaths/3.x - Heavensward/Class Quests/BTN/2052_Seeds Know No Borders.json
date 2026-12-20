@@ -59,13 +59,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSHRV600_02052_Q1_000_000",
-          "Answer": "TEXT_CLSHRV600_02052_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "NextQuestId": 2620,
       "Steps": []
     }

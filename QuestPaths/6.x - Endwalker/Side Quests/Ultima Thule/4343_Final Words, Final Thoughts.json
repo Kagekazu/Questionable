@@ -73,14 +73,7 @@
         {
           "DataId": 1038026,
           "Position": [161.39453, 269.02884, -664.7898],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKZJ007_04343_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_AKTKZJ007_04343_A1_000_001"
-            }
-          ]
+          "InteractionType": "CompleteQuest"
         }
       ]
     }

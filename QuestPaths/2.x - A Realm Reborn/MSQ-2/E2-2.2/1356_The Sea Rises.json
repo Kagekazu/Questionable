@@ -15,14 +15,7 @@
           "DataId": 1001029,
           "Position": [9.170593, 20.999403, -15.213318],
           "InteractionType": "Interact",
-          "TargetTerritoryId": 198,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_GAIUSE212_01356_Q1_000_1",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "TargetTerritoryId": 198
         },
         {
           "DataId": 1002694,

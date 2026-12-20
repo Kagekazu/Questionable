@@ -30,24 +30,10 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_FESSUX201_05457_Q2_000_000",
-          "Answer": "TEXT_FESSUX201_05457_A2_000_000",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_FESSUX201_05457_SYSTEM_000_053",
-          "Yes": true,
-          "Type": "YesNo"
-        }
-      ],
       "Steps": []
     },
     {

@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKSA301_04662_Q4_000_000",
-          "Answer": "TEXT_AKTKSA301_04662_A4_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -17,11 +17,6 @@
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGME103_04934_SYSTEM_000_057",
-              "Yes": true
-            },
-            {
               "Type": "List",
               "Prompt": "TEXT_KINGME103_04934_Q1_000_000",
               "Answer": "TEXT_KINGME103_04934_A1_000_003"

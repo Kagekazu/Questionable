@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_STMBDZ980_03030_Q1_000_000",
-          "Answer": "TEXT_STMBDZ980_03030_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

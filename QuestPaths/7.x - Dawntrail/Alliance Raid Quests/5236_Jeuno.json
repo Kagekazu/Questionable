@@ -29,16 +29,6 @@
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGEA104_05236_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGEA104_05236_Q2_000_000",
-              "Yes": true
-            },
-            {
               "Type": "List",
               "Prompt": "TEXT_KINGEA104_05236_Q3_000_000",
               "Answer": "TEXT_KINGEA104_05236_A3_000_002"
@@ -47,11 +37,6 @@
               "Type": "List",
               "Prompt": "TEXT_KINGEA104_05236_Q5_000_000",
               "Answer": "TEXT_KINGEA104_05236_A5_000_002"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_KINGEA104_05236_Q7_000_000",
-              "Answer": "TEXT_KINGEA104_05236_A7_000_001"
             }
           ],
           "PointMenuChoices": [

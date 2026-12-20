@@ -18,13 +18,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBPST015_01575_Q1_000_070",
-          "Answer": "TEXT_SUBPST015_01575_A1_001_070"
-        }
-      ],
       "Steps": []
     },
     {

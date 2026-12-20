@@ -45,13 +45,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANARK005_04549_Q2_000_046",
-          "Answer": "TEXT_BANARK005_04549_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

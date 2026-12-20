@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_AKTKVA101_04646_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_AKTKVA101_04646_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

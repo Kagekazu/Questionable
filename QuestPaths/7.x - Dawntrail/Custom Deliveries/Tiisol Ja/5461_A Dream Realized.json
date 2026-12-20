@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGSF202_05461_Q1_000_000",
-          "Answer": "TEXT_KINGSF202_05461_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {
@@ -65,13 +58,6 @@
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGSF202_05461_Q3_000_000",
-          "Answer": "TEXT_KINGSF202_05461_A3_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

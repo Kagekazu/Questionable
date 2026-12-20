@@ -5,18 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBAST299_02123_Q1_000_000",
-          "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_JOBAST299_02123_Q2_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

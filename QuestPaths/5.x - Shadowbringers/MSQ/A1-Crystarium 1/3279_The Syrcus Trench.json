@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKMA101_03279_Q2_000_021",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -25,19 +18,7 @@
         {
           "DataId": 1029792,
           "Position": [-47.074158, 1.7201422, 45.97534],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA101_03279_Q3_000_060",
-              "Yes": true
-            },
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMA101_03279_Q4_000_066",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

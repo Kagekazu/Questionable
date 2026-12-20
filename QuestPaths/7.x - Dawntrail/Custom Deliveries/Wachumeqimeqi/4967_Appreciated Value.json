@@ -13,24 +13,10 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGLZ001_04967_Q1_100_000",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGLZ001_04967_Q2_000_000",
-          "Type": "List",
-          "Answer": "TEXT_KINGLZ001_04967_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -89,13 +75,6 @@
     },
     {
       "Sequence": 10,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGLZ001_04967_Q3_000_302",
-          "Type": "YesNo",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

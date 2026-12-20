@@ -79,7 +79,11 @@
           },
           "DialogueChoices": {
             "$ref": "#/$defs/DialogueChoices",
-            "description": "Answers for a sequence with empty Steps"
+            "description": "Answers for a sequence with empty Steps. Questionable picks the first answer, or Yes, by itself when the quest asks; only list other answers"
+          },
+          "SinglePlayerDutyOptions": {
+            "$ref": "#/$defs/SinglePlayerDutyOptions",
+            "description": "For a sequence with empty Steps: its target starts a quest battle"
           },
           "NextQuestId": {
             "type": [
@@ -93,7 +97,7 @@
             "items": {
               "$ref": "#/$defs/Step"
             },
-            "description": "All steps necessary to complete the quest sequence. Leave it out if the sequence has nothing to do (e.g. if it is cutscene-only). Leave it empty if everything the sequence needs is in the game data (accept, turn-in, talking to or using something on the targets the game lists, fighting the listed enemies, walking into an area): Questionable then takes the steps from there."
+            "description": "All steps necessary to complete the quest sequence. Leave it out if the sequence has nothing to do (e.g. if it is cutscene-only). Leave it empty if everything the sequence needs is in the game data (accept, turn-in, talking to or using something on the targets the game lists, fighting the listed enemies, walking into an area, clearing the quest's only duty): Questionable then takes the steps from there."
           },
           "Comment": {
             "type": "string"
@@ -135,6 +139,33 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "SinglePlayerDutyOptions": {
+      "type": "object",
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "If a quest has multiple solo instances (which affects 5 quests total), indicates which one this is"
+        },
+        "$": {
+          "type": "string"
+        }
+      },
+      "TODO_required": [
+        "Enabled"
+      ],
+      "additionalProperties": false
+    },
     "DialogueChoices": {
       "type": "array",
       "items": {
@@ -1612,31 +1643,7 @@
           "then": {
             "properties": {
               "SinglePlayerDutyOptions": {
-                "type": "object",
-                "properties": {
-                  "Enabled": {
-                    "type": "boolean"
-                  },
-                  "Notes": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "Index": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1,
-                    "description": "If a quest has multiple solo instances (which affects 5 quests total), indicates which one this is"
-                  },
-                  "$": {
-                    "type": "string"
-                  }
-                },
-                "TODO_required": [
-                  "Enabled"
-                ],
-                "additionalProperties": false
+                "$ref": "#/$defs/SinglePlayerDutyOptions"
               }
             }
           }

@@ -35,13 +35,6 @@
           "Position": [9.170593, 20.999403, -15.213318],
           "TerritoryId": 129,
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST300_00511_Q1_000_1",
-              "Yes": true
-            }
-          ],
           "$.0": "QuestVariables if done after Ul'dah: 33 1 0 96 0 0",
           "CompletionQuestVariablesFlags": [null, null, null, 32, null, null]
         },

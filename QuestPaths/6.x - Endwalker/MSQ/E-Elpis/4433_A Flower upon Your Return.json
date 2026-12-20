@@ -20,14 +20,7 @@
         {
           "DataId": 1040132,
           "Position": [-513.6339, 156.7207, 198.68762],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME115_04433_Q1_000_021",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -54,14 +47,7 @@
         {
           "DataId": 2012151,
           "Position": [-481.8647, 157.36621, -367.48303],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME115_04433_Q2_000_062",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

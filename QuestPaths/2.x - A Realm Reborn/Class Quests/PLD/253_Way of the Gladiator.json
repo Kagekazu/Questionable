@@ -6,13 +6,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_CLSGLA020_00253_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -34,14 +27,7 @@
         {
           "DataId": 1001739,
           "Position": [-94.529724, 6.4999976, 39.81079],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSGLA020_00253_Q2_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

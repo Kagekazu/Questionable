@@ -14,14 +14,7 @@
         {
           "DataId": 1005946,
           "Position": [-239.27673, -42.130188, 15.213196],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANSAH106_01384_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 383,

@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_SUBCTS681_04716_Q1_000_003",
-          "Answer": "TEXT_SUBCTS681_04716_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

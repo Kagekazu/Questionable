@@ -70,14 +70,7 @@
         {
           "DataId": 2012140,
           "Position": [-731.7464, -27.084778, 460.77673],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME109_04427_Q3_000_163",
-              "Answer": "TEXT_AKTKME109_04427_A3_000_164"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

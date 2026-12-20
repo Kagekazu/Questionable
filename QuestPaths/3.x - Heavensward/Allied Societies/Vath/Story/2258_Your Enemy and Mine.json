@@ -17,13 +17,6 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANGNA004_02258_Q1_000_051",
-          "Answer": "TEXT_BANGNA004_02258_A1_000_052"
-        }
-      ],
       "Steps": []
     },
     {

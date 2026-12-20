@@ -24,13 +24,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKMH105_04530_Q2_000_000",
-          "Answer": "TEXT_AKTKMH105_04530_A2_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

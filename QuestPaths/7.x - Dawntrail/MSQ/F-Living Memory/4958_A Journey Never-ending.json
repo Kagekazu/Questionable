@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMF113_04958_SYSTEM_000_031",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -41,13 +34,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_KINGMF113_04958_SYSTEM_000_124",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

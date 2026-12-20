@@ -14,14 +14,6 @@
 	},
 	{
 	  "Sequence": 2,
-	  "DialogueChoices":
-	  [
-	  {
-	  	"Prompt": "TEXT_CLSGLD630_02600_Q1_000_124",
-	  	"Answer": "TEXT_CLSGLD630_02600_A1_000_125",
-	  	"Type": "List"
-	  }
-	  ],
 	  "Steps": []
 	},
 	{
@@ -51,14 +43,6 @@
 	},
 	{
 	  "Sequence": 4,
-	  "DialogueChoices":
-	  [
-	  {
-	  	"Prompt": "TEXT_CLSGLD630_02600_Q2_000_274",
-	  	"Answer": "TEXT_CLSGLD630_02600_A2_000_275",
-	  	"Type": "List"
-	  }
-	  ],
 	  "Steps": []
 	},
 	{

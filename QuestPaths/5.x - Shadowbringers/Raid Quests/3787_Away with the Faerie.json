@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKRA201_03787_YESNO_001",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

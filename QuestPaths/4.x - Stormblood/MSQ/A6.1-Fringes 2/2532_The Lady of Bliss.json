@@ -51,14 +51,7 @@
         {
           "DataId": 1020593,
           "Position": [2.3651123, -5.169945, -13.260071],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDA606_02532_Q1_000_150",
-              "Answer": "TEXT_STMBDA606_02532_A1_000_151"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

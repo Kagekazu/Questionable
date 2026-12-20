@@ -31,11 +31,6 @@
           "Type": "List",
           "Prompt": "TEXT_AKTKMC104_04402_Q1_000_071",
           "Answer": "TEXT_AKTKMC104_04402_A1_000_074"
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKMC104_04402_Q2_000_081",
-          "Yes": true
         }
       ],
       "Steps": []

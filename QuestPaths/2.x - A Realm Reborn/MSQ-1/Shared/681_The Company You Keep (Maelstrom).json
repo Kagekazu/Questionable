@@ -11,14 +11,7 @@
           "DataId": 1004885,
           "Position": [36.453735, 1.2000011, 4.6845093],
           "TargetTerritoryId": 212,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANSEA302_00681_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "AcceptQuest"
         }
       ]
     },

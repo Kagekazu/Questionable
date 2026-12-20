@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_BANKJN001_02973_Q1_000_000",
-          "Answer": "TEXT_BANKJN001_02973_A1_000_001",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

@@ -99,8 +99,35 @@ public sealed class ImplicitStepsTests
     }
 
     [Theory]
+    [InlineData(EInteractionType.Interact, true)]
+    [InlineData(EInteractionType.Combat, false)]
+    public void ShortBattle_StartsAtTalk(EInteractionType type, bool expected)
+    {
+        QuestRoot root = Root("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true,"Index":1},"Steps":[]}""");
+
+        Assert.Equal(expected, ImplicitSteps.Fill(root, _ => [Near with { Type = type }]));
+
+        Assert.Equal(expected ? 1 : 0, root.QuestSequence[0].Steps
+            .Count(x => x is { InteractionType: EInteractionType.SinglePlayerDuty, DataId: 300, SinglePlayerDutyIndex: 1 }));
+    }
+
+    [Fact]
+    public void DutyTarget_StaysInLastZone()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
+            """{"Sequence":2,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = 92 }]));
+
+        QuestStep step = Assert.Single(root.QuestSequence[1].Steps);
+        Assert.Equal((null, null, 140u, 92u, true),
+            (step.DataId, step.Position, step.TerritoryId, step.DutyOptions!.ContentFinderConditionId, step.DutyOptions.Enabled));
+    }
+
+    [Theory]
     [InlineData("""{"Sequence":2,"DialogueChoices":[{"Type":"YesNo"}],"Steps":[]}""")]
     [InlineData("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""")]
+    [InlineData("""{"Sequence":2,"SinglePlayerDutyOptions":{"Enabled":true},"Steps":[]}""")]
     public void ShortEntryWithSeveralTargets_Unfilled(string json) =>
         Assert.False(ImplicitSteps.Fill(Root(json), _ => [Near, Far]));
 

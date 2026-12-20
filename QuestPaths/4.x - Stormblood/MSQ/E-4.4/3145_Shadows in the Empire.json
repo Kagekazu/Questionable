@@ -15,13 +15,6 @@
           "DataId": 1024974,
           "Position": [-10.330383, 0.19997318, 12.893799],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDE103_03145_EVENTAREA_WARP_100_004",
-              "Yes": true
-            }
-          ],
           "TargetTerritoryId": 744
         }
       ]
@@ -57,13 +50,6 @@
           "DataId": 1024974,
           "Position": [-10.330383, 0.19997318, 12.893799],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_STMBDE103_03145_EVENTAREA_WARP_100_004",
-              "Yes": true
-            }
-          ],
           "TargetTerritoryId": 744
         },
         {

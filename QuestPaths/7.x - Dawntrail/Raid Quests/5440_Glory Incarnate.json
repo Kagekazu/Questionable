@@ -15,14 +15,7 @@
           "DutyOptions": {
             "Enabled": false,
             "ContentFinderConditionId": 1074
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGRA306_05440_Q3_000_000",
-              "Yes": true
-            }
-          ]
+          }
         }
       ]
     },

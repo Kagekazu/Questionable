@@ -36,6 +36,8 @@ public sealed class QuestSequence : IJsonOnDeserialized
     [JsonConverter(typeof(ElementIdConverter))]
     public ElementId? NextQuestId { get; set; }
 
+    public SinglePlayerDutyOptions? SinglePlayerDutyOptions { get; set; }
+
     [JsonIgnore]
     public bool FromGameData { get; set; }
 

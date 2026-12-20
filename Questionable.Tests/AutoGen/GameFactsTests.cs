@@ -26,7 +26,7 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
     private sealed record MarkerFact(uint Object, uint Territory, float[] Pos);
 
     private sealed record FilledFact(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
-        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies);
+        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty);
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -101,7 +101,7 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
         return [.. quest.QuestListenerParams.Select(x => x.ActorSpawnSeq).Append((byte)0).Append((byte)255).Distinct().Order()
             .SelectMany(x => _stages.For(id, x), (stage, x) => new FilledFact(stage, x.Todo, x.Type, x.DataId, x.TerritoryId,
                 [MathF.Round(x.Position.X, 2), MathF.Round(x.Position.Y, 2), MathF.Round(x.Position.Z, 2)],
-                x.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies))];
+                x.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty))];
     }
 
     private Domain.StageTargets? _stages;

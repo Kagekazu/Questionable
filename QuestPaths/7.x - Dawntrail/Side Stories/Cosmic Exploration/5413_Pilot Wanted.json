@@ -18,26 +18,12 @@
           "DataId": 1053337,
           "Position": [234.97363, 59.500084, -448.78314],
           "InteractionType": "Interact",
-          "Comment": "Go get some water and a snack, it'll be a minute or two.",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWZ203_05413_Q2_000_000",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "Comment": "Go get some water and a snack, it'll be a minute or two."
         }
       ]
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGWZ203_05413_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_KINGWZ203_05413_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

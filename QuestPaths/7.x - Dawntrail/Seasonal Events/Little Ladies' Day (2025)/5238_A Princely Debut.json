@@ -15,28 +15,6 @@
           "Position": [-25.0401, 4.9999785, -131.45648],
           "TerritoryId": 130,
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_FESPDX002_05238_Q1_000_000",
-              "Yes": true
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESPDX002_05238_Q2_000_000",
-              "Answer": "TEXT_FESPDX002_05238_A2_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESPDX002_05238_Q3_000_000",
-              "Answer": "TEXT_FESPDX002_05238_A3_000_001"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESPDX002_05238_Q4_000_000",
-              "Answer": "TEXT_FESPDX002_05238_A4_000_001"
-            }
-          ],
           "PointMenuChoices": [
             0,
             1,

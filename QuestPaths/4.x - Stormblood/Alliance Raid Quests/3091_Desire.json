@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_STMBDI203_03091_Q1_000_000",
-          "Answer": "TEXT_STMBDI203_03091_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

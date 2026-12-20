@@ -26,13 +26,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBWAR680_02903_Q1_000_075",
-          "Answer": "TEXT_JOBWAR680_02903_A1_000_076"
-        }
-      ],
       "NextQuestId": 2904,
       "Steps": []
     }

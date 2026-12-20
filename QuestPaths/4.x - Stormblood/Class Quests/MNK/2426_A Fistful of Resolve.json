@@ -21,13 +21,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_JOBMNK601_02426_Q2_000_000",
-          "Type": "List",
-          "Answer": "TEXT_JOBMNK601_02426_A2_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

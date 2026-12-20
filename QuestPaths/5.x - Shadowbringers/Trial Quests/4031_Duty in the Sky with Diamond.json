@@ -8,23 +8,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKYW401_04031_Q9_000_000",
-          "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKYW401_04031_Q11_000_000",
-          "Yes": true
-        },
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKYW401_04031_Q10_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

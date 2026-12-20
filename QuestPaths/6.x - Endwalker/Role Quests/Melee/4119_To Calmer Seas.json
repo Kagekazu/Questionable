@@ -16,22 +16,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1040189,
-          "Position": [-52.140076, 39.999992, 21.805054],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": false,
-            "Notes": [
-              "AI doesn't attempt to move to the correct direction when killing orbs",
-              "AI only dodges some, but not all AOEs",
-              "AI doesn't move behind the shield for 'Extinction Flare' and dies"
-            ]
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": false,
+        "Notes": [
+          "AI doesn't attempt to move to the correct direction when killing orbs",
+          "AI only dodges some, but not all AOEs",
+          "AI doesn't move behind the shield for 'Extinction Flare' and dies"
+        ]
+      },
+      "Steps": []
     },
     {
       "Sequence": 2

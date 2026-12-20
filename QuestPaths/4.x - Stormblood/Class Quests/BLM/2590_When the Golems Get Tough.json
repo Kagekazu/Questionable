@@ -30,13 +30,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBBLM650_02590_Q2_000_000",
-          "Answer": "TEXT_JOBBLM650_02590_A2_000_001"
-        }
-      ],
       "NextQuestId": 2591,
       "Steps": []
     }

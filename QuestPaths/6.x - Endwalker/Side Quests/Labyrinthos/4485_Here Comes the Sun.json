@@ -12,13 +12,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKZI102_04485_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

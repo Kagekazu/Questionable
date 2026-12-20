@@ -238,13 +238,6 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
         AddTargetQuestChoices(dialogueChoices);
 
-        if (dialogueChoices.Count == 0)
-        {
-            LastUnansweredPrompt = actualPrompt;
-            ReportPrompts(currentQuest?.Quest);
-            return null;
-        }
-
         foreach ((Quest? quest, DialogueChoice dialogueChoice) in dialogueChoices)
         {
             if (!TryGetExpectedAnswer(quest, dialogueChoice, actualPrompt, out StringOrRegex? excelAnswer))
@@ -254,9 +247,35 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                 return UseAnswer(actualPrompt, answers[index], index);
         }
 
-        _logger.LogInformation("No matching answer found for {Prompt}.", actualPrompt);
+        if (AnswerOwnQuestion(currentQuest, actualPrompt, answers) is { } own)
+            return own;
+
+        if (dialogueChoices.Count == 0)
+            ReportPrompts(currentQuest?.Quest);
+        else
+            _logger.LogInformation("No matching answer found for {Prompt}.", actualPrompt);
         LastUnansweredPrompt = actualPrompt;
         return null;
+    }
+
+    // Paths only hold the answers that aren't the first one.
+    private int? AnswerOwnQuestion(QuestController.QuestProgress? currentQuest, string? actualPrompt, List<string?> answers)
+    {
+        if (string.IsNullOrEmpty(actualPrompt) || answers.Count == 0 ||
+            currentQuest?.FindStep() is { InteractionType: EInteractionType.SinglePlayerDuty })
+            return null;
+
+        IEnumerable<Quest> quests = currentQuest == null ? ReadyQuestsAtTarget() : ReadyQuestsAtTarget().Prepend(currentQuest.Quest);
+        if (quests.FirstOrDefault(x => _dialogueReferenceResolver.IsOwnQuestion(x, actualPrompt)) is not { } quest)
+            return null;
+
+        foreach (DialogueChoice choice in quest.AllSteps().SelectMany(x => x.Step.DialogueChoices))
+        {
+            if (TryGetExpectedAnswer(quest, choice, actualPrompt, out StringOrRegex? expected) && FindAnswer(answers, expected) is { } index)
+                return UseAnswer(actualPrompt, answers[index], index);
+        }
+
+        return UseAnswer(actualPrompt, answers[0], 0);
     }
 
     private void AddCurrentQuestChoices(QuestController.QuestProgress currentQuest, List<string?> answers, bool checkAllSteps,
@@ -396,26 +415,31 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
     private void AddTargetQuestChoices(List<DialogueChoiceInfo> dialogueChoices)
     {
-        IGameObject? target = _targetManager.Target;
-        if (target != null)
+        foreach (Quest knownQuest in ReadyQuestsAtTarget())
         {
-            foreach (IQuestInfo questInfo in _questData.GetAllByIssuerDataId(GameFunctions.GetBaseId(target)).Where(x => x.QuestId is QuestId))
+            List<DialogueChoice>? questChoices = knownQuest.FindSequence(0)?.Steps
+                .SelectMany(x => x.DialogueChoices)
+                .ToList();
+            if (questChoices != null && questChoices.Count > 0)
             {
-                if (_questFunctions.IsReadyToAcceptQuest(questInfo.QuestId) &&
-                    _questRegistry.TryGetQuest(questInfo.QuestId, out Quest? knownQuest))
-                {
-                    List<DialogueChoice>? questChoices = knownQuest.FindSequence(0)?.Steps
-                        .SelectMany(x => x.DialogueChoices)
-                        .ToList();
-                    if (questChoices != null && questChoices.Count > 0)
-                    {
-                        _logger.LogInformation("Adding {Count} dialogue choices from not accepted quest {QuestName}",
-                            questChoices.Count, questInfo.Name);
-                        ReportPrompts(knownQuest);
-                        dialogueChoices.AddRange(questChoices.Select(x => new DialogueChoiceInfo(knownQuest, x)));
-                    }
-                }
+                _logger.LogInformation("Adding {Count} dialogue choices from not accepted quest {QuestName}",
+                    questChoices.Count, knownQuest.Info.Name);
+                ReportPrompts(knownQuest);
+                dialogueChoices.AddRange(questChoices.Select(x => new DialogueChoiceInfo(knownQuest, x)));
             }
+        }
+    }
+
+    private IEnumerable<Quest> ReadyQuestsAtTarget()
+    {
+        if (_targetManager.Target is not { } target)
+            yield break;
+
+        foreach (IQuestInfo questInfo in _questData.GetAllByIssuerDataId(GameFunctions.GetBaseId(target)).Where(x => x.QuestId is QuestId))
+        {
+            if (_questFunctions.IsReadyToAcceptQuest(questInfo.QuestId) &&
+                _questRegistry.TryGetQuest(questInfo.QuestId, out Quest? knownQuest))
+                yield return knownQuest;
         }
     }
 

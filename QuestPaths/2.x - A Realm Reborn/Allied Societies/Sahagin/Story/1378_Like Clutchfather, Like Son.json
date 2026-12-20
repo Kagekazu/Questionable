@@ -25,13 +25,6 @@
     },
     {
       "Sequence": 5,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_BANSAH005_01378_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

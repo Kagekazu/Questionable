@@ -47,13 +47,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_JOBREL001_01435_Q1_000_000",
-          "Yes": true,
-          "Type": "YesNo"
-        }
-      ],
       "Steps": []
     }
   ]

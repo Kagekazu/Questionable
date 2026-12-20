@@ -18,14 +18,7 @@
         {
           "DataId": 1001029,
           "Position": [9.170593, 20.999403, -15.213318],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMB102_04381_Q1_000_067",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

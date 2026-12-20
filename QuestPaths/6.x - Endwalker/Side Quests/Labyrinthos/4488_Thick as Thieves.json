@@ -8,24 +8,10 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZI201_04488_Q1_000_000",
-          "Answer": "TEXT_AKTKZI201_04488_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZI201_04488_Q2_000_000",
-          "Answer": "TEXT_AKTKZI201_04488_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -64,13 +50,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_AKTKZI201_04488_Q4_000_000",
-          "Answer": "TEXT_AKTKZI201_04488_A4_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

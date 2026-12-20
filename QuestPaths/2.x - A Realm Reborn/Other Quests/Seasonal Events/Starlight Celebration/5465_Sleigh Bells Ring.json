@@ -66,14 +66,7 @@
           "DataId": 1058437,
           "Position": [-72.0379, 13.735074, -20.340332],
           "InteractionType": "Interact",
-          "Mount": false,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESXMX202_05465_Q1_000_000",
-              "Answer": "TEXT_FESXMX202_05465_A1_000_001"
-            }
-          ]
+          "Mount": false
         }
       ]
     },

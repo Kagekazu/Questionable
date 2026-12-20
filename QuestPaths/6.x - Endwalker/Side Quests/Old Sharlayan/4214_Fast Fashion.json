@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKZC005_04214_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

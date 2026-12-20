@@ -10,13 +10,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_CLSBSM530_02008_Q1_100_030",
-          "Answer": "TEXT_CLSBSM530_02008_A1_101_030",
-          "Type": "List"
-        }
-      ],
       "Steps": []
     },
     {

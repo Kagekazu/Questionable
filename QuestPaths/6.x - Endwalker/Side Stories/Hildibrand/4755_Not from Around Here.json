@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CHRHDB842_04755_Q2_000_000",
-          "Answer": "TEXT_CHRHDB842_04755_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

@@ -28,13 +28,6 @@
     },
     {
       "Sequence": 4,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBBRD680_02893_Q2_000_000",
-          "Answer": "TEXT_JOBBRD680_02893_A2_000_001"
-        }
-      ],
       "Steps": []
     },
     {

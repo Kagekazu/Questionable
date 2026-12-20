@@ -13,24 +13,10 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANSEA200_00546_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANSEA200_00546_Q3_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -41,13 +27,6 @@
           "DataId": 1000109,
           "Position": [29.770264, -19.000002, 114.12219],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANSEA200_00546_Q7_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Gridania Arrivals Attendant"
         },
         {
@@ -105,24 +84,10 @@
     },
     {
       "Sequence": 6,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANSEA200_00546_Q5_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 7,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANSEA200_00546_Q3_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -133,13 +98,6 @@
           "DataId": 1004434,
           "Position": [-27.17633, 83.19998, 2.304016],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANSEA200_00546_Q7_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Ul'dah Arrivals Attendant"
         },
         {

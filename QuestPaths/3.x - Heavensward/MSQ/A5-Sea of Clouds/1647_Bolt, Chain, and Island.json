@@ -49,27 +49,11 @@
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_HEAVNA506_01647_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 88,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {"Sequence": 5},
     {

@@ -132,16 +132,6 @@
       "Sequence": 6,
       "DialogueChoices": [
         {
-          "Prompt": "TEXT_FESXMX101_05231_Q2_000_000",
-          "Answer": "TEXT_FESXMX101_05231_A2_000_001",
-          "Type": "List"
-        },
-        {
-          "Prompt": "TEXT_FESXMX101_05231_SYSTEM_000_124",
-          "Type": "YesNo",
-          "Yes": true
-        },
-        {
           "Prompt": "TEXT_FESXMX101_05231_Q3_000_000",
           "Answer": "TEXT_FESXMX101_05231_A3_000_003",
           "Type": "List"

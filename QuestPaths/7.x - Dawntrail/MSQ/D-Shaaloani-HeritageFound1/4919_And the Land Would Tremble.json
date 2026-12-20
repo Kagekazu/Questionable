@@ -47,14 +47,7 @@
         {
           "DataId": 1047001,
           "Position": [-194.5373, 16.084282, -382.9862],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMD108_04919_SYSTEM_000_043",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

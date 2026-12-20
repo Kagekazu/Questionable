@@ -19,14 +19,7 @@
             "StepIf": {
               "Flying": "Unlocked"
             }
-          },
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANARK105_04555_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          }
         },
         {
           "DataId": 2012853,
@@ -56,13 +49,6 @@
           "DataId": 1043107,
           "Position": [376.51636, 55.220497, 601.0985],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANARK105_04555_Q2_000_000",
-              "Yes": true
-            }
-          ],
           "SkipConditions": {
             "StepIf": {
               "Flying": "Unlocked"

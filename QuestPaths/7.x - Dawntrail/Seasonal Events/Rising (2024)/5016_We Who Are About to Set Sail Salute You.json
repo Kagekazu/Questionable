@@ -24,13 +24,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_FESANX002_05016_Q52_000_082",
-          "Yes": true
-        }
-      ],
       "Steps": []
     }
   ]

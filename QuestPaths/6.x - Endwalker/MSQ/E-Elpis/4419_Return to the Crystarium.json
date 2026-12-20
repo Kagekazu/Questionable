@@ -15,11 +15,6 @@
       "Sequence": 2,
       "DialogueChoices": [
         {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKME101_04419_Q2_000_071",
-          "Yes": true
-        },
-        {
           "Type": "List",
           "Prompt": "TEXT_AKTKME101_04419_Q3_000_083",
           "Answer": "TEXT_AKTKME101_04419_A3_000_087"

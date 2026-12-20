@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_AKTKYR103_04172_Q1_000_000",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

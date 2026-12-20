@@ -24,13 +24,6 @@
           "DataId": 1054669,
           "Position": [-50.30902, 1.3218602, 175.09729],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANYOK006_05335_Q1_000_000",
-              "Answer": "TEXT_BANYOK006_05335_A1_000_001",
-              "Type": "List"
-            }
-          ],
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
             {"High": 2}

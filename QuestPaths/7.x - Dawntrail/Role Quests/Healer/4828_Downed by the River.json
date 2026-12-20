@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_KINGBA241_04828_Q1_000_013",
-          "Answer": "TEXT_KINGBA241_04828_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

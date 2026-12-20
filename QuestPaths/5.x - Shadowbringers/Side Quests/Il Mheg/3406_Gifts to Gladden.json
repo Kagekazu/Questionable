@@ -4,13 +4,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_LUCKZC103_03406_Q1_000_000",
-          "Answer": "TEXT_LUCKZC103_03406_A1_000_000"
-        }
-      ],
       "Steps": []
     },
     {

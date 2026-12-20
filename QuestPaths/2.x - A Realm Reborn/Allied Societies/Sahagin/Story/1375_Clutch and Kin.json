@@ -54,13 +54,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANSAH002_01375_Q1_000_000",
-          "Answer": "TEXT_BANSAH002_01375_A1_000_001"
-        }
-      ],
       "Steps": []
     }
   ]

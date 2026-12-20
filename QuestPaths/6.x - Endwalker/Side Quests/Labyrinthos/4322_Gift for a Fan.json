@@ -21,14 +21,7 @@
         {
           "Position": [-3.44256, -28.3524, 587.134],
           "InteractionType": "UseItem",
-          "ItemId": 2003312,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZI007_04322_Q1_000_000",
-              "Answer": "TEXT_AKTKZI007_04322_A1_000_001"
-            }
-          ]
+          "ItemId": 2003312
         }
       ]
     },

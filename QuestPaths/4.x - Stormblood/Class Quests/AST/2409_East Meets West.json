@@ -13,13 +13,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_JOBAST601_02409_Q1_000_000",
-          "Answer": "TEXT_JOBAST601_02409_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

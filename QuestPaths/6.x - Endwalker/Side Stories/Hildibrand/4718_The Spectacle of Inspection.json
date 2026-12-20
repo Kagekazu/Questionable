@@ -5,13 +5,6 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_CHRHDB831_04718_Q6_000_000",
-          "Answer": "TEXT_CHRHDB831_04718_A6_000_001"
-        }
-      ],
       "Steps": []
     },
     {
@@ -37,14 +30,7 @@
         {
           "DataId": 2013267,
           "Position": [205.70679, 7.9193726, -180.34644],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB831_04718_Q4_000_000",
-              "Answer": "TEXT_CHRHDB831_04718_A4_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
@@ -55,14 +41,7 @@
         {
           "DataId": 2013268,
           "Position": [36.209595, 17.196838, -232.68488],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB831_04718_Q5_000_000",
-              "Answer": "TEXT_CHRHDB831_04718_A5_000_001"
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },

@@ -13,24 +13,10 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANWIL200_00528_Q1_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 3,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANWIL200_00528_Q2_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -40,14 +26,7 @@
         {
           "DataId": 1002703,
           "Position": [-12.375122, 91.499985, -0.5340576],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q7_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         },
         {
           "DataId": 1002693,
@@ -103,26 +82,12 @@
           "DataId": 1002695,
           "Position": [-25.92511, 91.999954, -3.6774292],
           "TerritoryId": 128,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q3_000_1",
-              "Yes": true
-            }
-          ]
+          "InteractionType": "Interact"
         }
       ]
     },
     {
       "Sequence": 7,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_MANWIL200_00528_Q4_000_1",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {
@@ -133,13 +98,6 @@
           "DataId": 1000109,
           "Position": [29.770264, -19.000002, 114.12219],
           "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANWIL200_00528_Q10_000_1",
-              "Yes": true
-            }
-          ],
           "Comment": "Gridania Arrivals Attendant"
         },
         {

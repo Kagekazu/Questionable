@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "YesNo",
-          "Prompt": "TEXT_LUCKMA209_03290_Q1_000_041",
-          "Yes": true
-        }
-      ],
       "Steps": []
     },
     {

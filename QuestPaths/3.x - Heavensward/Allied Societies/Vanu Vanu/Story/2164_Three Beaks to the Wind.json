@@ -57,13 +57,6 @@
     },
     {
       "Sequence": 255,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANVAN001_02164_SYSYTEM_Q1_000_110",
-          "Answer": "TEXT_BANVAN001_02164_SYSYTEM_A1_000_111"
-        }
-      ],
       "Steps": []
     }
   ]

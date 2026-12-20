@@ -9,13 +9,6 @@
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_BANKOB110_01334_Q1_000_000",
-          "Answer": "TEXT_BANKOB110_01334_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {

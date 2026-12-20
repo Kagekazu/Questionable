@@ -12,13 +12,6 @@
     },
     {
       "Sequence": 2,
-      "DialogueChoices": [
-        {
-          "Type": "List",
-          "Prompt": "TEXT_FESANX102_05298_Q50_000_001",
-          "Answer": "TEXT_FESANX102_05298_A50_000_002"
-        }
-      ],
       "Steps": []
     },
     {

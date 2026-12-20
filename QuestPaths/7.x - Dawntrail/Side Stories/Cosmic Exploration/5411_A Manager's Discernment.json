@@ -8,24 +8,10 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGWZ201_05411_Q1_000_000",
-          "Type": "List",
-          "Answer": "TEXT_KINGWZ201_05411_A1_000_001"
-        }
-      ],
       "Steps": []
     },
     {
       "Sequence": 1,
-      "DialogueChoices": [
-        {
-          "Prompt": "TEXT_KINGWZ201_05411_Q3_000_000",
-          "Type": "List",
-          "Answer": "TEXT_KINGWZ201_05411_A3_000_001"
-        }
-      ],
       "Steps": []
     },
     {
