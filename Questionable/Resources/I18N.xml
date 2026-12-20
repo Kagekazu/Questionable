@@ -7327,6 +7327,22 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Log in to this character.</Key>
+    <Value lang="en">Log in to this character.</Value>
+    <Value lang="ja-jp">このキャラクターでログインします。</Value>
+    <Value lang="zh-cn">登录此角色。</Value>
+    <Value lang="zh-tw">登入此角色。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
+    <Key>Only works at the title screen, or in game while you're not questing, fighting or in a duty.</Key>
+    <Value lang="en">Only works at the title screen, or in game while you're not questing, fighting or in a duty.</Value>
+    <Value lang="ja-jp">タイトル画面、またはゲーム内でクエスト進行中・戦闘中・コンテンツ中でないときだけ使えます。</Value>
+    <Value lang="zh-cn">仅可在标题画面使用，或在游戏中未进行任务、战斗或副本时使用。</Value>
+    <Value lang="zh-tw">僅可在標題畫面使用，或在遊戲中未進行任務、戰鬥或副本時使用。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Log in to pick a profile for your character.</Key>
     <Value lang="en">Log in to pick a profile for your character.</Value>
     <Value lang="ja-jp">ログインしてキャラクターのプロファイルを選択してください。</Value>

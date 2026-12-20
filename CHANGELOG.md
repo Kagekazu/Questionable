@@ -12,3 +12,6 @@
 - Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
 - Bug fix: When you're on a crafter or gatherer, story quests now go by your combat job's level. Questionable no longer says your level is too low when your combat job is high enough, and it switches to your combat job before leveling up in dungeons. -Kage
 - Bug fix: Questionable no longer skips a crafter or gatherer quest after you hand over the items it asked for, when only reporting back is left. -Kage
+- Bug fix: The journal no longer drops your fps when many quests are open. -Kage
+- Bug fix: Clearing a search in the journal closes the groups the search opened. What you had open yourself stays open. -Kage
+- Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, and each one has a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage

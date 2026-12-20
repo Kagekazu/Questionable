@@ -7,6 +7,7 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
     private readonly EzIPCDisposalToken[] _disposalTokens;
 
     [EzIPC("IsBusy")] private readonly Func<bool> _isBusy = null!;
+    [EzIPC("CanAutoLogin")] private readonly Func<bool> _canAutoLogin = null!;
     [EzIPC("ChangeCharacter")] private readonly Func<string, string, ErrorCode> _changeCharacter = null!;
     [EzIPC("EnqueueInnShortcut")] private readonly Action<int?> _innShortcut = null!;
     [EzIPC("EnqueuePropertyShortcut")] private readonly Action<EPropertyType, EHouseEnterMode?> _propertyShortcut = null!;
@@ -41,6 +42,8 @@ internal sealed class LifestreamIpc : Ipc, IDisposable
     public override bool IsReady() => IpcInvoke.SafeFunc(() => IsLoaded() && !_isBusy(), fallback: false);
 
     public bool IsBusy => IpcInvoke.SafeFunc(() => _isBusy(), fallback: false);
+
+    public bool IsAtTitleScreen => IpcInvoke.SafeFunc(() => _canAutoLogin(), fallback: false);
 
     public bool GoInside(EPropertyType type)
     {
