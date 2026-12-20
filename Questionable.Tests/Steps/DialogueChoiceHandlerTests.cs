@@ -8,7 +8,6 @@ using NSubstitute;
 using Questionable.Controller;
 using Questionable.Controller.GameUi;
 using Questionable.Data;
-using Questionable.Domain;
 using Questionable.Functions;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
@@ -154,17 +153,15 @@ public sealed class DialogueChoiceHandlerTests
     {
         List<string?> answers = ["Undertake this quest as another job.", "Undertake this quest as a Paladin."];
         ReadOnlySeString job = ReadOnlySeString.FromMacroString(
-            "Undertake this quest as <if([gnum68==10],an <sheet(ClassJob,gnum68,0)>,a <sheet(ClassJob,gnum68,0)>)>.",
-            new Lumina.Text.Parse.MacroStringParseOptions());
-        ReadOnlySeString other = ReadOnlySeString.FromMacroString("Undertake this quest as another job.",
-            new Lumina.Text.Parse.MacroStringParseOptions());
+            "Undertake this quest as <if([gnum68==10],an <sheet(ClassJob,gnum68,0)>,a <sheet(ClassJob,gnum68,0)>)>.");
+        ReadOnlySeString other = ReadOnlySeString.FromMacroString("Undertake this quest as another job.");
 
         string jobText = ExcelFunctions.Render(job, _ => "Undertake this quest as a Paladin.");
         string otherText = ExcelFunctions.Render(other, _ => throw new InvalidOperationException());
 
-        Assert.Equal(1, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(jobText)));
-        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(otherText)));
-        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new StringOrRegex(job.ToRegex())));
+        Assert.Equal(1, DialogueChoiceHandler.FindAnswer(answers, new(jobText)));
+        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new(otherText)));
+        Assert.Equal(0, DialogueChoiceHandler.FindAnswer(answers, new(job.ToRegex())));
     }
 
     [GameDataFact]
