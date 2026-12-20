@@ -5,6 +5,9 @@ internal static class ImplicitSteps
     private static bool IsEmpty(QuestSequence sequence) =>
         sequence.Steps.Count == 0 && (sequence.Sequence is 0 or 255 || sequence.HasSteps);
 
+    internal static QuestRoot EmptyRoot(IReadOnlyList<byte> stages) =>
+        new() { QuestSequence = [.. stages.Select(x => new QuestSequence { Sequence = x, Steps = [] })] };
+
     // An empty sequence means "do what the game says"; a missing one stays missing.
     internal static bool Fill(QuestRoot root, Func<byte, IReadOnlyList<StageTarget>> targetsOf)
     {
@@ -13,7 +16,11 @@ internal static class ImplicitSteps
         foreach (QuestSequence sequence in root.QuestSequence)
         {
             if (IsEmpty(sequence))
-                filled &= FillStage(sequence, targetsOf(sequence.Sequence), last);
+            {
+                sequence.Unfilled = !FillStage(sequence, targetsOf(sequence.Sequence), last);
+                filled &= !sequence.Unfilled;
+            }
+
             last = sequence.Steps.LastOrDefault(x => x.Position != null) ?? last;
         }
 

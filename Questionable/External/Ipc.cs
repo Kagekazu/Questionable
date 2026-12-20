@@ -81,9 +81,7 @@ internal static class IpcInvoke
         }
         catch (Exception e) when (IsSafeFailure(e))
         {
-#  warning disable CA2254 // Callers pass a constant template.
             logger.LogWarning(e, message, args);
-#  warning restore CA2254
         }
     }
 

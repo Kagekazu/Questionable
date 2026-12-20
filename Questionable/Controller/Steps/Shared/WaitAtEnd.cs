@@ -171,6 +171,22 @@ internal static class WaitAtEnd
         public override bool ShouldInterruptOnDamage() => false;
     }
 
+    internal sealed record Unfilled(string Quest, byte Sequence) : ITask
+    {
+        public override string ToString() => $"Unfilled({Sequence})";
+    }
+
+    internal sealed class UnfilledExecutor : TaskExecutor<Unfilled>
+    {
+        protected override bool Start() => true;
+
+        public override ETaskResult Update() =>
+            throw new NeedsPlayerException(_LE("Questionable has no path for this part of '{0}' (stage {1}), and the game's data doesn't say clearly what to do. Do this part yourself, then press Start again.",
+                Task.Quest, Task.Sequence));
+
+        public override bool ShouldInterruptOnDamage() => false;
+    }
+
     internal sealed record CompletionFlags(QuestId Quest, QuestStep Step) : ITask
     {
         public override string ToString() => $"Wait(QW: {string.Join(", ", Step.CompletionQuestVariablesFlags.Select(x => x?.ToString() ?? "-"))})";

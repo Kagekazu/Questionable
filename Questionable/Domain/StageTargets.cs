@@ -25,6 +25,23 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         .GroupBy(x => x.Content.RowId)
         .ToDictionary(x => x.Key, x => x.First().RowId));
 
+    // A quest that is done on accept has no later stage.
+    internal IReadOnlyList<byte> Stages(ushort questId)
+    {
+        if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
+            return [];
+
+        byte[] later = [.. quest.QuestListenerParams.Where(x => x.Listener != 0).Select(x => x.ActorSpawnSeq)
+            .Concat(quest.TodoParams.Select(x => x.ToDoCompleteSeq)).Where(x => x != 0).Distinct().Order()];
+        return later.Length == 0 ? [0] : [0, .. later.Where(x => x != 255), 255];
+    }
+
+    // Duties, battles and items to bring need a path.
+    internal bool NeedsPath(ushort questId) =>
+        gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest ||
+        QuestSymbols.From(quest).All.Keys.Any(x => x.StartsWith("QUESTBATTLE", StringComparison.Ordinal) ||
+            x.StartsWith("INSTANCEDUNGEON", StringComparison.Ordinal) || x.StartsWith("RITEM", StringComparison.Ordinal));
+
     internal IReadOnlyList<StageTarget> For(ushort questId, byte stage)
     {
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)

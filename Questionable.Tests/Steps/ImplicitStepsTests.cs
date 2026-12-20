@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Text.Json;
 using Questionable.AutoGen;
+using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
@@ -131,6 +132,34 @@ public sealed class ImplicitStepsTests
     public void ShortEntryWithSeveralTargets_Unfilled(string json) =>
         Assert.False(ImplicitSteps.Fill(Root(json), _ => [Near, Far]));
 
+    [Fact]
+    public void CheckedQuests_HaveNoFile()
+    {
+        CheckedQuests listed = Listed();
+        HashSet<string> files = [.. typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
+            .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal)).Select(x => new EmbeddedQuest(x).ShortName.Split('_', 2)[0])];
+
+        Assert.NotEmpty(listed.Quests);
+        Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
+        Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
+    }
+
+    [Fact]
+    public void UnclearStage_IsUnfilled()
+    {
+        QuestRoot root = ImplicitSteps.EmptyRoot([0, 1]);
+
+        Assert.False(ImplicitSteps.Fill(root, x => x == 0 ? [Near] : []));
+
+        Assert.Equal([false, true], root.QuestSequence.Select(x => x.Unfilled));
+    }
+
+    private static CheckedQuests Listed()
+    {
+        using Stream stream = typeof(EmbeddedQuest).Assembly.GetManifestResourceStream(CheckedQuests.FileName)!;
+        return CheckedQuests.Read(stream);
+    }
+
     [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
     {
@@ -148,6 +177,14 @@ public sealed class ImplicitStepsTests
             var root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
             Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{embedded.ShortName}: game data can't fill its empty sequence");
             checkedSequences += root.QuestSequence.Count(x => x.FromGameData);
+        }
+
+        CheckedQuests listed = Listed();
+        foreach (ushort id in listed.Quests.Keys)
+        {
+            QuestRoot root = listed.CreateRoot(id, stages.Stages(id));
+            Assert.True(root.QuestSequence.Count > 0 && ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{id}: game data can't fill this checked quest");
+            checkedSequences += root.QuestSequence.Count;
         }
 
         Assert.True(checkedSequences > 15000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} empty sequences were checked"));

@@ -44,7 +44,7 @@ internal sealed class TaskCreator
             newTasks = [new WaitAtEnd.StepOrSequence()];
         }
         else if (step == null)
-            newTasks = [new WaitAtEnd.StepOrSequence()];
+            newTasks = [sequence.Unfilled ? new WaitAtEnd.Unfilled(quest.Info.Name, sequence.Sequence) : new WaitAtEnd.StepOrSequence()];
         else
         {
             using IServiceScope scope = _serviceProvider.CreateScope();

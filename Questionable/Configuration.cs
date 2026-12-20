@@ -360,6 +360,7 @@ internal sealed class Configuration : IPluginConfiguration
         public bool SameJobThroughoutQuest { get; set; }
         public bool TitleBarPillCenter { get; set; } = true;
         public bool ClaimMail { get; set; } = true;
+        public bool TryQuestsWithoutPath { get; set; }
         public List<uint> DeliveryNpcs { get; set; } = [];
         public Dictionary<uint, EDeliveryItem> DeliveryItems { get; set; } = [];
 

@@ -14365,4 +14365,36 @@
     <Value lang="zh-tw">知道了</Value>
     <Value lang="ko">확인</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Try quests without a path</Key>
+    <Value lang="en">Try quests without a path</Value>
+    <Value lang="ja-jp">パスのないクエストも試す</Value>
+    <Value lang="zh-cn">尝试没有路径的任务</Value>
+    <Value lang="zh-tw">嘗試沒有路徑的任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Also does quests nobody has made a path for, when the game's own data says clearly what to do. Nobody has tested these, so stay at your keyboard; the journal marks them with a flask. Quests with duties, quest battles or items to bring stay out.</Key>
+    <Value lang="en">Also does quests nobody has made a path for, when the game's own data says clearly what to do. Nobody has tested these, so stay at your keyboard; the journal marks them with a flask. Quests with duties, quest battles or items to bring stay out.</Value>
+    <Value lang="ja-jp">まだパスが作られていないクエストも、ゲームのデータから手順がはっきり分かる場合は進めます。誰もテストしていないので、放置しないでください。ジャーナルではフラスコのアイコンが付きます。コンテンツ、クエストバトル、持参アイテムがあるクエストは対象外です。</Value>
+    <Value lang="zh-cn">对于还没有人制作路径的任务，如果游戏自身数据能明确说明该做什么，也会执行。这些任务没有人测试过，请不要离开电脑；任务列表中会用烧瓶图标标记。包含副本、任务战斗或需要携带物品的任务除外。</Value>
+    <Value lang="zh-tw">對於還沒有人製作路徑的任務，如果遊戲自身資料能明確說明該做什麼，也會執行。這些任務沒有人測試過，請不要離開電腦；任務列表中會用燒瓶圖示標記。包含副本、任務戰鬥或需要攜帶物品的任務除外。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/JournalComponents/JournalTable.cs -->
+    <Key>This quest has no path. Questionable reads its steps from the game, which nobody has tested yet.</Key>
+    <Value lang="en">This quest has no path. Questionable reads its steps from the game, which nobody has tested yet.</Value>
+    <Value lang="ja-jp">このクエストにはパスがありません。Questionableがゲームのデータから手順を読み取りますが、まだ誰もテストしていません。</Value>
+    <Value lang="zh-cn">此任务没有路径。Questionable 会从游戏数据中读取步骤，但还没有人测试过。</Value>
+    <Value lang="zh-tw">此任務沒有路徑。Questionable 會從遊戲資料中讀取步驟，但還沒有人測試過。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/WaitAtEnd.cs -->
+    <Key>Questionable has no path for this part of '{0}' (stage {1}), and the game's data doesn't say clearly what to do. Do this part yourself, then press Start again.</Key>
+    <Value lang="en">Questionable has no path for this part of '{0}' (stage {1}), and the game's data doesn't say clearly what to do. Do this part yourself, then press Start again.</Value>
+    <Value lang="ja-jp">「{0}」のこの部分（ステージ{1}）にはパスがなく、ゲームのデータからも手順がはっきり分かりません。この部分を自分で進めてから、もう一度開始を押してください。</Value>
+    <Value lang="zh-cn">“{0}”的这一部分（阶段 {1}）没有路径，游戏数据也没有明确说明该做什么。请自行完成这一部分，然后再次点击开始。</Value>
+    <Value lang="zh-tw">「{0}」的這一部分（階段 {1}）沒有路徑，遊戲資料也沒有明確說明該做什麼。請自行完成這一部分，然後再次點擊開始。</Value>
+  </Entry>
 </I18N>

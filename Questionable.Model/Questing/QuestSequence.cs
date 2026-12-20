@@ -41,6 +41,9 @@ public sealed class QuestSequence : IJsonOnDeserialized
     [JsonIgnore]
     public bool FromGameData { get; set; }
 
+    [JsonIgnore]
+    public bool Unfilled { get; set; }
+
     // A file without "Steps" means nothing to do, "Steps": [] means take the step from game data (3190).
     [JsonIgnore]
     public bool HasSteps { get; private set; }

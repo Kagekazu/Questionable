@@ -92,7 +92,7 @@ internal sealed class QuestTooltipComponent
 
             if (quest.Root.Author.Count == 1)
                 ImGui.Text(_LF("Author: {0}", quest.Root.Author[0]));
-            else
+            else if (quest.Root.Author.Count > 1)
                 ImGui.Text(_LF("Authors: {0}", string.Join(", ", quest.Root.Author)));
 
             if (quest.Root.Comment != null)

@@ -23,3 +23,5 @@
 - Bug fix: When a quest sends you out to kill enemies, Questionable now goes to where they are. In a few quests it would have gone to the quest NPC instead. -Kage
 - Change: When a quest asks you something and Questionable has no set answer for it, it now picks the first answer, or Yes, instead of waiting for you. -Kage
 - Change: Questionable now takes most simple quest steps straight from the game instead of from a written path, so they can't go out of date: talking to NPCs (also several in a row), using a quest item, emotes, actions, /say, many fights, duties and quest battles. -Kage
+- Feature: New setting "Try quests without a path" on the Questing page, off by default. Questionable then also does about 600 quests nobody has made a path for, reading the steps from the game. They're untested, so stay at your keyboard; the journal marks them with a flask. -Kage
+- Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
