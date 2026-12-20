@@ -21,18 +21,8 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "Position": [196.033, 61.2987, -612.299],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            7506
-          ],
-          "$": "auto: lua enemies spawn here -> 7506"
-        }
-      ]
+      "Position": [196.033, 61.2987, -612.299],
+      "Steps": []
     },
     {
       "Sequence": 255,

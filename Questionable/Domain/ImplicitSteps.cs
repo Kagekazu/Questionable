@@ -22,11 +22,12 @@ internal static class ImplicitSteps
 
     private static bool FillStage(QuestSequence sequence, IReadOnlyList<StageTarget> targets, QuestStep? last)
     {
-        // An answer can't say which of several targets asks for it.
-        if (targets.Count == 0 || (targets.Count > 1 && sequence.DialogueChoices.Count > 0))
+        // An answer or a place can't say which of several targets it is for.
+        if (targets.Count == 0 || (targets.Count > 1 && (sequence.DialogueChoices.Count > 0 || sequence.Position != null)))
             return false;
 
-        List<StageTarget> left = [.. targets];
+        List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
+        targets = [.. left];
         while (left.Count > 0)
         {
             StageTarget next = last == null
@@ -43,6 +44,7 @@ internal static class ImplicitSteps
 
         last!.DialogueChoices = sequence.DialogueChoices;
         last.NextQuestId = sequence.NextQuestId;
+        sequence.Position = null;
         sequence.DialogueChoices = [];
         sequence.NextQuestId = null;
         sequence.FromGameData = true;

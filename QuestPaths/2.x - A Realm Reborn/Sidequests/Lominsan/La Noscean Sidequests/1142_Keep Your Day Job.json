@@ -9,17 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 341,
-          "Position": [306.4469, -20.906496, 162.89001],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [341],
-          "$": "auto: lua overworld enemies -> 341"
-        }
-      ]
+      "Position": [306.4469, -20.906496, 162.89001],
+      "Steps": []
     },
     {
       "Sequence": 255,

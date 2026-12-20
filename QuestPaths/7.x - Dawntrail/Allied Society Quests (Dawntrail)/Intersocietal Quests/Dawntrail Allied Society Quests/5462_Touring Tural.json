@@ -16,15 +16,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1051741,
-          "Position": [746.4866, 15.431515, -201.73956],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1051741 (Wawkesa)"
-        }
-      ]
+      "Position": [746.4866, 15.431515, -201.73956],
+      "Steps": []
     },
     {
       "Sequence": 2,

@@ -15,8 +15,8 @@ public sealed class StageTargetsTests
     private static readonly Vector3 There = new(90, 2, 3);
 
     private static IReadOnlyList<StageTarget> Find(Listener[] listeners, Marker[] markers, Marker[]? placements = null,
-        Use use = default, byte stage = 2, uint turnIn = Npc) =>
-        Read(stage, turnIn, listeners, markers, id => [.. (placements ?? []).Where(x => x.Id == id)], _ => use);
+        Use use = default, byte stage = 2, uint turnIn = Npc, uint[]? enemies = null) =>
+        Read(stage, turnIn, listeners, markers, id => [.. (placements ?? []).Where(x => x.Id == id)], _ => use, () => enemies ?? []);
 
     [Fact]
     public void OneTalkOneMarker_Found() =>
@@ -46,6 +46,37 @@ public sealed class StageTargetsTests
     [InlineData(5_000_001u)]
     public void EnemyOrArea_LeftOut(uint id) =>
         Assert.Empty(Find([new(2, 0, Npc, 1), new(2, 0, id, 1)], [new(2, Npc, 132, Here), new(2, id, 132, Here)]));
+
+    [Fact]
+    public void TalkWithEnemies_FightsAfterTalk()
+    {
+        StageTarget target = Assert.Single(Find([new(2, 0, Npc, 1), new(2, 255, 300, 5)], [new(2, Npc, 132, Here)], enemies: [300]));
+
+        Assert.Equal((EInteractionType.Combat, EEnemySpawnType.AfterInteraction, Npc), (target.Type, target.Spawn!.Value, target.DataId));
+        Assert.Equal([300u], target.ToStep().KillEnemyDataIds);
+    }
+
+    [Theory]
+    [InlineData(5_000_001u, 10, 300u, "AutoOnEnterArea")]
+    [InlineData(300u, 5, 300u, "OverworldEnemies")]
+    [InlineData(5_000_001u, 10, 0u, null)]
+    public void Area_FightsOrWalks(uint listener, byte use, uint enemy, string? spawn)
+    {
+        StageTarget target = Assert.Single(Find([new(2, 0, listener, use), new(2, 255, enemy, 5)], [new(2, 0, 132, Here)],
+            enemies: enemy == 0 ? [] : [enemy]));
+
+        Assert.Equal((spawn == null ? EInteractionType.WalkTo : EInteractionType.Combat, spawn), (target.Type, target.Spawn?.ToString()));
+        Assert.Null(target.ToStep().DataId);
+    }
+
+    [Fact]
+    public void AreaWithSeveralMarkers_LeftOut() =>
+        Assert.Empty(Find([new(2, 0, 5_000_001, 10)], [new(2, 0, 132, Here), new(2, 0, 132, There)]));
+
+    // Code 15 is a warp on the way, not a place to walk to.
+    [Fact]
+    public void WarpArea_LeftOut() =>
+        Assert.Empty(Find([new(2, 0, 5_000_001, 15)], [new(2, 0, 132, Here)]));
 
     [Fact]
     public void ItemTarget_UsesItem()

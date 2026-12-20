@@ -9,19 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 2000008,
-          "Position": [400, -4.95893, 79.5273],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            113
-          ],
-          "$": "auto: todo location -> 2000008 (Hedgetree); spawns enemies 113"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -9,19 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 2000140,
-          "Position": [200.882, -30.2729, 346.107],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            163
-          ],
-          "$": "auto: todo location -> 2000140 (tangled undergrowth); spawns enemies 163"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

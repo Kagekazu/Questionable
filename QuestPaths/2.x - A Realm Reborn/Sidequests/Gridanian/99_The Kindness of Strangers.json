@@ -9,19 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 2000009,
-          "Position": [358.762, -2.82832, 4.70155],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            155
-          ],
-          "$": "auto: todo location -> 2000009 (destination); spawns enemies 155"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

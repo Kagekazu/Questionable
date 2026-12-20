@@ -73,6 +73,10 @@
             "type": "integer",
             "description": "Zone for every step in this sequence that doesn't set its own TerritoryId"
           },
+          "Position": {
+            "$ref": "https://qstxiv.github.io/schema/common-vector3-v2.json",
+            "description": "Where to go for a sequence with empty Steps, if the game's own marker isn't good enough"
+          },
           "DialogueChoices": {
             "$ref": "#/$defs/DialogueChoices",
             "description": "Answers for a sequence with empty Steps"
@@ -89,7 +93,7 @@
             "items": {
               "$ref": "#/$defs/Step"
             },
-            "description": "All steps necessary to complete the quest sequence. Leave it out if the sequence has nothing to do (e.g. if it is cutscene-only). Leave it empty if everything the sequence needs is in the game data (accept, turn-in, talking to or using something on the targets the game lists): Questionable then takes the steps from there."
+            "description": "All steps necessary to complete the quest sequence. Leave it out if the sequence has nothing to do (e.g. if it is cutscene-only). Leave it empty if everything the sequence needs is in the game data (accept, turn-in, talking to or using something on the targets the game lists, fighting the listed enemies, walking into an area): Questionable then takes the steps from there."
           },
           "Comment": {
             "type": "string"

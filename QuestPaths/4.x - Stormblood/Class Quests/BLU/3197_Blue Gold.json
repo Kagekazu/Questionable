@@ -9,25 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 140,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1026951,
-          "Position": [196.67346, 52.774567, -38.895264],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            9840
-          ],
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBAOZ400_03197_Q1_000_013",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_JOBAOZ400_03197_Q1_000_013",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,

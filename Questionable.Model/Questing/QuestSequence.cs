@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text.Json.Serialization;
 using Questionable.Model.Common;
+using Questionable.Model.Common.Converter;
 using Questionable.Model.Questing.Converter;
 namespace Questionable.Model.Questing;
 
@@ -26,6 +28,9 @@ public sealed class QuestSequence : IJsonOnDeserialized
     } = new();
 
     // Only next to an empty "Steps": moved into the step taken from game data.
+    [JsonConverter(typeof(VectorConverter))]
+    public Vector3? Position { get; set; }
+
     public List<DialogueChoice> DialogueChoices { get; set; } = [];
 
     [JsonConverter(typeof(ElementIdConverter))]

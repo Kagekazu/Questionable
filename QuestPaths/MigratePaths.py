@@ -19,8 +19,8 @@ Rewrites quest path files in place, touching only the text that changes.
                    position and a note) when the next step in the same zone has a position.
 
     strip-implicit Empty a sequence when its only step is a plain accept, turn-in or talk Questionable derives from
-                   game data. --list names the sequences (<path> TAB <sequence>); the list comes from game data (same
-                   NPC, within 3 yalms), which this script can't read.
+                   game data. --list names the sequences (<path> TAB <sequence>, TAB "Position" to keep the place);
+                   the list comes from game data (same step, within 3 yalms), which this script can't read.
 
 Every edited file is checked to parse to exactly the expected data. Re-runnable after merging from new-main.
 
@@ -411,9 +411,10 @@ def strip_travel(text: str, kind_of=travel_kind) -> tuple[str, list[tuple[int, i
 
 # What the game data can't say stays next to the empty "Steps".
 SHORT_ENTRY = ("DialogueChoices", "NextQuestId")
+SHORT_PLACE = ("Position", *SHORT_ENTRY)
 
 
-def strip_implicit(text: str, numbers: set[int]) -> str:
+def strip_implicit(text: str, numbers: set[int], placed: set[int] = frozenset()) -> str:
     """Empty the listed sequences: Questionable then takes their step from game data."""
     data = json.loads(text.lstrip("﻿"))
     root, _ = parse(text, 1 if text.startswith("﻿") else 0)
@@ -427,7 +428,8 @@ def strip_implicit(text: str, numbers: set[int]) -> str:
         assert set(seq) <= {"Sequence", "TerritoryId", "Steps"} and seq["Steps"], f"sequence {seq['Sequence']} isn't plain"
         line = text[text.rfind("\n", 0, node["start"]) + 1:node["start"]]
         indent = line[:len(line) - len(line.lstrip())]
-        kept = {key: value for key, value in seq["Steps"][-1].items() if key in SHORT_ENTRY}
+        wanted = SHORT_PLACE if seq["Sequence"] in placed else SHORT_ENTRY
+        kept = {key: value for key, value in seq["Steps"][-1].items() if key in wanted}
         assert not any(key in SHORT_ENTRY for step in seq["Steps"][:-1] for key in step), f"sequence {seq['Sequence']} answers early"
         last = next(n for k, _, n in node["members"] if k == "Steps")["items"][-1]
         lines = [f"\"Sequence\": {seq['Sequence']}"]
@@ -449,17 +451,20 @@ def strip_implicit(text: str, numbers: set[int]) -> str:
 
 def run_strip_implicit(root: Path, write: bool, listing: Path) -> int:
     wanted: dict[str, set[int]] = {}
+    placed: dict[str, set[int]] = {}
     for line in listing.read_text(encoding="utf-8").splitlines():
         if line.strip():
-            rel, number = line.split("\t")
+            rel, number, *place = line.split("\t")
             wanted.setdefault(rel, set()).add(int(number))
+            if place:
+                placed.setdefault(rel, set()).add(int(number))
     counts = {0: 0, 255: 0, 1: 0}
     errors = 0
     for rel, numbers in sorted(wanted.items()):
         path = root / rel
         raw = path.read_bytes().decode("utf-8")
         try:
-            new = strip_implicit(raw, numbers)
+            new = strip_implicit(raw, numbers, placed.get(rel, set()))
         except (AssertionError, json.JSONDecodeError, StopIteration) as e:
             print(f"[skip] {rel}: {e}", file=sys.stderr)
             errors += 1

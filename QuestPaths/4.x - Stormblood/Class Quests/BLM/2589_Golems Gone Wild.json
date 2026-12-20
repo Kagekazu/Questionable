@@ -13,42 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 2007872,
-          "Position": [-275.62378, 4.8675537, 523.76587],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterAction",
-          "Action": "Fire III",
-          "KillEnemyDataIds": [
-            7232
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2007873,
-          "Position": [-298.909, 11.825684, 567.46765],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterAction",
-          "Action": "Fire III",
-          "KillEnemyDataIds": [
-            7232
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2007874,
-          "Position": [-310.5974, 12.344482, 645.777],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterAction",
-          "Action": "Fire III",
-          "KillEnemyDataIds": [
-            7232
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

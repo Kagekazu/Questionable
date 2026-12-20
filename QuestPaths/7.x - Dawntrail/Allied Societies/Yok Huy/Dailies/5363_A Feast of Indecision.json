@@ -9,21 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
+      "Position": [429.80078, -107.349785, -188.28113],
+      "DialogueChoices": [
         {
-          "DataId": 1055812,
-          "Position": [429.80078, -107.349785, -188.28113],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANYOK128_05363_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_BANYOK128_05363_A1_000_001"
-            }
-          ]
+          "Prompt": "TEXT_BANYOK128_05363_Q1_000_000",
+          "Type": "List",
+          "Answer": "TEXT_BANYOK128_05363_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

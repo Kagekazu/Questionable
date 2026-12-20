@@ -9,7 +9,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 {
     internal const uint FirstTrigger = 5_000_000;
     private const uint FirstNpc = 1_000_000;
+    private const uint FirstLevel = 3_000_000;
     private const byte Bystander = 255;
+    private const byte EnterArea = 10;
     private const int MaxFlags = 8;
 
     internal readonly record struct Listener(byte Stage, byte Todo, uint Id, byte Use);
@@ -38,20 +40,29 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                     .Select(x => ToMarker(x.ToDoCompleteSeq, x.Level!.Value)),
             ],
             id => [.. gameData.LevelsForObject(id).Take(2).Select(x => ToMarker(stage, x))],
-            id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id));
+            id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id),
+            () => uses.Enemies(questId, stage));
     }
 
     private static Marker ToMarker(byte stage, Level level) =>
         new(stage, level.Object.RowId, level.Territory.RowId, new(level.X, level.Y, level.Z));
 
     internal static IReadOnlyList<StageTarget> Read(byte stage, uint turnIn, IReadOnlyList<Listener> listeners,
-        IReadOnlyList<Marker> markers, Func<uint, IReadOnlyList<Marker>> placements, Func<uint, Use> useOf)
+        IReadOnlyList<Marker> markers, Func<uint, IReadOnlyList<Marker>> placements, Func<uint, Use> useOf,
+        Func<IReadOnlyList<uint>> enemiesOf)
     {
-        List<StageTarget> targets = [];
+        Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
         Marker[] stageMarkers = [.. markers.Where(x => x.Stage == stage).Distinct()];
-        foreach (var target in listeners.Where(x => x.Stage == stage && x.Id != 0 && x.Todo != Bystander).GroupBy(x => x.Id))
+        IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) ? enemiesOf() : [];
+        Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
+        Listener[] objects = [.. wanted.Where(x => enemies.Count == 0 || !IsEnemy(x.Id))];
+        if (wanted.Length > 0 && objects.All(x => x.Id >= FirstTrigger))
+            return Area(objects, stageMarkers, enemies) is { } area ? [area] : [];
+
+        List<StageTarget> targets = [];
+        foreach (var target in objects.GroupBy(x => x.Id))
         {
-            if (target.Key is < FirstNpc or >= FirstTrigger || PlaceOf(target.Key, stageMarkers, placements) is not { } place)
+            if (target.Key is < FirstNpc or >= FirstLevel || PlaceOf(target.Key, stageMarkers, placements) is not { } place)
                 return [];
 
             StageTarget found = new(target.Key == turnIn && stage == 255 ? EInteractionType.CompleteQuest : EInteractionType.Interact,
@@ -63,12 +74,28 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 found = found.With(use);
             }
 
-            targets.Add(found);
+            targets.Add(enemies.Count > 0 ? found.Fight(enemies) : found);
         }
 
         if (targets.Count > MaxFlags || (stage == 255 && targets.All(x => x.Type != EInteractionType.CompleteQuest)))
             return [];
         return targets;
+    }
+
+    private static bool IsEnemy(uint id) => id is < FirstNpc or (>= FirstLevel and < FirstTrigger);
+
+    private static StageTarget? Area(Listener[] triggers, Marker[] markers, IReadOnlyList<uint> enemies)
+    {
+        if (markers is not [var place] || triggers.DistinctBy(x => x.Id).Count() > 1 || (enemies.Count == 0 && triggers.Any(x => x.Use != EnterArea)))
+            return null;
+
+        StageTarget area = new(EInteractionType.WalkTo, 0, place.TerritoryId, place.Position);
+        return enemies.Count == 0 ? area : area with
+        {
+            Type = EInteractionType.Combat,
+            Spawn = triggers.Length > 0 ? EEnemySpawnType.AutoOnEnterArea : EEnemySpawnType.OverworldEnemies,
+            Enemies = enemies,
+        };
     }
 
     private static Marker? PlaceOf(uint id, Marker[] markers, Func<uint, IReadOnlyList<Marker>> placements)
@@ -92,6 +119,8 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public EEmote? Emote { get; init; }
     public EAction? Action { get; init; }
     public string? SayKey { get; init; }
+    public EEnemySpawnType? Spawn { get; init; }
+    public IReadOnlyList<uint>? Enemies { get; init; }
 
     internal StageTarget With(Use use) => use.Kind switch
     {
@@ -102,12 +131,27 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         _ => this,
     };
 
-    internal QuestStep ToStep() => new(Type, DataId, Position, TerritoryId)
+    internal StageTarget Fight(IReadOnlyList<uint> enemies) => this with
+    {
+        Type = EInteractionType.Combat,
+        Spawn = Type switch
+        {
+            EInteractionType.UseItem => EEnemySpawnType.AfterItemUse,
+            EInteractionType.Emote => EEnemySpawnType.AfterEmote,
+            EInteractionType.Action => EEnemySpawnType.AfterAction,
+            _ => EEnemySpawnType.AfterInteraction,
+        },
+        Enemies = enemies,
+    };
+
+    internal QuestStep ToStep() => new(Type, DataId == 0 ? null : DataId, Position, TerritoryId)
     {
         ItemId = ItemId,
         GroundTarget = Ground,
         Emote = Emote,
         Action = Action,
         ChatMessage = SayKey == null ? null : new ChatMessage { Key = SayKey },
+        EnemySpawnType = Spawn,
+        KillEnemyDataIds = [.. Enemies ?? []],
     };
 }

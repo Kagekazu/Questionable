@@ -33,21 +33,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "Position": [-568.1701, 258.0283, -651.9808],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 4044,
-              "MinimumKillCount": 1
-            }
-          ],
-          "$": "This is a separate quest sequence, but it just does the same thing as sequence 2?"
-        }
-      ]
+      "Position": [-568.1701, 258.0283, -651.9808],
+      "Steps": []
     },
     {
       "Sequence": 255,

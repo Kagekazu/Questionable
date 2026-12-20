@@ -12,25 +12,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040878,
-          "Position": [581.292, 286.081, -520.288],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            14096
-          ],
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZJ009_04345_Q1_000_000",
-              "Answer": "TEXT_AKTKZJ009_04345_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZJ009_04345_Q1_000_000",
+          "Answer": "TEXT_AKTKZJ009_04345_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

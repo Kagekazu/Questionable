@@ -9,18 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "Position": [-386.57956, -17.148407, -452.4295],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "KillEnemyDataIds": [
-            140
-          ],
-          "$": "auto: lua overworld enemies -> 140"
-        }
-      ]
+      "Position": [-386.57956, -17.148407, -452.4295],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -28,19 +18,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 2002213,
-          "Position": [-286.979, -16.8982, -361.23],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1915
-          ],
-          "$": "auto: todo location -> 2002213 (destination); spawns enemies 1915"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -88,8 +88,21 @@ public sealed class ImplicitStepsTests
     }
 
     [Fact]
-    public void AnswerWithSeveralTargets_Unfilled() =>
-        Assert.False(ImplicitSteps.Fill(Root("""{"Sequence":2,"DialogueChoices":[{"Type":"YesNo"}],"Steps":[]}"""), _ => [Near, Far]));
+    public void ShortPlace_ReplacesMarker()
+    {
+        QuestRoot root = Root("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        Assert.Equal(new Vector3(7, 8, 9), Assert.Single(root.QuestSequence[0].Steps).Position);
+        Assert.Null(root.QuestSequence[0].Position);
+    }
+
+    [Theory]
+    [InlineData("""{"Sequence":2,"DialogueChoices":[{"Type":"YesNo"}],"Steps":[]}""")]
+    [InlineData("""{"Sequence":2,"Position":[7,8,9],"Steps":[]}""")]
+    public void ShortEntryWithSeveralTargets_Unfilled(string json) =>
+        Assert.False(ImplicitSteps.Fill(Root(json), _ => [Near, Far]));
 
     [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
@@ -110,7 +123,7 @@ public sealed class ImplicitStepsTests
             checkedSequences += root.QuestSequence.Count(x => x.FromGameData);
         }
 
-        Assert.True(checkedSequences > 13000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} empty sequences were checked"));
+        Assert.True(checkedSequences > 15000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} empty sequences were checked"));
     }
 
     private static IEnumerable<(uint, int)> Flags(QuestRoot root) =>
