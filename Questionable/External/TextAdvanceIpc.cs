@@ -77,7 +77,8 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
         bool dontSkipCutscenes = _configuration.General.DontSkipCutscenes;
         QuestController.QuestProgress? progress = _questController.CurrentQuest;
         bool completeQuests = CompletesQuestHere(progress?.FindStep(),
-            progress?.Quest.Info is QuestInfo { CompletesInstantly: true }) || (hasActiveQuest && OffersOtherTurnIn(progress!));
+            progress?.Quest.Info is QuestInfo { CompletesInstantly: true }) ||
+            (hasActiveQuest && !_configuration.Advanced.PreventQuestCompletion && OffersOtherTurnIn(progress!));
         bool holdSkip = progress?.FindStep()?.InteractionType == EInteractionType.SinglePlayerDuty && SceneJustStarted();
         // A missing TextAdvance must not throw from every framework update.
         if (_configuration.General.ConfigureTextAdvance && hasActiveQuest)
