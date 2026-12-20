@@ -5,46 +5,22 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKLA305_04150_Q1_000_000",
-              "Answer": "TEXT_AKTKLA305_04150_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: issuer 1039220 (Debroye)"
+          "Prompt": "TEXT_AKTKLA305_04150_Q1_000_000",
+          "Answer": "TEXT_AKTKLA305_04150_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039229,
-          "Position": [172.586, 5.76694, 602.996],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039229 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039230,
-          "Position": [-12.849, -2, 89.7766],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039230 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -109,15 +85,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1039220 (Debroye)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

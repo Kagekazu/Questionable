@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1005533,
-          "Position": [-146.106, 14.005, 56.1548],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESDXQ001_01288_CHOICE1Q1_100_015",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "Prompt": "TEXT_FESDXQ001_01288_CHOICE1Q1_100_015",
+          "Type": "YesNo",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -51,14 +44,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1005533,
-          "Position": [-146.106, 14.005, 56.1548],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -5,39 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047135,
-          "Position": [180.407, -13.9926, 1.98725],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047135 (Rral Soj)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047136,
-          "Position": [1.25696, -10, 158.245],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047136 (Papawni)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047135,
-          "Position": [180.407, -13.9926, 1.98725],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4969
-        }
-      ]
+      "NextQuestId": 4969,
+      "Steps": []
     }
   ]
 }

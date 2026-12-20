@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019520,
-          "Position": [-630.64, 130.175, -527.306],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1019520 (Quincompaix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -44,15 +36,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019520,
-          "Position": [-630.64, 130.175, -527.306],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1019520 (Quincompaix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -86,15 +70,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019520,
-          "Position": [-630.64, 130.175, -527.306],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1019520 (Quincompaix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

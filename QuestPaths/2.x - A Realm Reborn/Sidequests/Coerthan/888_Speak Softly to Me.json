@@ -9,74 +9,27 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002604,
-          "Position": [256.27515, 222.21704, 309.0714],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002604,
-          "Position": [256.28, 222.219, 309.089],
-          "InteractionType": "Emote",
-          "Emote": "rally"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002604,
-          "Position": [256.28, 222.219, 309.089],
-          "InteractionType": "Emote",
-          "Emote": "soothe"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002604,
-          "Position": [256.28, 222.219, 309.089],
-          "InteractionType": "Emote",
-          "Emote": "cheer"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002604,
-          "Position": [256.28, 222.219, 309.089],
-          "InteractionType": "Emote",
-          "Emote": "blowkiss"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002604,
-          "Position": [256.28, 222.219, 309.089],
-          "InteractionType": "Emote",
-          "Emote": "goodbye"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

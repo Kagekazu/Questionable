@@ -9,29 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009634,
-          "Position": [-410.1778, 64.43958, -244.00702],
-          "TerritoryId": 148,
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANIXA204_01507_SYSTEM_100_062"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009218,
-          "Position": [-4.264094, -40.94998, 178.43575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

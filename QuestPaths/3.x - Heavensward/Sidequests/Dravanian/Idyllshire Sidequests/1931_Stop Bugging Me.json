@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012100,
-          "Position": [106.737, 207.263, 85.4047],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012100 (Woolnix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -32,15 +24,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012100,
-          "Position": [106.737, 207.263, 85.4047],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012100 (Woolnix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 2009921,
-          "Position": [138.96387, -77.836365, 621.3627],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -37,14 +30,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1029778,
-          "Position": [-282.1546, -62.57727, 380.14795],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

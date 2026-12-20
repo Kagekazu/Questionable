@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1039413,
-          "Position": [144.73181, 118.19209, -729.0303],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -35,21 +28,14 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 620,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2011776,
-          "Position": [591.6074, 222.24768, -630.9453],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKBA211_04109_SYSTEM_000_051",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKBA211_04109_SYSTEM_000_051",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -68,66 +54,31 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 2011778,
-          "Position": [146.74597, 118.119995, -470.9087],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1020841,
-          "Position": [146.01355, 118.1921, -730.4951],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 620,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039414,
-          "Position": [5.4779663, 113.40467, -755.581],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA211_04109_Q2_000_000",
-              "Answer": "TEXT_AKTKBA211_04109_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA211_04109_Q2_000_000",
+          "Answer": "TEXT_AKTKBA211_04109_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1039414,
-          "Position": [5.4779663, 113.40467, -755.581],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 621,
-      "Steps": [
-        {
-          "DataId": 1039410,
-          "Position": [738.70447, 70, 511.0398],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4110
-        }
-      ]
+      "NextQuestId": 4110,
+      "Steps": []
     }
   ]
 }

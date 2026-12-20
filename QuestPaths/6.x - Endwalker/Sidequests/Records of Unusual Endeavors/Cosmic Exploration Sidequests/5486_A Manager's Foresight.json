@@ -5,35 +5,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1056851,
-          "Position": [282.918, 205.642, 353.536],
-          "TerritoryId": 1319,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWZ401_05486_Q1_000_000",
-              "Answer": "TEXT_KINGWZ401_05486_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: issuer 1056851 (Mumukko)"
+          "Prompt": "TEXT_KINGWZ401_05486_Q1_000_000",
+          "Answer": "TEXT_KINGWZ401_05486_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056852,
-          "Position": [286.183, 204.139, 272.755],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056852 (earnest exozoologist)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -61,28 +44,12 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056852,
-          "Position": [286.183, 204.139, 272.755],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056852 (earnest exozoologist)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056851,
-          "Position": [282.918, 205.642, 353.536],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5487,
-          "$": "auto: todo turn-in -> 1056851 (Mumukko)"
-        }
-      ]
+      "NextQuestId": 5487,
+      "Steps": []
     }
   ]
 }

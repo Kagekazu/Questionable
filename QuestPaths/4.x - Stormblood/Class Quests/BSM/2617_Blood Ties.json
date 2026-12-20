@@ -9,40 +9,25 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1021044,
-          "Position": [-188.98297, 3.9999914, 177.5387],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSBSM650_02617_Q1_000_000",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ]
+          "Prompt": "TEXT_CLSBSM650_02617_Q1_000_000",
+          "Yes": true,
+          "Type": "YesNo"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1021042,
-          "Position": [-184.92413, 41, 184.67993],
-          "TerritoryId": 128,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSBSM650_02617_Q2_000_000",
-              "Yes": true,
-              "Type": "YesNo"
-            }
-          ]
+          "Prompt": "TEXT_CLSBSM650_02617_Q2_000_000",
+          "Yes": true,
+          "Type": "YesNo"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,

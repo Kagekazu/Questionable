@@ -127,21 +127,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 351,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041189,
-          "Position": [-0.015319824, 0, -7.1870728],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMG115_04464_Q13_000_391",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMG115_04464_Q13_000_391",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

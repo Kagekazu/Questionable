@@ -5,51 +5,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1059427,
-          "Position": [-9.61439, 39.9998, 82.0985],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1059427 (wandering minstrel)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1059492,
-          "Position": [27.6544, 44.5, 151.174],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059492 (querying Keeper of the Moon)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1059428,
-          "Position": [3.03527, 39.5176, 17.7147],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059428 (Bathu Molkoh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1059428,
-          "Position": [3.03527, 39.5176, 17.7147],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059428 (Bathu Molkoh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -89,40 +57,16 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1059432,
-          "Position": [-187.841, 3.99999, 181.406],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059432 (Bathu Molkoh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1059435,
-          "Position": [265.553, -24.975, 252.103],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059435 (Bathu Molkoh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1059495,
-          "Position": [3.5752, 44.5, 125.631],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5520,
-          "$": "auto: todo turn-in -> 1059495 (wandering minstrel)"
-        }
-      ]
+      "NextQuestId": 5520,
+      "Steps": []
     }
   ]
 }

@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1051044,
-          "Position": [-307.6372, 3, -50.8584],
-          "InteractionType": "Emote",
-          "Emote": "soothe",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1051045,
-          "Position": [-49.42401, -2.7939677E-09, 16.647583],
-          "InteractionType": "Emote",
-          "Emote": "soothe",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

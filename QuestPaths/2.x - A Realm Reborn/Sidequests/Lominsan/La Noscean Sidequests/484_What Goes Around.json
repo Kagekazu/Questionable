@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002653,
-          "Position": [707.705, 66.974, -309.2],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002653 (Loetrswys)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -44,15 +36,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002652,
-          "Position": [704.859, 67.3173, -308.454],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002652 (Weitzaren)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

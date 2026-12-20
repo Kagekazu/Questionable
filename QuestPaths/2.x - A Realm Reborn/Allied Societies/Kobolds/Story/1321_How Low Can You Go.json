@@ -39,54 +39,26 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005927,
-          "Position": [-2.8534546, 16.03717, -172.5033],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 2003717,
-          "Position": [0.38146973, 16.433899, -177.47778],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005927,
-          "Position": [-2.8534546, 16.03717, -172.5033],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 180,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1005927,
-          "Position": [-2.8534546, 16.03717, -172.5033],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANKOB002_01321_Q1_000_000",
-              "Answer": "TEXT_BANKOB002_01321_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANKOB002_01321_Q1_000_000",
+          "Answer": "TEXT_BANKOB002_01321_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

@@ -9,32 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1046994,
-          "Position": [398.8861, -116.81501, -219.89783],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMA115_04874_Q10_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMA115_04874_Q10_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1046589,
-          "Position": [-417.16644, -45.851826, -461.84485],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

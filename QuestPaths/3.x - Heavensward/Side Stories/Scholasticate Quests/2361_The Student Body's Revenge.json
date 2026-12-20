@@ -20,39 +20,16 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 427,
-      "Steps": [
-        {
-          "DataId": 1017902,
-          "Position": [-7.461731, 0.024999565, -6.9733887],
-          "InteractionType": "Emote",
-          "Emote": "soothe"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 427,
-      "Steps": [
-        {
-          "DataId": 1017904,
-          "Position": [-6.4240723, 0.024999565, -5.56958],
-          "InteractionType": "Emote",
-          "Emote": "rally"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 427,
-      "Steps": [
-        {
-          "DataId": 1017897,
-          "Position": [-5.0202637, 0.07901219, -8.6519165],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2362
-        }
-      ]
+      "NextQuestId": 2362,
+      "Steps": []
     }
   ]
 }

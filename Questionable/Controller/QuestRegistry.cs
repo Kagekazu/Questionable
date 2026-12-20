@@ -27,6 +27,7 @@ internal sealed class QuestRegistry : IDisposable
     private readonly Configuration _configuration;
 
     private readonly ICallGateProvider<object> _reloadDataIpc;
+    private readonly StageTargets _stageTargets;
     private readonly TerritoryData _territoryData;
     private CancellationTokenSource? _projectLoad;
 
@@ -39,8 +40,10 @@ internal sealed class QuestRegistry : IDisposable
         TerritoryData territoryData,
         Configuration configuration,
         IFramework framework,
-        IChatGui chatGui)
+        IChatGui chatGui,
+        StageTargets stageTargets)
     {
+        _stageTargets = stageTargets;
         _framework = framework;
         _pluginInterface = pluginInterface;
         _questData = questData;
@@ -361,7 +364,7 @@ internal sealed class QuestRegistry : IDisposable
             _jsonSchemaValidator.Enqueue(parsed.QuestId, parsed.Node);
 
         IQuestInfo info = _questData.GetQuestInfo(parsed.QuestId);
-        if (!ImplicitSteps.Fill(parsed.Root, info))
+        if (!ImplicitSteps.Fill(parsed.Root, stage => parsed.QuestId is QuestId quest ? _stageTargets.For(quest.Value, stage) : []))
             _logger.LogWarning("Quest {QuestId} has an empty sequence the game data can't fill", parsed.QuestId);
 
         _quests[parsed.QuestId] = new Quest

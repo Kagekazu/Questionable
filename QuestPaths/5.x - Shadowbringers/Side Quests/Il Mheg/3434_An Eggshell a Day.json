@@ -4,21 +4,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1027691,
-          "Position": [416.80017, 87.947784, -751.09485],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZD204_03434_Q1_000_020",
-              "Answer": "TEXT_LUCKZD204_03434_A1_000_022"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZD204_03434_Q1_000_020",
+          "Answer": "TEXT_LUCKZD204_03434_A1_000_022"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,

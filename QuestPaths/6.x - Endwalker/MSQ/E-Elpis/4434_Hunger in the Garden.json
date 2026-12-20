@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 961,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2012153,
-          "Position": [-207.7821, 306.63, -653.13196],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKME116_04434_Q1_000_021",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKME116_04434_Q1_000_021",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,

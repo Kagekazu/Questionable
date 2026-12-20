@@ -5,33 +5,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1025729,
-          "Position": [-12.222534, 0.046870727, -3.2197266],
-          "TerritoryId": 735,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 735,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1025652,
-          "Position": [-10.8797, 0.046870843, -4.3793945],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDI203_03091_Q1_000_000",
-              "Answer": "TEXT_STMBDI203_03091_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDI203_03091_Q1_000_000",
+          "Answer": "TEXT_STMBDI203_03091_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2
@@ -50,15 +35,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 736,
-      "Steps": [
-        {
-          "DataId": 1025741,
-          "Position": [1.449585, -2.256812E-06, -9.658997],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3092
-        }
-      ]
+      "NextQuestId": 3092,
+      "Steps": []
     }
   ]
 }

@@ -49,26 +49,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014332,
-          "Position": [302.478, 68.2588, -151.692],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1014335,
-          "Position": [72.3259, 205.988, 22.3532],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1014335 (Dripwix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

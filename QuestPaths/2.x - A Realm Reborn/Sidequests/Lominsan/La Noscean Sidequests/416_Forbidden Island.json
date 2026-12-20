@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002446,
-          "Position": [-34.6964, 8.92135, 844.97],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002446 (A'zumyn)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -35,15 +27,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002446,
-          "Position": [-34.6964, 8.92135, 844.97],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002446 (A'zumyn)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

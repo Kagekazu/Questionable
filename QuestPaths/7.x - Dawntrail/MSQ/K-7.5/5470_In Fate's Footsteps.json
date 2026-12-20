@@ -32,26 +32,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 2015337,
-          "Position": [0.008126731, 1.907349E-06, -8.997082],
-          "TerritoryId": 987,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 987,
-      "Steps": [
-        {
-          "DataId": 1058789,
-          "Position": [-0.045776367, 1.9073486E-06, 1.3884888],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

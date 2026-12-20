@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022890,
-          "Position": [-620.5692, 130, -527.5807],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022902,
-          "Position": [-359.51782, 63.3675, -727.93164],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022904,
-          "Position": [-276.75293, 74.50722, -695.8572],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -64,72 +43,28 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022908,
-          "Position": [182.8794, 54.52025, -491.56943],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022910,
-          "Position": [301.31982, 56.419365, -470.08472],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1022911,
-          "Position": [383.65747, 65.514336, -539.4217],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2008667,
-          "Position": [386.95337, 65.537476, -540.9171],
-          "InteractionType": "Action",
-          "Action": "Souleater"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 2008668,
-          "Position": [-0.045776367, 5.3864136, -77.592224],
-          "InteractionType": "Emote",
-          "Emote": "respect"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1013969,
-          "Position": [104.234375, 14.999986, 40.787354],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 2919
-        }
-      ]
+      "NextQuestId": 2919,
+      "Steps": []
     }
   ]
 }

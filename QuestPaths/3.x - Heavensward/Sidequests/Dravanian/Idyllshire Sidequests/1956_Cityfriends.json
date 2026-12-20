@@ -5,63 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012134 (Notched Bone); hands over ITEM0=2001777"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1014374,
-          "Position": [131.165, 205.971, 106.586],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1014374 (malicious moneylender)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -76,38 +36,15 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014332,
-          "Position": [302.478, 68.2588, -151.692],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -6,22 +6,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000895,
-          "Position": [-335.74432, 12.899764, 1.3884888],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSACN001_00451_Q1_000_000",
-              "Yes": true
-            }
-          ],
-          "NextQuestId": 452
+          "Type": "YesNo",
+          "Prompt": "TEXT_CLSACN001_00451_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "NextQuestId": 452,
+      "Steps": []
     }
   ]
 }

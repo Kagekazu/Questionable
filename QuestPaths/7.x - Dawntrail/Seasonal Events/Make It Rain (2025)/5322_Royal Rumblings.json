@@ -57,76 +57,34 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 144,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1049023,
-          "Position": [-12.863403, -1.1376108E-16, -7.9804688],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_FESGSC901_05322_Q1_000_000",
-              "Answer": "TEXT_FESGSC901_05322_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_FESGSC901_05322_Q1_000_000",
+          "Answer": "TEXT_FESGSC901_05322_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 2014700,
-          "Position": [107.7439, 12.985352, -45.212524],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 2014702,
-          "Position": [94.346436, 13.01593, -5.935791],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 1049025,
-          "Position": [33.49353, -5, -58.54895],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 2014703,
-          "Position": [-67.00244, -0.015319824, 39.230957],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 1049026,
-          "Position": [-31.937195, 0.044279926, 18.32605],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

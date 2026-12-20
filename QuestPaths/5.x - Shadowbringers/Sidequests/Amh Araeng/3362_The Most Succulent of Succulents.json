@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1027896,
-          "Position": [316.915, 1.44958, -170.337],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1027896 (Bhil Bil)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -34,15 +26,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1027896,
-          "Position": [316.915, 1.44958, -170.337],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1027896 (Bhil Bil)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

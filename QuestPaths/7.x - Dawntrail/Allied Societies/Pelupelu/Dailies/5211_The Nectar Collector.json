@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2014492,
-          "Position": [-448.50842, 0.9613037, -113.69501],
-          "InteractionType": "UseItem",
-          "ItemId": 2003721,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2014493,
-          "Position": [-464.0421, 0.62561035, -119.95117],
-          "InteractionType": "UseItem",
-          "ItemId": 2003721,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

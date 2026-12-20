@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000640,
-          "Position": [320.543, -5.8932, -79.8655],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000640 (Eadbert)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -33,16 +25,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000640,
-          "Position": [320.543, -5.8932, -79.8655],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 99,
-          "$": "auto: todo turn-in -> 1000640 (Eadbert)"
-        }
-      ]
+      "NextQuestId": 99,
+      "Steps": []
     }
   ]
 }

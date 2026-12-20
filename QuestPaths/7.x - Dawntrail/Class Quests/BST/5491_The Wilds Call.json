@@ -50,27 +50,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059322,
-          "Position": [121.773, -6.99881, -86.3509],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059322 (wary Wailer)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

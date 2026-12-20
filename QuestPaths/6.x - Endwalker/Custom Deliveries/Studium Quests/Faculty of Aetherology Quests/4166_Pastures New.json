@@ -5,39 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038551,
-          "Position": [-348.539, 21.846, -79.9565],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1038551 (T'laqa Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 2011754,
-          "Position": [-212.711, 10.4605, -5.29958],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2011754 (destination)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1038560,
-          "Position": [-76.7107, -133, -573.11],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1038560 (knowledgeable Loporrit)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -70,27 +46,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038561,
-          "Position": [-364.826, 22.3, -122.307],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1038561 (Studium staff)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039239,
-          "Position": [-348.494, 21.846, -80.185],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1039239 (T'laqa Tia)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

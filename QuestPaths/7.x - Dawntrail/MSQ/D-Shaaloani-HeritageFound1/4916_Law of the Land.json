@@ -9,26 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 1046974,
-          "Position": [-386.83148, 18.239126, -136.73608],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 1046974,
-          "Position": [-386.83148, 18.239126, -136.73608],
-          "InteractionType": "Emote",
-          "Emote": "poke"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -97,14 +82,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 1046975,
-          "Position": [348.6228, -1.601824, 449.9121],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

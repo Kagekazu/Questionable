@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 144,
-      "Steps": [
-        {
-          "DataId": 1058756,
-          "Position": [-33.7745, 0, 45.1991],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058756 (catlike mammet)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

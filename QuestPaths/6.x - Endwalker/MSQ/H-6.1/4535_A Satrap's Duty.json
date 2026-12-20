@@ -5,73 +5,37 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039633,
-          "Position": [111.46704, -350, -83.14642],
-          "TerritoryId": 1056,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 635,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039636,
-          "Position": [114.27478, 0.65204185, 7.4310913],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMH110_04535_Q3_000_003",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMH110_04535_Q3_000_003",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1039638,
-          "Position": [-511.6503, 11.97528, 108.11011],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1039639,
-          "Position": [-513.6644, 11.97528, 106.06543],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMH110_04535_Q2_000_000",
-              "Answer": "TEXT_AKTKMH110_04535_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMH110_04535_Q2_000_000",
+          "Answer": "TEXT_AKTKMH110_04535_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039645,
-          "Position": [-338.33832, 55, -68.40625],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

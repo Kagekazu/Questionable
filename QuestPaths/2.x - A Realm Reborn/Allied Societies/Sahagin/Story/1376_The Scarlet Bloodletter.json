@@ -8,21 +8,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 138,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1005946,
-          "Position": [-239.27673, -42.130188, 15.213196],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_BANSAH003_01376_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_BANSAH003_01376_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -63,14 +56,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 138,
-      "Steps": [
-        {
-          "DataId": 1008918,
-          "Position": [317.1892, -31.89867, 273.73157],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

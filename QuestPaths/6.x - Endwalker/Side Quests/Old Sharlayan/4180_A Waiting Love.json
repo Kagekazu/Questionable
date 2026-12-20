@@ -8,26 +8,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039328,
-          "Position": [-152.3919, -16.147, 209.46057],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039328,
-          "Position": [-152.3919, -16.147, 209.46057],
-          "InteractionType": "Emote",
-          "Emote": "poke"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

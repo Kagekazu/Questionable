@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1006248,
-          "Position": [-293.717, -14.4056, 204.261],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006248 (Oriane)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -74,15 +66,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1006248,
-          "Position": [-292.96768, -14.530079, 203.2394],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006248 (Oriane)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

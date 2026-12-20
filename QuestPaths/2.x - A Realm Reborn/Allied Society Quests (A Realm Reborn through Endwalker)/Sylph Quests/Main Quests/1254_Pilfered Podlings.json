@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1005565,
-          "Position": [22.4921, -6.20406, 252.559],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1005565 (Voyce)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1005564,
-          "Position": [48.2232, 6.07347, 247.809],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1005564 (Olmxio)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -56,15 +40,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2002865,
-          "Position": [259.774, -8.68669, -81.5746],
-          "InteractionType": "Interact",
-          "$": "auto: lua EOBJECT4 -> 2002865 (sylph podling)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -95,15 +71,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1005565,
-          "Position": [22.4921, -6.20406, 252.559],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1005565 (Voyce)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

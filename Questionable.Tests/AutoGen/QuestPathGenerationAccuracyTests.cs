@@ -3,7 +3,6 @@
 
 using System.Globalization;
 using System.Reflection;
-using System.Text.Json;
 using Questionable.AutoGen.Generation;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
@@ -34,7 +33,7 @@ public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, IT
             if (!TryReadQuestId(embedded, out ushort questId))
                 continue;
 
-            QuestRoot hand = ReadHandAuthored(embedded);
+            QuestRoot hand = embedded.ReadFilled();
 
             QuestPathResult? result = fixture.Factory!.GenerateById(questId, GameDataFixture.Author);
             questsCompared++;
@@ -119,12 +118,5 @@ public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, IT
         }
 
         return (compared, matched, questMatched);
-    }
-
-    private static QuestRoot ReadHandAuthored(EmbeddedQuest embedded)
-    {
-        using System.IO.Stream stream = embedded.OpenStream();
-        return JsonSerializer.Deserialize<QuestRoot>(stream)
-               ?? throw new InvalidOperationException($"'{embedded.ManifestName}' deserialized to a null quest.");
     }
 }

@@ -5,21 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 138,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1009331,
-          "Position": [311.54346, -36.405907, 344.71655],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CHRHDB303_01440_Q1_000_010",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_CHRHDB303_01440_Q1_000_010",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -81,37 +74,16 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1009319,
-          "Position": [581.3534, 14.587067, 395.8037],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1009336,
-          "Position": [494.49902, 11.323204, 210.3761],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1009337,
-          "Position": [-46.860474, 75.95114, 10.879639],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1441
-        }
-      ]
+      "NextQuestId": 1441,
+      "Steps": []
     }
   ]
 }

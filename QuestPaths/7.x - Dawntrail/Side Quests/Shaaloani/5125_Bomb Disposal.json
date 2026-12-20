@@ -22,15 +22,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1190,
-      "Steps": [
-        {
-          "DataId": 1049373,
-          "Position": [-375.66187, 18.211061, -114.21387],
-          "InteractionType": "CompleteQuest",
-          "$": "There's a big crater here that's hard to navigate out of. So we teleport out if we fall into it during combat."
-        }
-      ]
+      "Steps": []
     }
   ]
 }

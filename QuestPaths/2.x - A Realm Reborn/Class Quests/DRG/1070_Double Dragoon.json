@@ -10,25 +10,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2002423,
-          "Position": [-318.80682, 304.64624, 243.33557],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006748,
-          "Position": [217.88354, 222, 345.3269],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -47,14 +33,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1007858,
-          "Position": [591.2107, 331.39114, -447.776],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -73,14 +52,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1007859,
-          "Position": [654.53577, 305.091, -354.11615],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
@@ -99,25 +71,11 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1007860,
-          "Position": [622.06445, 287.86145, -317.89124],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006748,
-          "Position": [217.88354, 222, 345.3269],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 10,
@@ -136,15 +94,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1006748,
-          "Position": [217.88354, 222, 345.3269],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1071
-        }
-      ]
+      "NextQuestId": 1071,
+      "Steps": []
     }
   ]
 }

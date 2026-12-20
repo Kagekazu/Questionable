@@ -25,21 +25,14 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 133,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000254,
-          "Position": [157.7019, 15.900381, -270.34418],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSLNC004_00056_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_CLSLNC004_00056_Q1_000_1",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -61,14 +54,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2000089,
-          "Position": [-238.66644, 11.856201, 29.007324],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -87,15 +73,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000254,
-          "Position": [157.7019, 15.900381, -270.34418],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 438
-        }
-      ]
+      "NextQuestId": 438,
+      "Steps": []
     }
   ]
 }

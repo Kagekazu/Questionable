@@ -5,39 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047120 (Pameka)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2013893,
-          "Position": [55.7246, 47, -366.848],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2013893 (destination)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047123,
-          "Position": [525.586, 105.124, 660.617],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047123 (Pameka)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -83,15 +59,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047128,
-          "Position": [521.977, 111.135, 730.943],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047128 (Pameka)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -113,15 +81,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4980
-        }
-      ]
+      "NextQuestId": 4980,
+      "Steps": []
     }
   ]
 }

@@ -27,58 +27,23 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1051694,
-          "Position": [56.595703, -14, 79.9115],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1051698,
-          "Position": [-122.72839, 27.990566, -436.42328],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1051700,
-          "Position": [-183.33722, 30, -627.2526],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1048037,
-          "Position": [-289.66205, 45.88422, -832.3644],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1051703,
-          "Position": [-9.506409, -6.0500045, 269.00122],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
@@ -106,37 +71,16 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1051706,
-          "Position": [368.36792, 50.75, 219.34839],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1051708,
-          "Position": [307.42346, 70.0001, -25.0401],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1051709,
-          "Position": [307.6676, 70.00009, -26.962769],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5295
-        }
-      ]
+      "NextQuestId": 5295,
+      "Steps": []
     }
   ]
 }

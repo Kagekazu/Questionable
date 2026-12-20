@@ -6,26 +6,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014504,
-          "Position": [460.53247, -53.537544, 132.24988],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -51,16 +36,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014508,
-          "Position": [98.527466, -2.2554767, -493.12582],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1927,
-          "$": "Next Quest: 'Smells Like Team Spirit'"
-        }
-      ]
+      "NextQuestId": 1927,
+      "Steps": []
     }
   ]
 }

@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1020818,
-          "Position": [339.576, 82.3406, -76.524],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1020818 (Garima)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -58,15 +50,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1020818,
-          "Position": [339.576, 82.3406, -76.524],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1020818 (Garima)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

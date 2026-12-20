@@ -20,17 +20,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1051056,
-          "Position": [-49.149292, -174.58734, 651.4839],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_KINGZD106_05105_SAYTODO_000_011"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

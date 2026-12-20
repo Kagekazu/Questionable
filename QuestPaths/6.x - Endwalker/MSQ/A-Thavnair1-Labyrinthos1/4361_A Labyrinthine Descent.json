@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1038679,
-          "Position": [-275.5932, 19.003881, 13.321045],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMA105_04361_Q2_000_106",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMA105_04361_Q2_000_106",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -67,14 +60,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038688,
-          "Position": [-69.5354, 18.043928, -321.40082],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4

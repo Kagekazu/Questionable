@@ -47,21 +47,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000856,
-          "Position": [-154.26854, 3.9999998, 200.34163],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSFSH630_02896_Q1_000_000",
-              "Answer": "TEXT_CLSFSH630_02896_A1_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_CLSFSH630_02896_Q1_000_000",
+          "Answer": "TEXT_CLSFSH630_02896_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

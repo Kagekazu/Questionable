@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1040276,
-          "Position": [-99.076904, 3.9334679, 1.3884888],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039820,
-          "Position": [-87.02222, -13.777, 147.29529],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039821,
-          "Position": [-86.96118, -13.777, 149.70618],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -59,21 +38,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1038588,
-          "Position": [-101.76245, 4.357494, 0.7476196],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMG102_04451_Q1_000_143",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMG102_04451_Q1_000_143",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

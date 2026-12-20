@@ -6,14 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1010139,
-          "Position": [-33.218933, -24.674446, 257.98413],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -31,14 +24,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 1010627,
-          "Position": [-189.65442, 30.837437, -685.298],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -56,14 +42,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 2005006,
-          "Position": [492.88147, 68.955444, -197.58905],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -80,14 +59,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2005007,
-          "Position": [515.5565, 9.47583, 349.93518],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
@@ -104,14 +76,7 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 2005008,
-          "Position": [208.27039, -2.0905762, 259.84583],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
@@ -138,27 +103,12 @@
     },
     {
       "Sequence": 10,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 2005009,
-          "Position": [-77.195435, 64.49988, -240.71112],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2004932,
-          "Position": [-182.81836, 30.533203, -684.93176],
-          "TerritoryId": 134,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 233
-        }
-      ]
+      "NextQuestId": 233,
+      "Steps": []
     }
   ]
 }

@@ -5,39 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039203,
-          "Position": [-277.689, 21.846, -139.064],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1039203 (Rurusha)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039214,
-          "Position": [-94.8663, -16.147, 179.855],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039214 (merchant)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039203,
-          "Position": [-277.689, 21.846, -139.064],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039203 (Rurusha)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

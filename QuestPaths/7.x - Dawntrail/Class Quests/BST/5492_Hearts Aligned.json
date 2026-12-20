@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -66,15 +58,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -94,15 +78,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059327,
-          "Position": [-38.8953, -32.2804, 326.131],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059327 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -133,15 +109,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059323 (J'yhuh Tia)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,

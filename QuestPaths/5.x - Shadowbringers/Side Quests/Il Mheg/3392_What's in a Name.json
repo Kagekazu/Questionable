@@ -41,26 +41,19 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1028051,
-          "Position": [-283.16174, 68.296906, 533.8368],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKZC009_03392_Q1_000_000",
-              "Answer": "TEXT_LUCKZC009_03392_A1_000_001",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_LUCKZC009_03392_Q2_000_000",
-              "Answer": "TEXT_LUCKZC009_03392_A2_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_LUCKZC009_03392_Q1_000_000",
+          "Answer": "TEXT_LUCKZC009_03392_A1_000_001",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_LUCKZC009_03392_Q2_000_000",
+          "Answer": "TEXT_LUCKZC009_03392_A2_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

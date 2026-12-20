@@ -9,26 +9,12 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014450,
-          "Position": [206.92749, -18.631348, -776.3638],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014449,
-          "Position": [-337.434, -34.6393, -609.433],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1975
-        }
-      ]
+      "NextQuestId": 1975,
+      "Steps": []
     }
   ]
 }

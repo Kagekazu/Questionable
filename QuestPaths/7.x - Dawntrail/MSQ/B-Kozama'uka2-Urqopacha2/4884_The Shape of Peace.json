@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2013605,
-          "Position": [-161.36414, -14.999634, 208.33142],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGMB105_04884_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGMB105_04884_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2
@@ -53,58 +46,23 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046633,
-          "Position": [-798.2147, 127.87157, 468.61975],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2013606,
-          "Position": [-791.7754, 127.336426, 468.0094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2013606,
-          "Position": [-791.7754, 127.336426, 468.0094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 2013606,
-          "Position": [-791.7754, 127.336426, 468.0094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046877,
-          "Position": [-529.0761, 122.122025, 341.7257],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

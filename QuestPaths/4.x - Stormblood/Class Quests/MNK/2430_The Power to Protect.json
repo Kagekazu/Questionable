@@ -5,32 +5,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 620,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1022390,
-          "Position": [51.132935, 118.44431, -789.27295],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_JOBMNK700_02430_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_JOBMNK700_02430_A1_000_001"
-            }
-          ]
+          "Prompt": "TEXT_JOBMNK700_02430_Q1_000_000",
+          "Type": "List",
+          "Answer": "TEXT_JOBMNK700_02430_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022532,
-          "Position": [617.6089, 271.0004, -463.1266],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -96,15 +82,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1022390,
-          "Position": [51.132935, 118.44431, -789.27295],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3211
-        }
-      ]
+      "NextQuestId": 3211,
+      "Steps": []
     }
   ]
 }

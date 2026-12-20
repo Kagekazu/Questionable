@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038562,
-          "Position": [-353.895, 22.306, -102.947],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1038562 (Jude)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038528,
-          "Position": [-368.496, 19.19, 91.8438],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1038528 (Jude)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -55,27 +39,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038528,
-          "Position": [-368.496, 19.19, 91.8438],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1038528 (Jude); hands over ITEM0=2003101"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038525,
-          "Position": [-296.547, 21.846, -162.13],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1038525 (Jude)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

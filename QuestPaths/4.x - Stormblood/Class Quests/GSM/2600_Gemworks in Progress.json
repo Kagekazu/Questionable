@@ -9,38 +9,20 @@
 	  "Steps": []
 	},
 	{
-		"Sequence": 1,
-		"TerritoryId": 141,
-		"Steps":
-		[
-		{
-			"DataId": 1021142,
-			"Position":
-			[-47.196167, 15.68513, 347.12744],
-			"InteractionType": "Interact"
-		}
-		]
+	  "Sequence": 1,
+	  "Steps": []
 	},
 	{
-		"Sequence": 2,
-		"TerritoryId": 635,
-		"Steps":
-		[
-		{
-			"DataId": 1021143,
-			"Position":
-			[42.06909, 4.2285886E-09, 78.690796],
-			"InteractionType": "Interact",
-			"DialogueChoices":
-			[
-			{
-				"Prompt": "TEXT_CLSGLD630_02600_Q1_000_124",
-				"Answer": "TEXT_CLSGLD630_02600_A1_000_125",
-				"Type": "List"
-			}
-			]
-		}
-		]
+	  "Sequence": 2,
+	  "DialogueChoices":
+	  [
+	  {
+	  	"Prompt": "TEXT_CLSGLD630_02600_Q1_000_124",
+	  	"Answer": "TEXT_CLSGLD630_02600_A1_000_125",
+	  	"Type": "List"
+	  }
+	  ],
+	  "Steps": []
 	},
 	{
 		"Sequence": 3,
@@ -68,25 +50,16 @@
 		]
 	},
 	{
-		"Sequence": 4,
-		"TerritoryId": 635,
-		"Steps":
-		[
-		{
-			"DataId": 1021131,
-			"Position":
-			[-77.958374, 0.010000985, 45.548096],
-			"InteractionType": "Interact",
-			"DialogueChoices":
-			[
-			{
-				"Prompt": "TEXT_CLSGLD630_02600_Q2_000_274",
-				"Answer": "TEXT_CLSGLD630_02600_A2_000_275",
-				"Type": "List"
-			}
-			]
-		}
-		]
+	  "Sequence": 4,
+	  "DialogueChoices":
+	  [
+	  {
+	  	"Prompt": "TEXT_CLSGLD630_02600_Q2_000_274",
+	  	"Answer": "TEXT_CLSGLD630_02600_A2_000_275",
+	  	"Type": "List"
+	  }
+	  ],
+	  "Steps": []
 	},
 	{
 		"Sequence": 255,

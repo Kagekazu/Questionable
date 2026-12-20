@@ -28,39 +28,15 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030270,
-          "Position": [-266.37683, 50.977943, 582.69617],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 2010722,
-          "Position": [-42.313293, 24.246582, 742.2445],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKZC014_03397_SYSTEM_000_024"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030269,
-          "Position": [-364.065, 67.968376, 561.24194],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

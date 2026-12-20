@@ -9,26 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1013619,
-          "Position": [-274.49457, 125.33218, -13.870483],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1013620,
-          "Position": [-275.2575, 125.596924, -11.215393],
-          "InteractionType": "Action",
-          "Action": "Cure II"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -53,15 +38,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1013623,
-          "Position": [486.93054, -51.1414, 25.986084],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1723
-        }
-      ]
+      "NextQuestId": 1723,
+      "Steps": []
     }
   ]
 }

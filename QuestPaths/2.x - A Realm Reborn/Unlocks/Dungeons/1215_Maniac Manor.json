@@ -5,37 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1005523,
-          "Position": [35.446655, 21.252728, -643.76294],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1006263,
-          "Position": [36.819946, 16.351469, -334.5846],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 2003023,
-          "Position": [-576.1349, 68.13147, 69.41321],
-          "InteractionType": "CompleteQuest",
-          "$": "Can possibly check if using White Wolf aethernet shortcut is quicker?"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

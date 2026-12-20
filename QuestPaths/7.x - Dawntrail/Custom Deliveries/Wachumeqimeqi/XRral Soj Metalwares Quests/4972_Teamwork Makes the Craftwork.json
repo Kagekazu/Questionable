@@ -5,39 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047135,
-          "Position": [180.407, -13.9926, 1.98725],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047135 (Rral Soj)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1047138,
-          "Position": [-446.948, 121.633, 278.373],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047138 (Rral Soj)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1047139,
-          "Position": [-517.109, 123.277, 276.248],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047139 (Rral Soj)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -58,15 +34,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047135,
-          "Position": [180.407, -13.9926, 1.98725],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4973
-        }
-      ]
+      "NextQuestId": 4973,
+      "Steps": []
     }
   ]
 }

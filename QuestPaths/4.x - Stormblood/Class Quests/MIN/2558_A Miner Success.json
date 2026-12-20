@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1019867,
-          "Position": [81.49841, 214.1, -92.94275],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1002298,
-          "Position": [-18.997498, 6.2, 157.42725],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -53,54 +39,26 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1019872,
-          "Position": [-500.78586, 145.72894, -371.8166],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1019876,
-          "Position": [-500.78586, 145.72894, -371.8166],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1019877,
-          "Position": [-548.6381, 155.90462, -511.3451],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1002298,
-          "Position": [-18.997498, 6.2, 157.42725],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSMIN700_02558_Q1_000_000",
-              "Answer": "TEXT_CLSMIN700_02558_A1_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_CLSMIN700_02558_Q1_000_000",
+          "Answer": "TEXT_CLSMIN700_02558_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002231,
-          "Position": [102.251, 68.1552, 328.939],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002231 (Doesrael)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002447,
-          "Position": [113.565, 68.1552, 376.228],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1002447 (Wyrstmaga)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -49,27 +33,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002447,
-          "Position": [113.565, 68.1552, 376.228],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1002447 (Wyrstmaga)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002231,
-          "Position": [102.251, 68.1552, 328.939],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002231 (Doesrael)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

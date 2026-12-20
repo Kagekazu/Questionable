@@ -9,25 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020903,
-          "Position": [-46.952026, 3.013504, -69.0166],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020904,
-          "Position": [45.48706, 4.000001, 85.34363],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -52,21 +38,14 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 628,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1020903,
-          "Position": [-46.952026, 3.013504, -69.0166],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSWDK630_02442_Q1_000_000",
-              "Answer": "TEXT_CLSWDK630_02442_A1_000_002",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_CLSWDK630_02442_Q1_000_000",
+          "Answer": "TEXT_CLSWDK630_02442_A1_000_002",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -86,14 +65,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1020903,
-          "Position": [-46.952026, 3.013504, -69.0166],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

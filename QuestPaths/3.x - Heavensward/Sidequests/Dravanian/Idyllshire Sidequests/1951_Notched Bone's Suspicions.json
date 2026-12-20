@@ -5,26 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014343,
-          "Position": [-183.296, 106.206, -282.062],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -66,26 +51,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014343,
-          "Position": [-183.296, 106.206, -282.062],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

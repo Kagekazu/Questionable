@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002233,
-          "Position": [225.36, 14.096, 621.027],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002233 (Wafufu)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -51,15 +43,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002233,
-          "Position": [225.36, 14.096, 621.027],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002233 (Wafufu)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

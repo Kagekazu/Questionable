@@ -8,21 +8,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1186,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1049787,
-          "Position": [364.3396, 60.125, 357.1068],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_KINGRA101_04960_SYSTEM_100_030",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_KINGRA101_04960_SYSTEM_100_030",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

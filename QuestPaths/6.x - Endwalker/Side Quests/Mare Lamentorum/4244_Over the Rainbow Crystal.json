@@ -12,21 +12,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012593,
-          "Position": [-725.154, -141.371, -588.185],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]
-        },
-        {
-          "DataId": 2012594,
-          "Position": [-655.972, -140.948, -724.268],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

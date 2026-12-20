@@ -5,16 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1059628,
-          "Position": [875.342, 258.5, 866.993],
-          "TerritoryId": 1346,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1059628 (Iris)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -31,39 +22,15 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1059632,
-          "Position": [61.9692, -1.37022, -18.0315],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059632 (Iris)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1059635,
-          "Position": [0.79978, 0.90001, 14.991],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1059635 (Iris)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1059638,
-          "Position": [-2.23018, 30.02, -64.4502],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1059638 (Iris)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

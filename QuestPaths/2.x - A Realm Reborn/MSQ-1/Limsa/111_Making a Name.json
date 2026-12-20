@@ -9,22 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 181,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000969,
-          "Position": [7.9193726, 40.000175, 17.471558],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "ExcelSheet": "quest/001/ManSea001_00107",
-              "Prompt": "TEXT_MANSEA001_00107_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "ExcelSheet": "quest/001/ManSea001_00107",
+          "Prompt": "TEXT_MANSEA001_00107_Q1_000_1",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -70,14 +63,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "DataId": 1003604,
-          "Position": [-60.44104, 18.00033, -4.348877],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

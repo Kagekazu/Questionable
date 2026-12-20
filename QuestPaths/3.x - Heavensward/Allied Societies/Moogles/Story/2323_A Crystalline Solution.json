@@ -9,76 +9,34 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017170,
-          "Position": [-344.22827, 59.038006, 317.1587],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017437,
-          "Position": [-628.38184, 81, 136.12573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 400,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1017170,
-          "Position": [-344.22827, 59.038006, 317.1587],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMOG004_02323_Q1_000_000",
-              "Answer": "TEXT_BANMOG004_02323_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANMOG004_02323_Q1_000_000",
+          "Answer": "TEXT_BANMOG004_02323_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 2007199,
-          "Position": [-651.11774, 249.04248, -770.6264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017442,
-          "Position": [-652.8268, 248.69513, -767.87976],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017432,
-          "Position": [-743.6179, 81, 372.1521],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
@@ -94,14 +52,7 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017437,
-          "Position": [-628.38184, 81, 136.12573],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

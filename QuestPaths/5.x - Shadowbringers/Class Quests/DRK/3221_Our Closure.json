@@ -5,119 +5,53 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 418,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013969,
-          "Position": [104.234375, 14.999986, 40.787354],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKBC012_03221_Q1_000_002",
-              "Type": "List",
-              "Answer": "TEXT_LUCKBC012_03221_A1_000_003"
-            }
-          ]
+          "Prompt": "TEXT_LUCKBC012_03221_Q1_000_002",
+          "Type": "List",
+          "Answer": "TEXT_LUCKBC012_03221_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 2009976,
-          "Position": [102.92212, 15.915161, 39.414062],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1030087,
-          "Position": [-182.51324, 2.0332975, -5.56958],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1030088,
-          "Position": [104.93628, 34.72381, 10.208252],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1019486,
-          "Position": [-116.746826, 0.6342248, -55.832825],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1006215,
-          "Position": [-227.34424, 26.16842, -352.98694],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1030089,
-          "Position": [433.31042, 68.09681, -184.2832],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2009979,
-          "Position": [-95.10956, 298.63428, -212.54297],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKBC012_03221_SYSTEM_000_0160"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 418,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013969,
-          "Position": [104.234375, 14.999986, 40.787354],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKBC012_03221_Q3_000_192",
-              "Type": "List",
-              "Answer": "TEXT_LUCKBC012_03221_A3_000_193"
-            }
-          ]
+          "Prompt": "TEXT_LUCKBC012_03221_Q3_000_192",
+          "Type": "List",
+          "Answer": "TEXT_LUCKBC012_03221_A3_000_193"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

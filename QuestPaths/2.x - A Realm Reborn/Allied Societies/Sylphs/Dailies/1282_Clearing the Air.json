@@ -24,15 +24,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 2003285,
-          "Position": [93.79712, -30.10614, -177.29462],
-          "InteractionType": "UseItem",
-          "ItemId": 2001184
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

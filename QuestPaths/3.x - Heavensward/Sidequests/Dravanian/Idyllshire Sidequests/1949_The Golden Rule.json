@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -48,15 +40,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -95,26 +79,11 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1014337,
-          "Position": [-182.331, 100.789, -385.158],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012097,
-          "Position": [73.368, 205.873, 23.4836],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012097 (Slowfix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

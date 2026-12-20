@@ -9,17 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029024,
-          "Position": [-301.5335, 8.681433, 711.2992],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKZE010_03444_SYSTEM_100_011"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -34,14 +24,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1029024,
-          "Position": [-301.5335, 8.681433, 711.2992],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

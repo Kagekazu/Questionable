@@ -9,43 +9,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1016589,
-          "Position": [7.4005737, 1.2791227, 104.35632],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1016565,
-          "Position": [503.34937, 217.95154, 760.46387],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 397,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016590,
-          "Position": [501.97595, 217.95152, 762.72217],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_HEAVNC110_02240_Q1_000_071",
-              "Answer": "TEXT_HEAVNC110_02240_A1_000_072"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_HEAVNC110_02240_Q1_000_071",
+          "Answer": "TEXT_HEAVNC110_02240_A1_000_072"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

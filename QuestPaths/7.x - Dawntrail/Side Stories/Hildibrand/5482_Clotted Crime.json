@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "DataId": 1058957,
-          "Position": [-252.342, 37, -495.573],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058957 (Hardiboiled)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -47,15 +39,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1058961,
-          "Position": [233.506, 50.7499, 210.164],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058961 (Noirshu)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

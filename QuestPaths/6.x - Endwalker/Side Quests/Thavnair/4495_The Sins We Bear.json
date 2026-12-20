@@ -9,32 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041407,
-          "Position": [672.5414, 41.21271, 145.46423],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZF103_04495_Q1_000_016",
-              "Answer": "TEXT_AKTKZF103_04495_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZF103_04495_Q1_000_016",
+          "Answer": "TEXT_AKTKZF103_04495_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1041408,
-          "Position": [523.7964, 20.494349, 346.8833],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -62,33 +48,19 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1041408,
-          "Position": [523.7964, 20.494349, 346.8833],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 957,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041402,
-          "Position": [411.06274, 3.1168792, -268.6046],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZF103_04495_Q2_000_045",
-              "Answer": "TEXT_AKTKZF103_04495_A2_000_001"
-            }
-          ],
-          "NextQuestId": 4496
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZF103_04495_Q2_000_045",
+          "Answer": "TEXT_AKTKZF103_04495_A2_000_001"
         }
-      ]
+      ],
+      "NextQuestId": 4496,
+      "Steps": []
     }
   ]
 }

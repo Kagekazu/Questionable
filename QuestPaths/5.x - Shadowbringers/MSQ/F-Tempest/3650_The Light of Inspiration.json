@@ -213,44 +213,22 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030519,
-          "Position": [638.97156, 402.23993, 212.78699],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030519,
-          "Position": [638.97156, 402.23993, 212.78699],
-          "InteractionType": "Emote",
-          "Emote": "psych"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 818,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1030586,
-          "Position": [638.97156, 402.23993, 212.78699],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKMF107_03650_A3_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_LUCKMF107_03650_A3_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

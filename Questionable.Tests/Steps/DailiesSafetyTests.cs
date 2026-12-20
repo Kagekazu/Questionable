@@ -1,7 +1,6 @@
 using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Text.Json;
 using Dalamud.Plugin.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
@@ -31,8 +30,7 @@ public sealed class DailiesSafetyTests
         string resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
             .Single(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) &&
                 x.Contains($"/{id}_", StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal));
-        using Stream stream = new EmbeddedQuest(resource).OpenStream();
-        QuestRoot root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
+        QuestRoot root = new EmbeddedQuest(resource).ReadFilled();
         Quest quest = _catalog.Add(TestQuestInfo.Create(id).With(nameof(QuestInfo.AlliedSociety), society)
                 .With(nameof(QuestInfo.IsRepeatable), repeatable),
             [.. root.QuestSequence]);

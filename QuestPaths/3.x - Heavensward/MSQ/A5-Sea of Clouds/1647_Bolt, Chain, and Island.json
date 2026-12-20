@@ -49,21 +49,14 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 401,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013387,
-          "Position": [-154.34503, -14.730623, -537.56006],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNA506_01647_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_HEAVNA506_01647_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -81,14 +74,7 @@
     {"Sequence": 5},
     {
       "Sequence": 255,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014575,
-          "Position": [-156.66437, -14.153766, -543.0228],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

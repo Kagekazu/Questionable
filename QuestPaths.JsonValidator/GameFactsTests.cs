@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Numerics;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Questionable.Model.Questing;
 using Xunit;
 
@@ -16,13 +17,15 @@ public sealed class GameFactsTests
         EInteractionType.UseItem, EInteractionType.Emote, EInteractionType.Say, EInteractionType.Action,
     ];
 
-    internal sealed record Facts(int[] Seq, uint[] Objects, TradeFact[] Trades, ActionFact[] Actions, MarkerFact[] Markers);
+    internal sealed record Facts(int[] Seq, uint[] Objects, TradeFact[] Trades, ActionFact[] Actions, MarkerFact[] Markers, FilledFact[] Filled);
 
     internal sealed record TradeFact(uint Item, int Count, bool HQ, bool Materia);
 
     internal sealed record ActionFact(byte Seq, uint? Object, uint Action);
 
     internal sealed record MarkerFact(uint Object, uint Territory, float[] Pos);
+
+    internal sealed record FilledFact(byte Seq);
 
     internal sealed record GameFacts(string Version, Dictionary<string, Facts> Quests);
 
@@ -71,8 +74,11 @@ public sealed class GameFactsTests
                 continue;
 
             using Stream stream = wrapper.AsStream();
-            QuestRoot path = JsonSerializer.Deserialize<QuestRoot>(stream)!;
-            Check(questId, path, quest, findings);
+            JsonNode json = JsonNode.Parse(stream)!;
+            Check(questId, json.Deserialize<QuestRoot>()!, quest, findings);
+            findings.AddRange(json["QuestSequence"]!.AsArray()
+                .Where(x => x!["Steps"] is JsonArray { Count: 0 } && quest.Filled.All(y => y.Seq != (int)x["Sequence"]!))
+                .Select(x => new Finding(questId, "empty", (int)x!["Sequence"]!, "the game data can't fill this empty sequence; add its steps")));
         }
 
         return findings;

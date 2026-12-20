@@ -5,28 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 1058868,
-          "Position": [0, 0, -8.35846],
-          "TerritoryId": 1364,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058868 (Visna)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 1058868,
-          "Position": [0, 0, -8.35846],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058868 (Visna)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -68,15 +51,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 1058877,
-          "Position": [0.377771, 0, -9.38665],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058877 (Visna)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

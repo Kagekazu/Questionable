@@ -5,22 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1058493,
-          "Position": [-228.802, 0, 120.807],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL410_05462_Q1_000_001",
-              "Answer": "TEXT_BANALL410_05462_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: issuer 1058493 (Zelihali)"
+          "Prompt": "TEXT_BANALL410_05462_Q1_000_001",
+          "Answer": "TEXT_BANALL410_05462_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -36,79 +28,38 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1187,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1054636,
-          "Position": [506.706, 142.25, 800.229],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL410_05462_Q3_000_001",
-              "Answer": "TEXT_BANALL410_05462_A3_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo location -> 1054636 (Fahrafahr); hands over ITEM0=2003816"
+          "Prompt": "TEXT_BANALL410_05462_Q3_000_001",
+          "Answer": "TEXT_BANALL410_05462_A3_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1058495,
-          "Position": [-0.300652, 0.4, 148.344],
-          "TerritoryId": 1297,
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058495 (Ryoqor Terteh)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1054636,
-          "Position": [506.706, 142.25, 800.229],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1054636 (Fahrafahr)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "DataId": 1052561,
-          "Position": [578.149, -144.885, 721.85],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1052561 (Ruvoll Ja); hands over ITEM0=2003816"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1188,
-      "Steps": [
+      "NextQuestId": 5463,
+      "DialogueChoices": [
         {
-          "DataId": 1051710,
-          "Position": [822.629, 17.1026, -263.203],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5463,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL410_05462_Q5_000_001",
-              "Answer": "TEXT_BANALL410_05462_A5_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo turn-in -> 1051710 (Liplu)"
+          "Prompt": "TEXT_BANALL410_05462_Q5_000_001",
+          "Answer": "TEXT_BANALL410_05462_A5_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

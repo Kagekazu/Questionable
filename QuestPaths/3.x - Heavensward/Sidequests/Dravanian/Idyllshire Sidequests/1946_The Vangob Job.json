@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012101,
-          "Position": [72.3735, 205.737, 33.5546],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012101 (Holepix)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -46,15 +38,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012101,
-          "Position": [72.3735, 205.737, 33.5546],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012101 (Holepix)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

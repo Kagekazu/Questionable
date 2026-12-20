@@ -4,21 +4,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 816,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1030838,
-          "Position": [-285.90833, 40.324036, 444.41882],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZC102_03405_Q1_000_000",
-              "Answer": "TEXT_LUCKZC102_03405_A1_000_000"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZC102_03405_Q1_000_000",
+          "Answer": "TEXT_LUCKZC102_03405_A1_000_000"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -51,49 +44,20 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030838,
-          "Position": [-285.90833, 40.324036, 444.41882],
-          "InteractionType": "Interact",
-          "$": "Stop distance to avoid sacks on ground"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030844,
-          "Position": [-696.7727, 38.733704, -28.366577],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030838,
-          "Position": [-285.90833, 40.324036, 444.41882],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1030838,
-          "Position": [-285.90833, 40.324036, 444.41882],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3406
-        }
-      ]
+      "NextQuestId": 3406,
+      "Steps": []
     }
   ]
 }

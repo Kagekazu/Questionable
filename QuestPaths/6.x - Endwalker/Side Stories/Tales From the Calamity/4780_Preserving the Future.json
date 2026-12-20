@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1045620,
-          "Position": [157.57996, 14.09586, 685.81665],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -43,54 +36,26 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1045621,
-          "Position": [162.89001, 12.126945, 637.0182],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 2013397,
-          "Position": [247.8523, 6.6986694, 783.505],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1045626,
-          "Position": [248.27954, 6.7779655, 784.6647],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1045615,
-          "Position": [-115.80072, 4, -100.99945],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_SUBWIL902_04780_Q2_000_000",
-              "Answer": "TEXT_SUBWIL902_04780_A2_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_SUBWIL902_04780_Q2_000_000",
+          "Answer": "TEXT_SUBWIL902_04780_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

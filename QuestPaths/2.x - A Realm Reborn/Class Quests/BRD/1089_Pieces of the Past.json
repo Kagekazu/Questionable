@@ -6,21 +6,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 153,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1006750,
-          "Position": [16.464417, 6.750492, -7.3396606],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBBRD451_01089_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_JOBBRD451_01089_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -66,15 +59,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1006750,
-          "Position": [16.464417, 6.750492, -7.3396606],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1090
-        }
-      ]
+      "NextQuestId": 1090,
+      "Steps": []
     }
   ]
 }

@@ -9,15 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006709,
-          "Position": [-428.79382, -6.623729, -528.6183],
-          "InteractionType": "Emote",
-          "Emote": "imperialsalute"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

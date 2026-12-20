@@ -51,6 +51,8 @@ internal sealed class QuestGameData : IDisposable
         _emotesByCommand = new Lazy<Dictionary<string, EEmote>>(BuildEmoteIndex);
     }
 
+    internal GameData GameData => _gameData;
+
     internal ExcelSheet<Quest> Quests => _gameData.GetExcelSheet<Quest>()
                                        ?? throw new InvalidOperationException("Quest sheet unavailable.");
 

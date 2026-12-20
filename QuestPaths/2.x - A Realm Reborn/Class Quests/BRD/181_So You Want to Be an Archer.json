@@ -6,22 +6,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 132,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000197,
-          "Position": [201.31226, -3.1634123E-15, 43.900146],
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSARC999_00181_Q1_000_1",
-              "Yes": true,
-              "$": "No Godbert prompt"
-            }
-          ],
-          "InteractionType": "AcceptQuest"
+          "Type": "YesNo",
+          "Prompt": "TEXT_CLSARC999_00181_Q1_000_1",
+          "Yes": true,
+          "$": "No Godbert prompt"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

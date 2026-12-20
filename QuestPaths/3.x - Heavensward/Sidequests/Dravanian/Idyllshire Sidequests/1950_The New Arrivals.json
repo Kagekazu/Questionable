@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012133,
-          "Position": [-26.8102, 206.47, 28.6716],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012133 (Midnight Dew)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -55,15 +39,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012134 (Notched Bone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

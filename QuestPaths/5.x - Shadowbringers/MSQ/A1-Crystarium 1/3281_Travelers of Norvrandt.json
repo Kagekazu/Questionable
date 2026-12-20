@@ -5,21 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1028925,
-          "Position": [60.105225, -3.047831E-07, 1.6021729],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMA103_03281_Q1_000_002",
-              "Answer": "TEXT_LUCKMA103_03281_A1_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMA103_03281_Q1_000_002",
+          "Answer": "TEXT_LUCKMA103_03281_A1_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,

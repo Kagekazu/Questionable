@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047109 (Xeerol Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

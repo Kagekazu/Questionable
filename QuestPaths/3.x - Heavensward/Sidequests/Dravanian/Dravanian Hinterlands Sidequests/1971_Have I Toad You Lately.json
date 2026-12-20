@@ -5,16 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012141,
-          "Position": [35.7081, 38.4297, 13.0011],
-          "TerritoryId": 463,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012141 (Saro Roggo)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -56,16 +47,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1012141,
-          "Position": [35.7081, 38.4297, 13.0011],
-          "TerritoryId": 463,
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1012141 (Saro Roggo)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -82,15 +64,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 463,
-      "Steps": [
-        {
-          "DataId": 1012138,
-          "Position": [19.2809, 38.4297, 15.8606],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012138 (Matoya)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

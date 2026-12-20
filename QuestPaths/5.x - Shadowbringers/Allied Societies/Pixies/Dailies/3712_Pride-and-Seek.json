@@ -9,17 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1032208,
-          "Position": [68.89441, 103.07577, -797.05505],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANPIX124_03712_SAYTODO_000_030"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

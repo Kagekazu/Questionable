@@ -9,42 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1013138,
-          "Position": [404.19617, -2.6082127, 212.1156],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1013138,
-          "Position": [404.19617, -2.6082127, 212.1156],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_JOBSCH560_01674_SYSTEM_100_023"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1013138,
-          "Position": [404.19617, -2.6082127, 212.1156],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_JOBSCH560_01674_SYSTEM_100_023"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -65,15 +38,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 139,
-      "Steps": [
-        {
-          "DataId": 1013138,
-          "Position": [404.19617, -2.6082127, 212.1156],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1675
-        }
-      ]
+      "NextQuestId": 1675,
+      "Steps": []
     }
   ]
 }

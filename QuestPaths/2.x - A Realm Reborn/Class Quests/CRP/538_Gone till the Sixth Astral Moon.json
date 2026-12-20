@@ -10,25 +10,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000162,
-          "Position": [-77.958374, -3.6953027, 53.08606],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000125,
-          "Position": [-56.26001, -0.50339824, -0.16790771],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -58,14 +44,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000125,
-          "Position": [-56.26001, -0.50339824, -0.16790771],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1058686,
-          "Position": [-51.8476, 6.5, -88.5306],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058686 (Pattin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -179,15 +171,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1058686,
-          "Position": [-51.8476, 6.5, -88.5306],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1058686 (Pattin)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

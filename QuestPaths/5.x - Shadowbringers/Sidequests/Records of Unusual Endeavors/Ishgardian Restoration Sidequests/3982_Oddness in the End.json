@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1032898,
-          "Position": [-163.454, 16.9796, -29.2914],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1032898 (Neillemard)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 1035012,
-          "Position": [-72.656, -10, 169.119],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1035012 (Emeny)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

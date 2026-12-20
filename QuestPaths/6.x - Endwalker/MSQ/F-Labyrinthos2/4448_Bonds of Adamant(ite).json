@@ -9,61 +9,33 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2012226,
-          "Position": [-11.6427, -31.540405, -81.28485],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMF110_04448_Q1_000_031",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMF110_04448_Q1_000_031",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1040457,
-          "Position": [36.51477, -16.246998, 129.47266],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1040466,
-          "Position": [-702.4186, -31.53043, 301.93018],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 956,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040467,
-          "Position": [-620.63025, -27.670597, 302.17432],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKMF110_04448_Q2_000_111",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKMF110_04448_Q2_000_111",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,

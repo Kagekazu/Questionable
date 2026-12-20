@@ -5,63 +5,33 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1003027,
-          "Position": [4.8981323, -1.92944, -0.19836426],
-          "TerritoryId": 205,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 205,
-      "Steps": [
-        {
-          "DataId": 1000100,
-          "Position": [25.872286, -8.000001, 115.7687],
-          "TerritoryId": 132,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000106,
-          "Position": [29.007324, -19.000002, 105.485596],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q1_000_1",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_MANFST200_00507_Q1_000_1",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 132,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2001666,
-          "Position": [7.179191, -21.93796, 124.1005],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q2_000_1",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_MANFST200_00507_Q2_000_1",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -89,15 +59,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1001029,
-          "Position": [9.170593, 20.999403, -15.213318],
-          "TerritoryId": 129,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -155,21 +117,14 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 128,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2001669,
-          "Position": [-11.12384, 92.0271, 17.166382],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_MANFST200_00507_Q4_000_1",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_MANFST200_00507_Q4_000_1",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 8,

@@ -9,33 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 1040642,
-          "Position": [49.149292, 0.78169787, 90.89795],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 958,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040642,
-          "Position": [49.149292, 0.78169787, 90.89795],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_AKTKZD015_04239_Q1_000_000",
-              "Yes": true
-            }
-          ],
-          "$": "weird quest but works fine"
+          "Type": "YesNo",
+          "Prompt": "TEXT_AKTKZD015_04239_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

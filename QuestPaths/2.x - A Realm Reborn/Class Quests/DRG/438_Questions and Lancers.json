@@ -10,14 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1000756,
-          "Position": [20.675903, 24.30847, 392.56873],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -37,25 +30,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "DataId": 1000756,
-          "Position": [20.675903, 24.30847, 392.56873],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1000590,
-          "Position": [-165.9419, 9.869227, -81.34589],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -71,25 +50,11 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "DataId": 1000590,
-          "Position": [-165.9419, 9.869227, -81.34589],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1002815,
-          "Position": [-27.328918, -34.62274, 173.05249],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
@@ -126,26 +91,12 @@
     },
     {
       "Sequence": 10,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1002815,
-          "Position": [-27.328918, -34.62274, 173.05249],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1000254,
-          "Position": [157.7019, 15.900381, -270.34418],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 439
-        }
-      ]
+      "NextQuestId": 439,
+      "Steps": []
     }
   ]
 }

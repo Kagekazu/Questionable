@@ -9,47 +9,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1005552,
-          "Position": [85.618286, 15.28719, -355.70312],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1009192,
-          "Position": [39.902344, 4, -131.79224],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1009166,
-          "Position": [129.38123, 4.100004, 29.404175],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001353,
-          "Position": [21.072632, 7.45, -78.78235],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -80,44 +52,22 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1009166,
-          "Position": [129.38123, 4.100004, 29.404175],
-          "TerritoryId": 131,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1009170,
-          "Position": [-88.7923, 5.0016875, -77.317505],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 145,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1009194,
-          "Position": [-354.32974, -10.187086, -215.30026],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_BANALL070_01473_Q1_000_000",
-              "Answer": "TEXT_BANALL070_01473_A1_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_BANALL070_01473_Q1_000_000",
+          "Answer": "TEXT_BANALL070_01473_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 9,
@@ -139,25 +89,11 @@
     },
     {
       "Sequence": 10,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1009195,
-          "Position": [-340.19995, -12.024094, -246.93683],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1009166,
-          "Position": [129.38123, 4.100004, 29.404175],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

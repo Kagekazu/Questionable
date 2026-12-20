@@ -5,21 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 419,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1014873,
-          "Position": [101.57922, 12.418198, -117.60132],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBDRK299_02110_Q1_000_005",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_JOBDRK299_02110_Q1_000_005",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

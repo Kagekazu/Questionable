@@ -5,32 +5,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 613,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1019961,
-          "Position": [323.0487, -120.03495, -249.01202],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_STMBDA312_02488_Q1_000_013",
-              "Answer": "TEXT_STMBDA312_02488_A1_000_014"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_STMBDA312_02488_Q1_000_013",
+          "Answer": "TEXT_STMBDA312_02488_A1_000_014"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1019981,
-          "Position": [-470.81714, -94.80432, 191.85156],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -65,14 +51,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1020624,
-          "Position": [-740.2304, 8.312634, 118.18103],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -93,14 +72,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 613,
-      "Steps": [
-        {
-          "DataId": 1019985,
-          "Position": [-797.3602, 48.41823, 149.64526],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024773,
-          "Position": [-28.33606, 56.113926, 236.25537],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2009348,
-          "Position": [798.2451, 78.93494, 345.26575],
-          "InteractionType": "UseItem",
-          "ItemId": 2002441,
-          "$": "Adding another step to try to move away from the explosion won't work. It's stuck in this step until the explosion."
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -44,14 +28,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024773,
-          "Position": [-28.33606, 56.113926, 236.25537],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

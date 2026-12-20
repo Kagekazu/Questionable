@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002659,
-          "Position": [532.86, 88.9753, -72.0989],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002659 (Arenlona)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -55,15 +47,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002659,
-          "Position": [532.86, 88.9753, -72.0989],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002659 (Arenlona)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

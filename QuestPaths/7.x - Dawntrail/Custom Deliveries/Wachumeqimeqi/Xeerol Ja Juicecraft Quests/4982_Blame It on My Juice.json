@@ -5,39 +5,16 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047109 (Xeerol Ja)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047110,
-          "Position": [-35.4151, -10, 126.733],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047110 (Halnaruk)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4983
-        }
-      ]
+      "NextQuestId": 4983,
+      "Steps": []
     }
   ]
 }

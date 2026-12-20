@@ -4,32 +4,18 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 963,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1043890,
-          "Position": [38.0238, -24.6934, -205.499],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDY301_04771_Q4_000_001",
-              "Answer": "TEXT_CHRHDY301_04771_A4_000_003"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CHRHDY301_04771_Q4_000_001",
+          "Answer": "TEXT_CHRHDY301_04771_A4_000_003"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 2013384,
-          "Position": [-22.9096, 1.51, -192.963],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

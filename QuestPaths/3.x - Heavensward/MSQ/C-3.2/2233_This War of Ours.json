@@ -5,44 +5,22 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1016560,
-          "Position": [21.133728, 38.4364, 8.041443],
-          "TerritoryId": 463,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 418,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1011223,
-          "Position": [114.579956, 24.412834, -11.062805],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_HEAVNC103_02233_Q1_000_021",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_HEAVNC103_02233_Q1_000_021",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 1016564,
-          "Position": [481.40686, 225.00232, 793.08765],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

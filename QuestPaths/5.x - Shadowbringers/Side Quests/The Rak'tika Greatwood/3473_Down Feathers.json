@@ -12,26 +12,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031392,
-          "Position": [147.9972, -9.294524, 357.90027],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031393,
-          "Position": [147.17322, -9.212592, 357.1068],
-          "InteractionType": "UseItem",
-          "ItemId": 2002883
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -5,37 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006975,
-          "Position": [32.822144, 21.25273, -635.46204],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006266,
-          "Position": [560.35706, 20.721315, 455.89368],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006268,
-          "Position": [-334.6151, 69.69995, 153.79565],
-          "InteractionType": "CompleteQuest",
-          "$": "Don't strictly need the teleport, but it's faster"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

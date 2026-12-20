@@ -8,15 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "$": "4343 → 1 - QW: 0 0    0 0    0 0",
-          "DataId": 1038026,
-          "Position": [161.39453, 269.02884, -664.7898],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -56,15 +48,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "$": "4343 → 3 - QW: 0 0    0 0    0 0",
-          "DataId": 1038026,
-          "Position": [161.39453, 269.02884, -664.7898],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

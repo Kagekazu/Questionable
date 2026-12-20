@@ -9,73 +9,38 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 1035507,
-          "Position": [48.41687, -18.742718, 6.576599],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 2011307,
-          "Position": [49.94275, -18.753357, 10.910156],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 886,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2011308,
-          "Position": [215.62524, -36.881104, -3.5858765],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKHA302_04000_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_LUCKHA302_04000_Q2_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 886,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2011308,
-          "Position": [215.62524, -36.881104, -3.5858765],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKHA302_04000_Q3_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_LUCKHA302_04000_Q3_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 886,
-      "Steps": [
-        {
-          "DataId": 1035521,
-          "Position": [207.599, -40, -13.290649],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4001
-        }
-      ]
+      "NextQuestId": 4001,
+      "Steps": []
     }
   ]
 }

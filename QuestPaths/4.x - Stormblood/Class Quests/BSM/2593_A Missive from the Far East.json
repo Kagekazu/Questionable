@@ -9,17 +9,8 @@
 	  "Steps": []
 	},
 	{
-		"Sequence": 1,
-		"TerritoryId": 129,
-		"Steps":
-		[
-		{
-			"DataId": 1021040,
-			"Position":
-			[-217.18164, 5.9999957, 162.27966],
-			"InteractionType": "Interact"
-		}
-		]
+	  "Sequence": 1,
+	  "Steps": []
 	},
 	{
 	  "Sequence": 255,

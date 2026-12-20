@@ -24,6 +24,9 @@ internal static class Travel
         EInteractionType.WalkTo or EInteractionType.Jump or EInteractionType.WaitForNpcAtPosition => null,
         // The fight only spawns inside its area (799).
         EInteractionType.Combat when step.EnemySpawnType == EEnemySpawnType.AutoOnEnterArea => null,
+        // The id can be the quest's NPC, far from the hunting ground (1958).
+        EInteractionType.Combat when step.EnemySpawnType is EEnemySpawnType.OverworldEnemies or EEnemySpawnType.FateEnemies
+            or EEnemySpawnType.FinishCombatIfAny => null,
         _ => step.DataId,
     };
 

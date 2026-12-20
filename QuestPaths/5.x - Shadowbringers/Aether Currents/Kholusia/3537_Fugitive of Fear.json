@@ -20,33 +20,18 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1030749,
-          "Position": [-504.5701, 332.93307, -112.077515],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 814,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1030749,
-          "Position": [-504.5701, 332.93307, -112.077515],
-          "InteractionType": "Emote",
-          "Emote": "soothe",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZI001_03537_Q1_000_000",
-              "Answer": "TEXT_LUCKZI001_03537_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZI001_03537_Q1_000_000",
+          "Answer": "TEXT_LUCKZI001_03537_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

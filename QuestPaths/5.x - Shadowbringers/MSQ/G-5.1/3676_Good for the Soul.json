@@ -9,42 +9,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031732,
-          "Position": [366.68945, -27.966003, 305.19568],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMG104_03676_Q2_000_100",
-              "Answer": "TEXT_LUCKMG104_03676_A1_000_100"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMG104_03676_Q1_000_000",
-              "Answer": "TEXT_LUCKMG104_03676_A1_000_000"
-            },
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMG104_03676_Q4_000_300",
-              "Answer": "TEXT_LUCKMG104_03676_A1_000_300"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMG104_03676_Q2_000_100",
+          "Answer": "TEXT_LUCKMG104_03676_A1_000_100"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMG104_03676_Q1_000_000",
+          "Answer": "TEXT_LUCKMG104_03676_A1_000_000"
+        },
+        {
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMG104_03676_Q4_000_300",
+          "Answer": "TEXT_LUCKMG104_03676_A1_000_300"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1031792,
-          "Position": [-483.7873, 45.58319, -235.46198],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -73,32 +59,18 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 815,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031732,
-          "Position": [366.68945, -27.966003, 305.19568],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKMG104_03676_Q3_000_200",
-              "Answer": "TEXT_LUCKMG104_03676_A1_000_200"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKMG104_03676_Q3_000_200",
+          "Answer": "TEXT_LUCKMG104_03676_A1_000_200"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1031734,
-          "Position": [364.58374, -27.966003, 304.12744],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

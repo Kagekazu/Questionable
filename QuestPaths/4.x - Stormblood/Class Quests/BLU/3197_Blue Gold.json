@@ -31,26 +31,12 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 140,
-      "Steps": [
-        {
-          "DataId": 1026951,
-          "Position": [196.67346, 52.774567, -38.895264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1026953,
-          "Position": [65.59851, 14.005001, 91.75244],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3198
-        }
-      ]
+      "NextQuestId": 3198,
+      "Steps": []
     }
   ]
 }

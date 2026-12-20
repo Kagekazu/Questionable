@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1038525,
-          "Position": [-296.547, 21.846, -162.13],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1038525 (Jude)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

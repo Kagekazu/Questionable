@@ -4,22 +4,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 814,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1032228,
-          "Position": [-499.4736, 484.00323, 244.19006],
-          "TerritoryId": 896,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_LUCKTA110_03720_Q2_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_LUCKTA110_03720_Q2_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -107,14 +99,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 896,
-      "Steps": [
-        {
-          "DataId": 1032027,
-          "Position": [-675.1965, 335.42987, -293.87354],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -213,46 +198,23 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 896,
-      "Steps": [
-        {
-          "DataId": 1032228,
-          "Position": [-499.4736, 484.00323, 244.19006],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 896,
-      "Steps": [
-        {
-          "DataId": 1032152,
-          "Position": [-13.809448, 0.039723, -66.941345],
-          "TerritoryId": 895,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 895,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1032227,
-          "Position": [665.8884, 297.47797, -160.57074],
-          "TerritoryId": 814,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA110_03720_Q1_000_000",
-              "Answer": "TEXT_LUCKTA110_03720_A1_000_002"
-            }
-          ],
-          "NextQuestId": 3784
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA110_03720_Q1_000_000",
+          "Answer": "TEXT_LUCKTA110_03720_A1_000_002"
         }
-      ]
+      ],
+      "NextQuestId": 3784,
+      "Steps": []
     }
   ]
 }

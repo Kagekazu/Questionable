@@ -17,15 +17,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 1021174,
-          "Position": [142.29, 134.146, -797.909],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: turn-in 1021174 (Resistance fighter's mother)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

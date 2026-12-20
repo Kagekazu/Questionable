@@ -26,21 +26,14 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 133,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1003674,
-          "Position": [75.54736, 6.1339955, -90.62335],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSTAN008_00064_Q1_000_1",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "Prompt": "TEXT_CLSTAN008_00064_Q1_000_1",
+          "Type": "YesNo",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

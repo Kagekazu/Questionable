@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019524,
-          "Position": [-647.246, 129.793, -549.604],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1019524 (Lucinne)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -51,15 +43,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019524,
-          "Position": [-647.246, 129.793, -549.604],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1019524 (Lucinne)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

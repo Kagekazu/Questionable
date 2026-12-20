@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006542,
-          "Position": [30.6399, 21.2527, -643.549],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006542 (Aganbold)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -32,15 +24,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006542,
-          "Position": [30.6399, 21.2527, -643.549],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1006542 (Aganbold)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -60,15 +44,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006542,
-          "Position": [30.6399, 21.2527, -643.549],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006542 (Aganbold)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1045662,
-          "Position": [32.913696, 56.682667, 468.162],
-          "TerritoryId": 1162,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -70,14 +62,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1162,
-      "Steps": [
-        {
-          "DataId": 1045671,
-          "Position": [27.237305, 56.635868, 480.3081],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

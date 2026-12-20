@@ -9,54 +9,26 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1013971,
-          "Position": [15.854065, 28.620823, -682.76495],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1022372,
-          "Position": [-224.90277, 26.139341, -353.38373],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1022373,
-          "Position": [-81.22388, 39.42472, -336.96503],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013971,
-          "Position": [15.854065, 28.620823, -682.76495],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_JOBMNK601_02426_Q2_000_000",
-              "Type": "List",
-              "Answer": "TEXT_JOBMNK601_02426_A2_000_001"
-            }
-          ]
+          "Prompt": "TEXT_JOBMNK601_02426_Q2_000_000",
+          "Type": "List",
+          "Answer": "TEXT_JOBMNK601_02426_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

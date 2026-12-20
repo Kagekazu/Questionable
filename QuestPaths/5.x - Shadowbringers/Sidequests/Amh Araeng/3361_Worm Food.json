@@ -5,41 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030500,
-          "Position": [302.672, 1.44958, -217.281],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1030500 (flea-bitten scavenger)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030501,
-          "Position": [369.636, -10.4015, -146.008],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1030501 (flea-bitten scavenger)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 2010130,
-          "Position": [423.742, -23.9445, -14.8134],
-          "InteractionType": "UseItem",
-          "GroundTarget": true,
-          "ItemId": 2002619,
-          "$": "auto: lua EOBJECT0 -> 2010130 (destination); use item ITEM0=2002619 on it"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -81,27 +55,11 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030501,
-          "Position": [369.636, -10.4015, -146.008],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1030501 (flea-bitten scavenger); hands over ITEM1=2002620"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030502,
-          "Position": [191.953, 7.15583, -275.526],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1030502 (flea-bitten scavenger)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

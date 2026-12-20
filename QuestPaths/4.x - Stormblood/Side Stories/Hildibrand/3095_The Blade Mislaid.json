@@ -9,92 +9,36 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025896,
-          "Position": [248.09644, 17.471375, -664.9729],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025901,
-          "Position": [-93.70575, 53.144028, -530.2663],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025906,
-          "Position": [-208.8808, 53.217514, -581.3535],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 2009533,
-          "Position": [-220.11145, 53.20813, -597.80273],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025910,
-          "Position": [-125.41394, 53.217514, -648.4321],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 614,
-      "Steps": [
-        {
-          "DataId": 1025911,
-          "Position": [-126.237915, 53.217514, -650.6905],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1019030,
-          "Position": [65.72058, 10.503965, -167.1626],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1025912,
-          "Position": [66.57507, 10.503965, -155.59625],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3150
-        }
-      ]
+      "NextQuestId": 3150,
+      "Steps": []
     }
   ]
 }

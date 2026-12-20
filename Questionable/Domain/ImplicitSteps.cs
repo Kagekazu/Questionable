@@ -2,31 +2,50 @@ namespace Questionable.Domain;
 
 internal static class ImplicitSteps
 {
-    internal static bool Fill(QuestRoot root, IQuestInfo info) =>
-        info is QuestInfo quest
-            ? Fill(root, quest.IssuerDataId, quest.TargetEnd, quest.IssuerLocation.Position, quest.IssuerLocation.TerritoryId)
-            : !root.QuestSequence.Any(IsEmpty);
+    private static bool IsEmpty(QuestSequence sequence) =>
+        sequence.Steps.Count == 0 && (sequence.Sequence is 0 or 255 || sequence.HasSteps);
 
-    private static bool IsEmpty(QuestSequence sequence) => sequence.Sequence is 0 or 255 && sequence.Steps.Count == 0;
-
-    // An empty sequence 0 or 255 means "plain accept/turn-in"; a missing one stays missing.
-    internal static bool Fill(QuestRoot root, uint issuer, uint turnIn, Vector3 position, uint territory)
+    // An empty sequence means "do what the game says"; a missing one stays missing.
+    internal static bool Fill(QuestRoot root, Func<byte, IReadOnlyList<StageTarget>> targetsOf)
     {
         bool filled = true;
-        foreach (QuestSequence sequence in root.QuestSequence.Where(IsEmpty))
+        QuestStep? last = null;
+        foreach (QuestSequence sequence in root.QuestSequence)
         {
-            EInteractionType? type = sequence.Sequence switch
-            {
-                0 => EInteractionType.AcceptQuest,
-                255 when turnIn == issuer => EInteractionType.CompleteQuest,
-                _ => null,
-            };
-            if (type != null && issuer > 0 && territory > 0)
-                sequence.Steps.Add(new QuestStep(type.Value, issuer, position, territory));
-            else
-                filled = false;
+            if (IsEmpty(sequence))
+                filled &= FillStage(sequence, targetsOf(sequence.Sequence), last);
+            last = sequence.Steps.LastOrDefault(x => x.Position != null) ?? last;
         }
 
         return filled;
+    }
+
+    private static bool FillStage(QuestSequence sequence, IReadOnlyList<StageTarget> targets, QuestStep? last)
+    {
+        // An answer can't say which of several targets asks for it.
+        if (targets.Count == 0 || (targets.Count > 1 && sequence.DialogueChoices.Count > 0))
+            return false;
+
+        List<StageTarget> left = [.. targets];
+        while (left.Count > 0)
+        {
+            StageTarget next = last == null
+                ? left[0]
+                : left.OrderBy(x => x.Todo).ThenBy(x => x.TerritoryId == last.TerritoryId
+                    ? Vector3.Distance(x.Position, last.Position!.Value)
+                    : float.MaxValue).First();
+            left.Remove(next);
+            last = next.ToStep();
+            if (targets.Count > 1)
+                last.CompletionQuestVariablesFlags = [null, null, null, null, null, new((byte)(128 >> targets.IndexOf(next)))];
+            sequence.Steps.Add(last);
+        }
+
+        last!.DialogueChoices = sequence.DialogueChoices;
+        last.NextQuestId = sequence.NextQuestId;
+        sequence.DialogueChoices = [];
+        sequence.NextQuestId = null;
+        sequence.FromGameData = true;
+        return true;
     }
 }

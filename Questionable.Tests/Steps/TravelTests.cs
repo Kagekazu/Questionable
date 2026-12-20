@@ -69,6 +69,9 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Interact, null, true)]
     [InlineData(EInteractionType.WaitForNpcAtPosition, null, false)]
     [InlineData(EInteractionType.Combat, EEnemySpawnType.AutoOnEnterArea, false)]
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.OverworldEnemies, false)]
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.FateEnemies, false)]
+    [InlineData(EInteractionType.Combat, EEnemySpawnType.FinishCombatIfAny, false)]
     [InlineData(EInteractionType.Combat, EEnemySpawnType.AfterInteraction, true)]
     public void InteractTarget_OnlyWhereTheTargetMatters(EInteractionType type, EEnemySpawnType? spawn, bool byId) =>
         Assert.Equal(byId ? 1007541u : null,

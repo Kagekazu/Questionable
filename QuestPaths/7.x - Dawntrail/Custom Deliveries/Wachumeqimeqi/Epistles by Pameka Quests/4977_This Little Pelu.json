@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047120 (Pameka)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

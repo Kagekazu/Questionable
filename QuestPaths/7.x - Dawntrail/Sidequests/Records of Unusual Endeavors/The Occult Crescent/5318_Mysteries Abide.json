@@ -4,27 +4,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1278,
-      "Steps": [
-        {
-          "DataId": 1053803,
-          "Position": [0.843973, 0, -20.7418],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1053803 (Ketenramm)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1053805,
-          "Position": [193.093, -17.9643, 45.0256],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1053805 (expedition messenger)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

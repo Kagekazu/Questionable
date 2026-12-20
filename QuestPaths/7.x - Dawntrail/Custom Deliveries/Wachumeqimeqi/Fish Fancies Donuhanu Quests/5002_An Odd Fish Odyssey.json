@@ -57,22 +57,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1185,
-      "Steps": [
+      "NextQuestId": 4967,
+      "DialogueChoices": [
         {
-          "DataId": 1047096,
-          "Position": [190.615, -14, 12.4277],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4967,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGLA507_05002_Q2_000_000",
-              "Answer": "TEXT_KINGLA507_05002_A2_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_KINGLA507_05002_Q2_000_000",
+          "Answer": "TEXT_KINGLA507_05002_A2_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

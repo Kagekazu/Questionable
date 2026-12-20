@@ -21,42 +21,28 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "DataId": 1012575,
-          "Position": [-84.42822, 40.99998, -136.79718],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 128,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1012568,
-          "Position": [69.71838, 44.399895, 135.9425],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_CLSCUL600_02047_Q1_000_122",
-              "Answer": "TEXT_CLSCUL600_02047_A1_000_123",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_CLSCUL600_02047_Q1_000_127",
-              "Answer": "TEXT_CLSCUL600_02047_A1_000_128",
-              "Type": "List"
-            },
-            {
-              "Prompt": "TEXT_CLSCUL600_02047_Q1_000_134",
-              "Answer": "TEXT_CLSCUL600_02047_A1_000_135",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_CLSCUL600_02047_Q1_000_122",
+          "Answer": "TEXT_CLSCUL600_02047_A1_000_123",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_CLSCUL600_02047_Q1_000_127",
+          "Answer": "TEXT_CLSCUL600_02047_A1_000_128",
+          "Type": "List"
+        },
+        {
+          "Prompt": "TEXT_CLSCUL600_02047_Q1_000_134",
+          "Answer": "TEXT_CLSCUL600_02047_A1_000_135",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,

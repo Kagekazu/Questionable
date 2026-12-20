@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012133,
-          "Position": [-26.8102, 206.47, 28.6716],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012133 (Midnight Dew)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1013640,
-          "Position": [13.2057, 206.858, 53.481],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1013640 (adventure-dreaming porter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -68,27 +52,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1013640,
-          "Position": [13.2057, 206.858, 53.481],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1013640 (adventure-dreaming porter); hands over ITEM0=2001690"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012133,
-          "Position": [-26.8102, 206.47, 28.6716],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012133 (Midnight Dew)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

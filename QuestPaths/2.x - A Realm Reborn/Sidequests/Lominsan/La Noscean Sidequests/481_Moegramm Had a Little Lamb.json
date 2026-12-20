@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002657,
-          "Position": [540.542, 89, -73.9988],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002657 (Moegramm)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002550,
-          "Position": [484.55, 80.0641, -106.584],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1002550 (Chartain)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -59,16 +43,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002657,
-          "Position": [540.542, 89, -73.9988],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 480,
-          "$": "auto: todo turn-in -> 1002657 (Moegramm)"
-        }
-      ]
+      "NextQuestId": 480,
+      "Steps": []
     }
   ]
 }

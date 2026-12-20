@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Numerics;
-using Lumina.Excel.Sheets;
+using System.Text.Json;
+using Questionable.AutoGen;
 using Questionable.Domain;
 using Questionable.Model.Questing;
 using Questionable.Tests.AutoGen;
@@ -11,57 +12,91 @@ namespace Questionable.Tests.Steps;
 
 public sealed class ImplicitStepsTests
 {
-    private static readonly Vector3 Here = new(1, 2, 3);
+    private static readonly StageTarget Near = new(EInteractionType.Interact, 300, 140, new(10, 0, 0));
+    private static readonly StageTarget Far = new(EInteractionType.Interact, 400, 140, new(50, 0, 0));
 
     [Fact]
-    public void EmptyAccept_UsesQuestGiver()
+    public void EmptyStage_TakesTarget()
     {
-        QuestRoot root = Root(0);
+        QuestRoot root = Root("""{"Sequence":2,"Steps":[]}""");
 
-        Assert.True(ImplicitSteps.Fill(root, 100, 200, Here, 132));
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
 
         QuestStep step = Assert.Single(root.QuestSequence[0].Steps);
-        Assert.Equal((EInteractionType.AcceptQuest, 100u, Here, 132u),
+        Assert.Equal((EInteractionType.Interact, 300u, Near.Position, 140u),
             (step.InteractionType, step.DataId!.Value, step.Position!.Value, step.TerritoryId));
+        Assert.Empty(step.CompletionQuestVariablesFlags);
+        Assert.True(root.QuestSequence[0].FromGameData);
+    }
+
+    [Theory]
+    [InlineData("""{"Sequence":2}""", 0)]
+    [InlineData("""{"Sequence":255}""", 1)]
+    [InlineData("""{"Sequence":1,"Steps":[{"InteractionType":"None"}]}""", 1)]
+    public void MissingOrWrittenSteps_Untouched(string json, int steps)
+    {
+        QuestRoot root = Root(json);
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        Assert.Equal(steps, root.QuestSequence[0].Steps.Count);
     }
 
     [Fact]
-    public void EmptyTurnIn_OnlyBackToGiver()
+    public void NoTarget_ReportsUnfilled()
     {
-        QuestRoot back = Root(255);
-        QuestRoot elsewhere = Root(255);
+        QuestRoot root = Root("""{"Sequence":2,"Steps":[]}""");
 
-        Assert.True(ImplicitSteps.Fill(back, 100, 100, Here, 132));
-        Assert.False(ImplicitSteps.Fill(elsewhere, 100, 200, Here, 132));
-
-        Assert.Equal(EInteractionType.CompleteQuest, Assert.Single(back.QuestSequence[0].Steps).InteractionType);
-        Assert.Empty(elsewhere.QuestSequence[0].Steps);
+        Assert.False(ImplicitSteps.Fill(root, _ => []));
+        Assert.Empty(root.QuestSequence[0].Steps);
     }
 
     [Fact]
-    public void MissingOrFilledSequences_Untouched()
+    public void SeveralTargets_NearestFirst()
     {
-        QuestRoot root = new() { QuestSequence = [new() { Sequence = 1, Steps = [new QuestStep()] }] };
+        QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
+            """{"Sequence":2,"Steps":[]}""");
 
-        Assert.True(ImplicitSteps.Fill(root, 100, 100, Here, 132));
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far]));
 
-        Assert.Single(root.QuestSequence);
-        Assert.Single(root.QuestSequence[0].Steps);
+        Assert.Equal([(400u, 4), (300u, 8)], Flags(root));
     }
 
     [Fact]
-    public void NoQuestGiver_ReportsUnfilled()
+    public void SeveralTargets_TodoBeforeDistance()
     {
-        Assert.False(ImplicitSteps.Fill(Root(0), 0, 0, Here, 132));
+        QuestRoot root = Root("""{"Sequence":1,"TerritoryId":140,"Steps":[{"InteractionType":"WalkTo","Position":[60,0,0]}]}""",
+            """{"Sequence":2,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near, Far with { Todo = 1 }]));
+
+        Assert.Equal([(300u, 8), (400u, 4)], Flags(root));
     }
+
+    [Fact]
+    public void ShortEntry_MovesToStep()
+    {
+        QuestRoot root = Root("""{"Sequence":255,"DialogueChoices":[{"Type":"YesNo","Prompt":"TEXT_Q1"}],"NextQuestId":7,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [Near]));
+
+        QuestStep step = Assert.Single(root.QuestSequence[0].Steps);
+        Assert.Single(step.DialogueChoices);
+        Assert.Equal(new QuestId(7), step.NextQuestId);
+        Assert.Empty(root.QuestSequence[0].DialogueChoices);
+        Assert.Null(root.QuestSequence[0].NextQuestId);
+    }
+
+    [Fact]
+    public void AnswerWithSeveralTargets_Unfilled() =>
+        Assert.False(ImplicitSteps.Fill(Root("""{"Sequence":2,"DialogueChoices":[{"Type":"YesNo"}],"Steps":[]}"""), _ => [Near, Far]));
 
     [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
     {
-        using var gameData = new Lumina.GameData(GameDataFixture.FindInstalledSqPackDirectory()
-                                                 ?? Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar)!);
-        var quests = gameData.GetExcelSheet<Lumina.Excel.Sheets.Quest>()!;
-        var levels = gameData.GetExcelSheet<Level>()!;
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
         int checkedSequences = 0;
         foreach (string resource in typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
                      .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal)))
@@ -69,21 +104,18 @@ public sealed class ImplicitStepsTests
             var embedded = new EmbeddedQuest(resource);
             if (!ushort.TryParse(embedded.ShortName.Split('_', 2)[0], NumberStyles.None, CultureInfo.InvariantCulture, out ushort id))
                 continue;
-            var root = QuestTestData.LoadQuest(new QuestId(id), embedded).Root;
-            if (!root.QuestSequence.Any(x => x.Steps.Count == 0))
-                continue;
-
-            var quest = quests.GetRow(65536u + id);
-            var level = levels.GetRowOrDefault(quest.IssuerLocation.RowId);
-            Assert.True(level != null, $"{embedded.ShortName}: no issuer location");
-            Assert.True(ImplicitSteps.Fill(root, quest.IssuerStart.RowId, quest.TargetEnd.RowId,
-                    new(level.Value.X, level.Value.Y, level.Value.Z), level.Value.Territory.RowId),
-                $"{embedded.ShortName}: game data can't fill its empty sequence");
-            checkedSequences++;
+            using Stream stream = embedded.OpenStream();
+            var root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
+            Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{embedded.ShortName}: game data can't fill its empty sequence");
+            checkedSequences += root.QuestSequence.Count(x => x.FromGameData);
         }
 
-        Assert.True(checkedSequences > 3000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} paths with empty sequences were checked"));
+        Assert.True(checkedSequences > 13000, string.Create(CultureInfo.InvariantCulture, $"Only {checkedSequences} empty sequences were checked"));
     }
 
-    private static QuestRoot Root(byte sequence) => new() { QuestSequence = [new() { Sequence = sequence }] };
+    private static IEnumerable<(uint, int)> Flags(QuestRoot root) =>
+        root.QuestSequence[1].Steps.Select(x => (x.DataId!.Value, (int)x.CompletionQuestVariablesFlags[5]!.High!.Value));
+
+    private static QuestRoot Root(params string[] sequences) =>
+        new() { QuestSequence = [.. sequences.Select(x => JsonSerializer.Deserialize<QuestSequence>(x)!)] };
 }

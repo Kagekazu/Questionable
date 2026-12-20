@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "$": "May need possible consideration for non-flying route to avoid a possible A-rank?",
-          "DataId": 1001428,
-          "Position": [116.80774, 30.907087, -359.63995],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -29,26 +29,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 1013646,
-          "Position": [-491.235, 156.249, -238.297],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012132,
-          "Position": [43.0156, 206.033, 56.5204],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012132 (Drydox)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

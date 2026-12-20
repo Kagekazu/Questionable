@@ -5,36 +5,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1051709,
-          "Position": [307.6676, 70.00009, -26.962769],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053617,
-          "Position": [-120.47003, 2.2297163, 207.50745],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1186,
-      "Steps": [
-        {
-          "DataId": 1053617,
-          "Position": [-120.47003, 2.2297163, 207.50745],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -83,21 +62,14 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1191,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1053627,
-          "Position": [-580.22437, -0.89430946, -521.5991],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CHRHDB921_05295_SYSTEM_000_122",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_CHRHDB921_05295_SYSTEM_000_122",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 7,

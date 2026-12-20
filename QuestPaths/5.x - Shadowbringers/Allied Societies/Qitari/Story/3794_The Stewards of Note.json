@@ -9,54 +9,26 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1032721,
-          "Position": [463.79797, 6.95506, -199.02344],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 2010996,
-          "Position": [607.84314, -41.031555, -281.8189],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1032724,
-          "Position": [796.7803, -45.83978, -194.01855],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 817,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1032725,
-          "Position": [795.7732, -45.836327, -192.40106],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANQIQ001_03794_Q3_000_000",
-              "Answer": "TEXT_BANQIQ001_03794_A3_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANQIQ001_03794_Q3_000_000",
+          "Answer": "TEXT_BANQIQ001_03794_A3_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

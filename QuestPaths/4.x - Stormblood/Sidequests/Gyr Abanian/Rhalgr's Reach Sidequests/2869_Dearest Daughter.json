@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 635,
-      "Steps": [
-        {
-          "DataId": 1023342,
-          "Position": [-114.641, 0.598048, -25.2232],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1023342 (elderly private)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -51,15 +43,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1023343,
-          "Position": [-650.172, 130.123, -555.413],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1023343 (serpent recruit)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

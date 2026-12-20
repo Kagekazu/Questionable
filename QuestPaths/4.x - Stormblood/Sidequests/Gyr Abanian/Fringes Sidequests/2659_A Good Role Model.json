@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-613.092, 129.992, -529.839],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1019519 (Serpent Marshal Brookstone)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -67,15 +59,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1019519,
-          "Position": [-613.092, 129.992, -529.839],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1019519 (Serpent Marshal Brookstone)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

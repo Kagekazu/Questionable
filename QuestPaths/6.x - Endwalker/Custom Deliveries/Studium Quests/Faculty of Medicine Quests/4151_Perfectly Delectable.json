@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1039220 (Debroye)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

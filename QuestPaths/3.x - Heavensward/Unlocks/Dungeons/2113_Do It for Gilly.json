@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1015104,
-          "Position": [-63.58441, 271.23285, -4.8982544],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -45,16 +38,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 402,
-      "Steps": [
-        {
-          "DataId": 1015104,
-          "Position": [-63.58441, 271.23285, -4.8982544],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3077,
-          "$": "Next quest: Fractal Continuum Hard unlock quest 'An Unwanted Truth'. Technically this only requires dungeon completion, not quest completion, but you will have completed the dungeon in order to complete this quest."
-        }
-      ]
+      "NextQuestId": 3077,
+      "Steps": []
     }
   ]
 }

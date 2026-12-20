@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1012615,
-          "Position": [468.77234, -49.89133, 25.589355],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -62,21 +55,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 2005489,
-          "Position": [169.604, -63.24872, -11.825806],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_HEAVNA309_01610_A1_000_000",
-              "Answer": "TEXT_HEAVNA309_01610_Q1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_HEAVNA309_01610_A1_000_000",
+          "Answer": "TEXT_HEAVNA309_01610_Q1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

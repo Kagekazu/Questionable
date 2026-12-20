@@ -12,21 +12,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1042068,
-          "Position": [-609.1554, 71.0035, 57.175537],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_AKTKZJ013_04349_Q1_000_100",
-              "Type": "List",
-              "Answer": "TEXT_AKTKZJ013_04349_A1_000_100"
-            }
-          ]
+          "Prompt": "TEXT_AKTKZJ013_04349_Q1_000_100",
+          "Type": "List",
+          "Answer": "TEXT_AKTKZJ013_04349_A1_000_100"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,

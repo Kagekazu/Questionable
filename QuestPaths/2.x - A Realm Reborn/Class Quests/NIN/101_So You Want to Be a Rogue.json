@@ -6,22 +6,15 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1009944,
-          "Position": [-152.66656, 2.8562405, 243.18298],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSROG001_00101_Q1_000_040",
-              "Yes": true
-            }
-          ],
-          "NextQuestId": 102
+          "Type": "YesNo",
+          "Prompt": "TEXT_CLSROG001_00101_Q1_000_040",
+          "Yes": true
         }
-      ]
+      ],
+      "NextQuestId": 102,
+      "Steps": []
     }
   ]
 }

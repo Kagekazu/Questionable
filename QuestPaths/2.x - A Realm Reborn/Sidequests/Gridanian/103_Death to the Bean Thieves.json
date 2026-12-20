@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000627,
-          "Position": [301.167, -5.57012, 321.126],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000627 (Q'djawana)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -37,16 +29,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000656,
-          "Position": [401.09537, -5.9241953, -103.80447],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 98,
-          "$": "auto: todo turn-in -> 1000656 (Dametta)"
-        }
-      ]
+      "NextQuestId": 98,
+      "Steps": []
     }
   ]
 }

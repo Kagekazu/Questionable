@@ -8,33 +8,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1040875,
-          "Position": [-717.6166, 66.99921, -121.66028],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 960,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040875,
-          "Position": [-717.6166, 66.99921, -121.66028],
-          "InteractionType": "Emote",
-          "Emote": "pet",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZJ002_04338_Q1_000_015",
-              "Answer": "TEXT_AKTKZJ002_04338_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZJ002_04338_Q1_000_015",
+          "Answer": "TEXT_AKTKZJ002_04338_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

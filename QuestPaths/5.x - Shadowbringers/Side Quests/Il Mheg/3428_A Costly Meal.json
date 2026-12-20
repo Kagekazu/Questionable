@@ -8,37 +8,16 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1027695,
-          "Position": [441.64185, 89.80711, -653.43713],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031026,
-          "Position": [354.69592, 87.448784, -711.7876],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031025,
-          "Position": [-79.75891, 37.968338, -531.8532],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 3429
-        }
-      ]
+      "NextQuestId": 3429,
+      "Steps": []
     }
   ]
 }

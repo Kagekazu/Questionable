@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 2006621,
-          "Position": [-428.27502, 201.34265, -229.05322],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -35,36 +28,15 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016150,
-          "Position": [-429.52625, 167.9683, -224.445],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1012064,
-          "Position": [-542.7787, -37.11544, -386.7094],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016087,
-          "Position": [-796.7498, -133.2695, -410.6966],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -95,21 +67,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 401,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1016087,
-          "Position": [-796.7498, -133.2695, -410.6966],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANVAN001_02164_SYSYTEM_Q1_000_110",
-              "Answer": "TEXT_BANVAN001_02164_SYSYTEM_A1_000_111"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANVAN001_02164_SYSYTEM_Q1_000_110",
+          "Answer": "TEXT_BANVAN001_02164_SYSYTEM_A1_000_111"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

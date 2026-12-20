@@ -1,1 +1,0 @@
-- Change: MappingTheRealm now does all the travelling in every quest. The old jumps, straight walks, door and lift steps and detours are gone from 201 quests (needs MappingTheRealm 1.2.3.4 with "Jumps and drops" turned on). -Kage

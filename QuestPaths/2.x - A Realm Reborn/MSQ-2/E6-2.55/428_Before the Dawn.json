@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 155,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1007603,
-          "Position": [264.91187, 302.26236, -223.71259],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_GAIUSE616_00428_FORTEMPSGUARD00428_Q1_000_000",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_GAIUSE616_00428_FORTEMPSGUARD00428_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

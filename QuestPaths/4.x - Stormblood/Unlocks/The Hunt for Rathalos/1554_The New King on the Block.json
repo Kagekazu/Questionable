@@ -8,69 +8,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1025723,
-          "Position": [538.1094, -19.505646, 324.39148],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,
-            null,
-            {"High": 8}
-          ]
-        },
-        {
-          "DataId": 1025725,
-          "Position": [537.4075, -19.2849, 268.9402],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,
-            null,
-            {"High": 2}
-          ]
-        },
-        {
-          "DataId": 1025724,
-          "Position": [579.1256, -19.503584, 280.32336],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,
-            null,
-            {"High": 4}
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1025726,
-          "Position": [513.6339, -19.687696, 290.3943],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 2009489,
-          "Position": [315.08337, -25.650513, 571.9844],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1025727,
-          "Position": [-481.77313, 71.73354, -516.8689],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -87,21 +37,14 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 622,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1025727,
-          "Position": [-481.77313, 71.73354, -516.8689],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDY991_01554_Q3_000_000",
-              "Type": "List",
-              "Answer": "TEXT_STMBDY991_01554_A3_000_001"
-            }
-          ]
+          "Prompt": "TEXT_STMBDY991_01554_Q3_000_000",
+          "Type": "List",
+          "Answer": "TEXT_STMBDY991_01554_A3_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

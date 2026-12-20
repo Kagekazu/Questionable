@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -54,39 +46,16 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Hervoix",
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014504,
-          "Position": [460.53247, -53.537544, 132.24988],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1014502,
-          "Position": [455.5581, -51.141403, 21.591492],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1923,
-          "$": "Completing this quest unlocks 3 more quests; this will do them in index order (1923, 1924, 1925)"
-        }
-      ]
+      "NextQuestId": 1923,
+      "Steps": []
     }
   ]
 }

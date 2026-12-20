@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1021331,
-          "Position": [28.9768, 6, -106.462],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1021331 (graceful geiko)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -43,15 +35,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "DataId": 1021331,
-          "Position": [28.9768, 6, -106.462],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1021331 (graceful geiko)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

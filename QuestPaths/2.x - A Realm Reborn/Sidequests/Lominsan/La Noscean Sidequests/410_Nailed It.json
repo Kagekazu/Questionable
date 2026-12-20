@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002454,
-          "Position": [284.779, 6.33921, 615.198],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002454 (Hezzkhezl)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -37,15 +29,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002454,
-          "Position": [284.779, 6.33921, 615.198],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002454 (Hezzkhezl)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

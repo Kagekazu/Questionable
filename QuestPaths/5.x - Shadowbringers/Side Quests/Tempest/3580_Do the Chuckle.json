@@ -9,56 +9,26 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030442,
-          "Position": [528.4352, 374.76505, -121.08038],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030442,
-          "Position": [528.4352, 374.76505, -121.08038],
-          "InteractionType": "Emote",
-          "Emote": "beckon"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "DataId": 1030444,
-          "Position": [638.239, 357.3194, -210.16254],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 818,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1030444,
-          "Position": [638.239, 357.3194, -210.16254],
-          "InteractionType": "Emote",
-          "Emote": "chuckle",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZJ017_03580_Q1_000_000",
-              "Answer": "TEXT_LUCKZJ017_03580_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZJ017_03580_Q1_000_000",
+          "Answer": "TEXT_LUCKZJ017_03580_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

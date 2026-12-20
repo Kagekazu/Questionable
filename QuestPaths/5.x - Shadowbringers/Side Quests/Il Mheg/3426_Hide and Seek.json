@@ -9,40 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "$": "Wolekdorf is slightly closer, but not worth TP",
-          "DataId": 1031522,
-          "Position": [676.2949, 186.37202, 323.5066],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031526,
-          "Position": [536.1256, 149.64941, 13.565186],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_LUCKZD019_03426_SYSTEM_100_020"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 816,
-      "Steps": [
-        {
-          "DataId": 1031522,
-          "Position": [676.2949, 186.37202, 323.5066],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

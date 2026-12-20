@@ -9,36 +9,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017329,
-          "Position": [351.76624, -74.80417, 629.96875],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1012163,
-          "Position": [128.25195, 24.458832, -0.6867676],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 419,
-      "Steps": [
-        {
-          "DataId": 1017330,
-          "Position": [-246.72314, -20.034918, -90.10455],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -58,54 +37,26 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017331,
-          "Position": [-366.84216, 60.89617, 312.6726],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017334,
-          "Position": [-614.374, 48, 326.28357],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 400,
-      "Steps": [
-        {
-          "DataId": 1017331,
-          "Position": [-366.84216, 60.89617, 312.6726],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 400,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1017335,
-          "Position": [-370.9926, 60.86112, 309.8954],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANMOG001_02320_Q1_000_000",
-              "Answer": "TEXT_BANMOG001_02320_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANMOG001_02320_Q1_000_000",
+          "Answer": "TEXT_BANMOG001_02320_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

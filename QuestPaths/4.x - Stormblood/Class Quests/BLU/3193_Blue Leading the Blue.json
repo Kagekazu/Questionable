@@ -63,21 +63,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1026937,
-          "Position": [65.7511, 14.005002, 90.440186],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_JOBAOZ010_03193_Q1_100_002",
-              "Yes": true
-            }
-          ]
+          "Type": "YesNo",
+          "Prompt": "TEXT_JOBAOZ010_03193_Q1_100_002",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

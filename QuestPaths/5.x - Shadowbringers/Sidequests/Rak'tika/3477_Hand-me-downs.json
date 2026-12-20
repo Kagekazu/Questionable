@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031395,
-          "Position": [333.148, 20.5108, -213.277],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1031395 (hasty hunter)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -38,15 +30,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1031395,
-          "Position": [333.148, 20.5108, -213.277],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1031395 (hasty hunter)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

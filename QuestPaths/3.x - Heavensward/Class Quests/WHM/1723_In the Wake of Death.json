@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1013624,
-          "Position": [-183.61182, -104.708206, 505.60767],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -41,14 +34,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1013625,
-          "Position": [-679.9573, -100.52397, 775.1736],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -73,22 +59,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 398,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1013625,
-          "Position": [-679.9573, -100.52397, 775.1736],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBWHM580_01723_Q1_000_000",
-              "Answer": "TEXT_JOBWHM580_01723_A1_000_001"
-            }
-          ],
-          "NextQuestId": 1724
+          "Type": "List",
+          "Prompt": "TEXT_JOBWHM580_01723_Q1_000_000",
+          "Answer": "TEXT_JOBWHM580_01723_A1_000_001"
         }
-      ]
+      ],
+      "NextQuestId": 1724,
+      "Steps": []
     }
   ]
 }

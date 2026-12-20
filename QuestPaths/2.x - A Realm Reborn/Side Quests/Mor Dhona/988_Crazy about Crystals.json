@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006543,
-          "Position": [29.599, 26.3335, -703.665],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006543 (Npah Tayuun)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -43,15 +35,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "DataId": 1006543,
-          "Position": [29.599, 26.3335, -703.665],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006543 (Npah Tayuun)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

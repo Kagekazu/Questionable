@@ -5,63 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030391,
-          "Position": [580.006, -46.389, -684.883],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1030391 (Ghun Gun)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030392,
-          "Position": [296.297, 1.46858, -266.201],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1030392 (Ghun Gun)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030393,
-          "Position": [222.477, 4.0297, -279.955],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1030393 (scrupulous trader)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030395,
-          "Position": [302.405, 1.46858, -167.609],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1030395 (antiquities dealer)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 815,
-      "Steps": [
-        {
-          "DataId": 1030398,
-          "Position": [188.928, 7.15583, -178.779],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1030398 (Jamial)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

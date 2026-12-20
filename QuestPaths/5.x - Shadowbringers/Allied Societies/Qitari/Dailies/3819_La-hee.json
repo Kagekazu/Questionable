@@ -9,17 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 817,
-      "Steps": [
-        {
-          "DataId": 1032413,
-          "Position": [144.36548, -19.982845, -459.8001],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANQIQ114_03819_SAYTODO_000_000"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

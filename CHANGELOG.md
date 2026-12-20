@@ -16,3 +16,5 @@
 - Bug fix: Clearing a search in the journal closes the groups the search opened. What you had open yourself stays open. -Kage
 - Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, and each one has a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
 - Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
+- Bug fix: When a quest sends you out to kill enemies, Questionable now goes to where they are. In a few quests it would have gone to the quest NPC instead. -Kage
+- Change: Questionable now takes most simple quest steps straight from the game instead of from a written path, so they can't go out of date: talking to NPCs (also several in a row), using a quest item, emotes, actions and /say. -Kage

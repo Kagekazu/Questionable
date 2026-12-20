@@ -5,28 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1021947,
-          "Position": [476.73767, 69.83099, 526.604],
-          "InteractionType": "Interact",
-          "TargetTerritoryId": 807,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_STMBDR302_03155_SYSTEM_000_006",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
-        },
-        {
-          "DataId": 1026452,
-          "Position": [-35.01947, -16.150002, 156.11499],
-          "TerritoryId": 807,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

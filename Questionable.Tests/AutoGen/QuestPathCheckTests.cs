@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Numerics;
-using System.Text.Json;
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen;
 using Questionable.AutoGen.Analysis;
@@ -56,7 +55,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
                 .. symbols.All.Where(x => x.Key.StartsWith("LOC_", StringComparison.Ordinal))
                     .Select(x => fixture.GameData.FindLevel(x.Value)).OfType<Level>(),
             ];
-            Check(questId, QuestGameData.QuestName(quest), Read(embedded), script, symbols,
+            Check(questId, QuestGameData.QuestName(quest), embedded.ReadFilled(), script, symbols,
                 [quest.IssuerStart.RowId, quest.TargetEnd.RowId],
                 (dataId, territoryId) => [.. Placements(dataId, territoryId), .. questLevels
                     .Where(x => (x.Object.RowId is 0 || x.Object.RowId == dataId) && x.Territory.RowId == territoryId)
@@ -291,12 +290,5 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
         return underscore > 0 &&
                ushort.TryParse(embedded.ShortName[..underscore], NumberStyles.None, CultureInfo.InvariantCulture,
                    out questId);
-    }
-
-    private static QuestRoot Read(EmbeddedQuest embedded)
-    {
-        using Stream stream = embedded.OpenStream();
-        return JsonSerializer.Deserialize<QuestRoot>(stream)
-               ?? throw new InvalidOperationException($"'{embedded.ManifestName}' deserialized to a null quest.");
     }
 }

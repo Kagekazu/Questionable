@@ -24,15 +24,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1006736,
-          "Position": [300.2517, 7.6367383, 651.2396],
-          "InteractionType": "Emote",
-          "Emote": "psych"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

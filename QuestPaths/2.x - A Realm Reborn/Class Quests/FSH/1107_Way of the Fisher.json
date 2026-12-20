@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 129,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1000857,
-          "Position": [-165.27051, 5.2500057, 164.29382],
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_CLSFSH011_01107_Q1_000_001",
-              "Yes": true
-            }
-          ],
-          "InteractionType": "CompleteQuest"
+          "Type": "YesNo",
+          "Prompt": "TEXT_CLSFSH011_01107_Q1_000_001",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

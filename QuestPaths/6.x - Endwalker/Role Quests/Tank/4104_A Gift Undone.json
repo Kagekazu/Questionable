@@ -5,21 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 132,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1038411,
-          "Position": [-69.41333, -0.5033642, 5.0201416],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKBA121_04104_Q0_000_000",
-              "Answer": "TEXT_AKTKBA121_04104_A0_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKBA121_04104_Q0_000_000",
+          "Answer": "TEXT_AKTKBA121_04104_A0_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -38,14 +31,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 2011730,
-          "Position": [-314.4427, 61.05127, -141.10028],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -82,26 +68,12 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 2011747,
-          "Position": [-310.71948, 21.194763, 173.66284],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1038411,
-          "Position": [-69.41333, -0.5033642, 5.0201416],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4105
-        }
-      ]
+      "NextQuestId": 4105,
+      "Steps": []
     }
   ]
 }

@@ -9,29 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1050694,
-          "Position": [-22.720703, 54.759686, 522.88086],
-          "InteractionType": "Emote",
-          "Emote": "soothe"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1050694,
-          "Position": [-22.720703, 54.759686, 522.88086],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_KINGZB108_05048_SAYTODO_000_100"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

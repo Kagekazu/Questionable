@@ -9,21 +9,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1028326,
-          "Position": [10.940674, 20.186, -142.53455],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKLA203_03232_Q1_000_000",
-              "Type": "List",
-              "Answer": "TEXT_LUCKLA203_03232_A1_000_001"
-            }
-          ]
+          "Prompt": "TEXT_LUCKLA203_03232_Q1_000_000",
+          "Type": "List",
+          "Answer": "TEXT_LUCKLA203_03232_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -43,26 +36,12 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1028438,
-          "Position": [-55.832825, 3.9998174, 198.6571],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1028438,
-          "Position": [-55.832825, 3.9998174, 198.6571],
-          "InteractionType": "Interact",
-          "NextQuestId": 3242
-        }
-      ]
+      "NextQuestId": 3242,
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1058681,
-          "Position": [-50, 6.5, -88.3956],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1058681 (pumpkin-headed apparition)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1058682,
-          "Position": [-117.204, 6.78004, -189.593],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058682 (pumpkin-headed apparition)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -49,23 +33,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 133,
-      "Steps": [
+      "NextQuestId": 5468,
+      "DialogueChoices": [
         {
-          "DataId": 1058686,
-          "Position": [-51.8476, 6.5, -88.5306],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 5468,
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESHLX201_05467_Q2_000_000",
-              "Answer": "TEXT_FESHLX201_05467_A2_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: todo turn-in -> 1058686 (Pattin)"
+          "Prompt": "TEXT_FESHLX201_05467_Q2_000_000",
+          "Answer": "TEXT_FESHLX201_05467_A2_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

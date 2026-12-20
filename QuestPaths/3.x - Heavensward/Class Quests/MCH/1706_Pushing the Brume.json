@@ -75,79 +75,31 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1014577,
-          "Position": [-154.31458, 16.999992, -53.3609],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1014801,
-          "Position": [16.220276, -12.02089, 49.454468],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1014800,
-          "Position": [58.182617, -12.020877, 79.81995],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1014799,
-          "Position": [114.88513, -19.787056, 62.57715],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1014577,
-          "Position": [-154.31458, 16.999992, -53.3609],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "DataId": 2006272,
-          "Position": [483.97034, 212.51233, 726.8329],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 418,
-      "Steps": [
+      "NextQuestId": 1707,
+      "DialogueChoices": [
         {
-          "DataId": 1014577,
-          "Position": [-154.31458, 16.999992, -53.3609],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 1707,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_JOBMCH520_01706_Q1_000_000",
-              "Answer": "TEXT_JOBMCH520_01706_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_JOBMCH520_01706_Q1_000_000",
+          "Answer": "TEXT_JOBMCH520_01706_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

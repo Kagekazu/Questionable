@@ -10,14 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001711,
-          "Position": [-241.62665, 18.8, 83.32947],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -45,14 +38,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1001711,
-          "Position": [-241.62665, 18.8, 83.32947],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -70,22 +56,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1001711,
-          "Position": [-241.62665, 18.8, 83.32947],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CLSTHM150_00350_Q1_000_1",
-              "Answer": "TEXT_CLSTHM150_00350_A1_000_1"
-            }
-          ],
-          "NextQuestId": 352
+          "Type": "List",
+          "Prompt": "TEXT_CLSTHM150_00350_Q1_000_1",
+          "Answer": "TEXT_CLSTHM150_00350_A1_000_1"
         }
-      ]
+      ],
+      "NextQuestId": 352,
+      "Steps": []
     }
   ]
 }

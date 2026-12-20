@@ -5,16 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1056861,
-          "Position": [301.015, 205.768, 434.989],
-          "TerritoryId": 1319,
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1056861 (lively Loporrit)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

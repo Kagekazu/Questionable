@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Text.Json.Serialization;
 using Questionable.Model.Common;
+using Questionable.Model.Questing.Converter;
 namespace Questionable.Model.Questing;
 
 public sealed class QuestSequence : IJsonOnDeserialized
@@ -13,7 +14,29 @@ public sealed class QuestSequence : IJsonOnDeserialized
     public uint? TerritoryId { get; set; }
 
     public string? Comment { get; set; }
-    public List<QuestStep> Steps { get; set; } = new();
+
+    public List<QuestStep> Steps
+    {
+        get;
+        set
+        {
+            field = value;
+            HasSteps = true;
+        }
+    } = new();
+
+    // Only next to an empty "Steps": moved into the step taken from game data.
+    public List<DialogueChoice> DialogueChoices { get; set; } = [];
+
+    [JsonConverter(typeof(ElementIdConverter))]
+    public ElementId? NextQuestId { get; set; }
+
+    [JsonIgnore]
+    public bool FromGameData { get; set; }
+
+    // A file without "Steps" means nothing to do, "Steps": [] means take the step from game data (3190).
+    [JsonIgnore]
+    public bool HasSteps { get; private set; }
 
     public void OnDeserialized()
     {

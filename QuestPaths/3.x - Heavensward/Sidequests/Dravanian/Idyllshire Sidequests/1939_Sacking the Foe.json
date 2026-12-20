@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012132,
-          "Position": [43.0156, 206.033, 56.5204],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1012132 (Drydox)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -50,15 +42,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012132,
-          "Position": [43.0156, 206.033, 56.5204],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1012132 (Drydox)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

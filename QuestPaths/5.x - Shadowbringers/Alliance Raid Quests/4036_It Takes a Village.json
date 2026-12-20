@@ -8,49 +8,19 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1035141,
-          "Position": [-13.382202, 0.039723, -66.11737],
-          "TerritoryId": 895,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1032227,
-          "Position": [665.8884, 297.47797, -160.57074],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 1035133,
-          "Position": [-6.881897, 0.029997535, -63.187683],
-          "TerritoryId": 895,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 895,
-      "Steps": [
-        {
-          "DataId": 2011441,
-          "Position": [-3.5858765, -0.015319824, -58.06067],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
@@ -125,34 +95,19 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 895,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1035630,
-          "Position": [2.2124634, -3.161355E-11, -52.689453],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKTA503_04036_Q11_000_000",
-              "Answer": "TEXT_LUCKTA503_04036_A11_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKTA503_04036_Q11_000_000",
+          "Answer": "TEXT_LUCKTA503_04036_A11_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 895,
-      "Steps": [
-        {
-          "DataId": 1032227,
-          "Position": [665.8884, 297.47797, -160.57074],
-          "TerritoryId": 814,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4043
-        }
-      ]
+      "NextQuestId": 4043,
+      "Steps": []
     }
   ]
 }

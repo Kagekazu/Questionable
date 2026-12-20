@@ -5,21 +5,14 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1031365,
-          "Position": [-184.3443, 1.4901161E-08, 66.056274],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_LUCKYB006_03662_Q1_000_000",
-              "Answer": "TEXT_LUCKYB006_03662_A1_000_001",
-              "Type": "List"
-            }
-          ]
+          "Prompt": "TEXT_LUCKYB006_03662_Q1_000_000",
+          "Answer": "TEXT_LUCKYB006_03662_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

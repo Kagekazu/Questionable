@@ -4,33 +4,19 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1046043,
-          "Position": [-117.614, 4, -67.1382],
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESSXT101_04796_Q3_100_001",
-              "Type": "YesNo",
-              "Yes": true,
-              "PromptIsRegularExpression": true
-            }
-          ],
-          "InteractionType": "AcceptQuest"
+          "Prompt": "TEXT_FESSXT101_04796_Q3_100_001",
+          "Type": "YesNo",
+          "Yes": true,
+          "PromptIsRegularExpression": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 145,
-      "Steps": [
-        {
-          "DataId": 1046044,
-          "Position": [346.337, -6.97824, 151.914],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -46,26 +32,12 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 2013507,
-          "Position": [-85.62081, 41, 66.82838],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1046046,
-          "Position": [-86.8969, 41, 66.1701],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4797
-        } 
-      ]
+      "NextQuestId": 4797,
+      "Steps": []
     }
   ]
 }

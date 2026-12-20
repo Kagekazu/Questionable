@@ -38,21 +38,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1027244,
-          "Position": [76.157715, 0.0889954, -44.26648],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_LUCKZA002_03344_Q1_000_051",
-              "Answer": "TEXT_LUCKZA002_03344_A1_000_052"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_LUCKZA002_03344_Q1_000_051",
+          "Answer": "TEXT_LUCKZA002_03344_A1_000_052"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

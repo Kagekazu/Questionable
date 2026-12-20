@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000324,
-          "Position": [333.364, -6.45991, -69.749],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000324 (Emeria)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -33,27 +25,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000324,
-          "Position": [333.364, -6.45991, -69.749],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1000324 (Emeria); hands over ITEM0=2000076"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "DataId": 1000100,
-          "Position": [23.8498, -8, 115.923],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1000100 (Mother Miounne)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

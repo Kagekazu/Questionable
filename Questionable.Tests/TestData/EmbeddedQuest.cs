@@ -1,6 +1,10 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @alydevs
 
+using System.Text.Json;
+using Questionable.Domain;
+using Questionable.Model.Questing;
+
 namespace Questionable.Tests.TestData;
 
 public sealed class EmbeddedQuest
@@ -19,6 +23,35 @@ public sealed class EmbeddedQuest
     public Stream OpenStream() =>
         typeof(EmbeddedQuest).Assembly.GetManifestResourceStream(ManifestName)
         ?? throw new InvalidDataException($"Embedded resource '{ManifestName}' not found");
+
+    internal QuestRoot ReadFilled()
+    {
+        using Stream stream = OpenStream();
+        QuestRoot root = JsonSerializer.Deserialize<QuestRoot>(stream)
+                         ?? throw new InvalidDataException($"'{ManifestName}' deserialized to a null quest");
+        if (!Facts.Value.Quests.TryGetValue(ShortName.Split('_', 2)[0], out Quest? quest))
+            return root;
+
+        ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
+            .Select(x => new StageTarget(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
+            {
+                Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say,
+            })]);
+        return root;
+    }
+
+    private static readonly Lazy<GameFacts> Facts = new(() =>
+    {
+        using Stream stream = typeof(EmbeddedQuest).Assembly.GetManifestResourceStream("game-facts.json")!;
+        return JsonSerializer.Deserialize<GameFacts>(stream)!;
+    });
+
+    private sealed record GameFacts(Dictionary<string, Quest> Quests);
+
+    private sealed record Quest(Filled[] Filled);
+
+    private sealed record Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
+        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say);
 
     public override string ToString() => ShortName;
 }

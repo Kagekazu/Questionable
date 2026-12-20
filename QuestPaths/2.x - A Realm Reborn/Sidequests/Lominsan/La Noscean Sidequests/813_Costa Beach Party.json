@@ -5,27 +5,11 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.7284, 23.936245, 456.43982],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006273 (Gegeruju)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006274,
-          "Position": [426.963, 16.4733, 410.757],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1006274 (carriage driver)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -60,15 +44,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.7284, 23.936245, 456.43982],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006273 (Gegeruju)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

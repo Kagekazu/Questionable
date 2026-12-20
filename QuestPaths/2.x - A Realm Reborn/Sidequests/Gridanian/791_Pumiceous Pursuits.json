@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1006248,
-          "Position": [-293.717, -14.4056, 204.261],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006248 (Oriane)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -37,15 +29,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1006685,
-          "Position": [-29.8789, -40.7051, 176.964],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006685 (Yhom Epocan)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

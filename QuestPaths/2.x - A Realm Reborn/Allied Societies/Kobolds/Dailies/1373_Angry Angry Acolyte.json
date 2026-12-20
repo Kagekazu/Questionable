@@ -9,32 +9,18 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005932,
-          "Position": [-1.236023, 33.38838, -244.19019],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 180,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1008890,
-          "Position": [19.516235, 24.284801, -559.7772],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANKOB310_01373_Q1_000_000",
-              "Answer": "TEXT_BANKOB310_01373_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANKOB310_01373_Q1_000_000",
+          "Answer": "TEXT_BANKOB310_01373_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
@@ -73,21 +59,14 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 180,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1008890,
-          "Position": [19.516235, 24.284801, -559.7772],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_BANKOB310_01373_Q1_000_000",
-              "Answer": "TEXT_BANKOB310_01373_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_BANKOB310_01373_Q1_000_000",
+          "Answer": "TEXT_BANKOB310_01373_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -126,14 +105,7 @@
     },
     {
       "Sequence": 8,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "DataId": 1005932,
-          "Position": [-1.236023, 33.38838, -244.19019],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

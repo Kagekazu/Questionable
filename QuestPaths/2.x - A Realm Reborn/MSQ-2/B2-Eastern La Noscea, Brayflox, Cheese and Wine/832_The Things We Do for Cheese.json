@@ -9,14 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006267,
-          "Position": [340.81018, 34.269722, 110.27698],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -55,15 +48,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006268,
-          "Position": [-334.6151, 69.69995, 153.79565],
-          "InteractionType": "Interact",
-          "$": "You don't get teleported to Brayflox after the dungeon"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

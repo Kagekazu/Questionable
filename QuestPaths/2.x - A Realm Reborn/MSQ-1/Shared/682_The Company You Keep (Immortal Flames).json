@@ -24,21 +24,14 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1002391,
-          "Position": [-144.39618, 4.1, -107.22516],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_MANWIL302_00682_Q2_000_1",
-              "Answer": "TEXT_MANWIL302_00682_A2_000_2"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_MANWIL302_00682_Q2_000_1",
+          "Answer": "TEXT_MANWIL302_00682_A2_000_2"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -56,14 +49,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1002391,
-          "Position": [-144.39618, 4.1, -107.22516],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

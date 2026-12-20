@@ -5,83 +5,34 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1056851,
-          "Position": [282.918, 205.642, 353.536],
-          "TerritoryId": 1319,
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGWZ402_05487_Q1_000_000",
-              "Answer": "TEXT_KINGWZ402_05487_A1_000_001",
-              "Type": "List"
-            }
-          ],
-          "$": "auto: issuer 1056851 (Mumukko)"
+          "Prompt": "TEXT_KINGWZ402_05487_Q1_000_000",
+          "Answer": "TEXT_KINGWZ402_05487_A1_000_001",
+          "Type": "List"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056853,
-          "Position": [504.326, 245.25, 523.857],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056853 (Dylise)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056851,
-          "Position": [282.918, 205.642, 353.536],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056851 (Mumukko); hands over ITEM0=2003831"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056857,
-          "Position": [419.699, 265.412, 477.623],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056857 (Commandingway)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056858,
-          "Position": [420.859, 265.412, 476.585],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1056858 (Justa)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1319,
-      "Steps": [
-        {
-          "DataId": 1056851,
-          "Position": [282.918, 205.642, 353.536],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1056851 (Mumukko)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

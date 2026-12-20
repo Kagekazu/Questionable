@@ -6,15 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047135,
-          "Position": [180.407, -13.9926, 1.98725],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1047135 (Rral Soj)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

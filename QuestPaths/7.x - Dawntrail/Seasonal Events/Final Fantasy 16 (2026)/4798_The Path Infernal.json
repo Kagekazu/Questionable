@@ -4,18 +4,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "Steps": [
-        {
-          "DataId": 1046050,
-          "Position": {
-            "X": -146.138,
-            "Y": 4.1097,
-            "Z": -33.1762
-          },
-          "TerritoryId": 133,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -51,40 +40,18 @@
     },
     {
       "Sequence": 3,
-      "Steps": [
-        {
-          "DataId": 1046054,
-          "Position": {
-            "X": 434.172,
-            "Y": 7.74215,
-            "Z": 152.174
-          },
-          "TerritoryId": 145,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1046052,
-          "Position": {
-            "X": 433.423,
-            "Y": 7.74111,
-            "Z": 151.393
-          },
-          "TerritoryId": 145,
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "Prompt": "TEXT_FESSXT103_04798_Q1_000_085",
+          "Type": "YesNo",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 5,

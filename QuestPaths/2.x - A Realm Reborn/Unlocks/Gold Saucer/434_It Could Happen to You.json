@@ -9,22 +9,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 130,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1004433,
-          "Position": [-23.605713, 83.19999, -2.3041382],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "YesNo",
-              "Prompt": "TEXT_SUBGSC001_00434_Q1_000_000",
-              "Yes": true
-            }
-          ],
-          "NextQuestId": 435
+          "Type": "YesNo",
+          "Prompt": "TEXT_SUBGSC001_00434_Q1_000_000",
+          "Yes": true
         }
-      ]
+      ],
+      "NextQuestId": 435,
+      "Steps": []
     }
   ]
 }

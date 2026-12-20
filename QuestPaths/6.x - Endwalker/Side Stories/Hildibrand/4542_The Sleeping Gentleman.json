@@ -5,54 +5,26 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 963,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1042487,
-          "Position": [32.272827, -4.4237822E-07, -0.7477417],
-          "InteractionType": "AcceptQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_CHRHDB811_04542_Q4_000_000",
-              "Answer": "TEXT_CHRHDB811_04542_A4_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_CHRHDB811_04542_Q4_000_000",
+          "Answer": "TEXT_CHRHDB811_04542_A4_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1042488,
-          "Position": [150.68274, 4.783756, -145.00653],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1042489,
-          "Position": [147.75305, 27.06, 36.057007],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "DataId": 1027322,
-          "Position": [-20.126648, 3.9998171, 204.24194],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -80,26 +52,12 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1042494,
-          "Position": [-54.032227, 2.015483, 677.9125],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "DataId": 1042497,
-          "Position": [220.7522, 12.699311, 229.84656],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4543
-        }
-      ]
+      "NextQuestId": 4543,
+      "Steps": []
     }
   ]
 }

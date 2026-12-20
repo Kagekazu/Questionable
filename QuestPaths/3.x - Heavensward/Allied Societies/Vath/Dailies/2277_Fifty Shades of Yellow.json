@@ -46,28 +46,11 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016874,
-          "Position": [-399.25232, 96.070595, -43.01526],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANGNA602_02277_SYSTEM_000_012"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016874,
-          "Position": [-399.25232, 96.070595, -43.01526],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -1,0 +1,69 @@
+using System.Numerics;
+using Questionable.Data;
+using Questionable.Domain;
+using Questionable.Model.Questing;
+using Xunit;
+using static Questionable.Domain.StageTargets;
+
+namespace Questionable.Tests.Steps;
+
+public sealed class StageTargetsTests
+{
+    private const uint Npc = 1_000_100;
+    private const uint Other = 1_000_200;
+    private static readonly Vector3 Here = new(1, 2, 3);
+    private static readonly Vector3 There = new(90, 2, 3);
+
+    private static IReadOnlyList<StageTarget> Find(Listener[] listeners, Marker[] markers, Marker[]? placements = null,
+        Use use = default, byte stage = 2, uint turnIn = Npc) =>
+        Read(stage, turnIn, listeners, markers, id => [.. (placements ?? []).Where(x => x.Id == id)], _ => use);
+
+    [Fact]
+    public void OneTalkOneMarker_Found() =>
+        Assert.Equal([new StageTarget(EInteractionType.Interact, Npc, 132, Here)],
+            Find([new(2, 0, Npc, 1), new(2, 255, Other, 1)], [new(2, Npc, 132, Here), new(2, Npc, 132, Here)]));
+
+    [Fact]
+    public void SeveralTalks_KeepGameOrder() =>
+        Assert.Equal([Npc, Other], Find([new(2, 0, Npc, 1), new(2, 0, Other, 1)],
+            [new(2, Other, 132, There), new(2, Npc, 132, Here)]).Select(x => x.DataId));
+
+    // An NPC that moved is listed at its old spot, with a marker without object at the new one (5410).
+    [Fact]
+    public void MovedNpc_LeftOut() =>
+        Assert.Empty(Find([new(2, 0, Npc, 1)], [new(2, Npc, 132, Here), new(2, 0, 132, There)]));
+
+    [Theory]
+    [InlineData(1, 132u, 1)]
+    [InlineData(2, 132u, 0)]
+    [InlineData(1, 140u, 0)]
+    public void NoOwnMarker_NeedsOnePlacementInZone(int placements, uint zone, int found) =>
+        Assert.Equal(found, Find([new(2, 0, Npc, 1)], [new(2, 0, 132, There)],
+            [.. Enumerable.Range(0, placements).Select(x => new Marker(2, Npc, zone, Here + new Vector3(x)))]).Count);
+
+    [Theory]
+    [InlineData(300u)]
+    [InlineData(5_000_001u)]
+    public void EnemyOrArea_LeftOut(uint id) =>
+        Assert.Empty(Find([new(2, 0, Npc, 1), new(2, 0, id, 1)], [new(2, Npc, 132, Here), new(2, id, 132, Here)]));
+
+    [Fact]
+    public void ItemTarget_UsesItem()
+    {
+        StageTarget target = Assert.Single(Find([new(2, 0, Npc, 8)], [new(2, Npc, 132, Here)],
+            use: new(2, Npc, EUse.Item) { ItemId = 2_000_555 }));
+
+        Assert.Equal((EInteractionType.UseItem, 2_000_555u), (target.Type, target.ItemId!.Value));
+    }
+
+    [Fact]
+    public void UnknownItem_LeftOut() =>
+        Assert.Empty(Find([new(2, 0, Npc, 8)], [new(2, Npc, 132, Here)], use: new(2, Npc, EUse.Item)));
+
+    [Theory]
+    [InlineData(Npc, 1)]
+    [InlineData(Other, 0)]
+    public void TurnIn_NeedsSameNpc(uint turnIn, int found) =>
+        Assert.Equal(found, Find([new(255, 0, Npc, 1)], [new(255, Npc, 132, Here)], stage: 255, turnIn: turnIn)
+            .Count(x => x.Type == EInteractionType.CompleteQuest));
+}

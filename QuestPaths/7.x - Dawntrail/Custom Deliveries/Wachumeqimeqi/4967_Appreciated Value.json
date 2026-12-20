@@ -9,50 +9,29 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 2014440,
-          "Position": [-100.23657, -19.882507, 211.13904],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1185,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1052476,
-          "Position": [-100.175476, -19.798239, 209.73523],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGLZ001_04967_Q1_100_000",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "Prompt": "TEXT_KINGLZ001_04967_Q1_100_000",
+          "Type": "YesNo",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1191,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1047183,
-          "Position": [-194.93408, 28, -553.1548],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGLZ001_04967_Q2_000_000",
-              "Type": "List",
-              "Answer": "TEXT_KINGLZ001_04967_A2_000_001"
-            }
-          ]
+          "Prompt": "TEXT_KINGLZ001_04967_Q2_000_000",
+          "Type": "List",
+          "Answer": "TEXT_KINGLZ001_04967_A2_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -73,47 +52,19 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047095,
-          "Position": [139.5437, -13.99, 10.60498],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047177,
-          "Position": [-272.54144, -9.063631e-6, 143.57214],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047179,
-          "Position": [109.147705, 42, -353.29218],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "DataId": 1047133,
-          "Position": [180.37683, -13.99, 1.9073486],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 9,
@@ -138,21 +89,14 @@
     },
     {
       "Sequence": 10,
-      "TerritoryId": 1185,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1047095,
-          "Position": [139.5437, -13.99, 10.60498],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_KINGLZ001_04967_Q3_000_302",
-              "Type": "YesNo",
-              "Yes": true
-            }
-          ]
+          "Prompt": "TEXT_KINGLZ001_04967_Q3_000_302",
+          "Type": "YesNo",
+          "Yes": true
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

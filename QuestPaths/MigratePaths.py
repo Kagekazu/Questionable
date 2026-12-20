@@ -18,9 +18,9 @@ Rewrites quest path files in place, touching only the text that changes.
     strip-fly      Remove WalkTo waypoints that only run with flying unlocked (skip "Flying: Locked", nothing but a
                    position and a note) when the next step in the same zone has a position.
 
-    strip-implicit Empty sequence 0/255 when its only step is a plain accept/turn-in Questionable derives from game
-                   data. --list names the sequences (<path> TAB <sequence>); the list comes from game data (same NPC,
-                   within 3 yalms), which this script can't read.
+    strip-implicit Empty a sequence when its only step is a plain accept, turn-in or talk Questionable derives from
+                   game data. --list names the sequences (<path> TAB <sequence>); the list comes from game data (same
+                   NPC, within 3 yalms), which this script can't read.
 
 Every edited file is checked to parse to exactly the expected data. Re-runnable after merging from new-main.
 
@@ -409,8 +409,12 @@ def strip_travel(text: str, kind_of=travel_kind) -> tuple[str, list[tuple[int, i
     return new, removed
 
 
+# What the game data can't say stays next to the empty "Steps".
+SHORT_ENTRY = ("DialogueChoices", "NextQuestId")
+
+
 def strip_implicit(text: str, numbers: set[int]) -> str:
-    """Empty the listed sequences (0 and/or 255): Questionable then accepts or turns in at the quest giver."""
+    """Empty the listed sequences: Questionable then takes their step from game data."""
     data = json.loads(text.lstrip("﻿"))
     root, _ = parse(text, 1 if text.startswith("﻿") else 0)
     newline = "\r\n" if "\r\n" in text else "\n"
@@ -420,13 +424,23 @@ def strip_implicit(text: str, numbers: set[int]) -> str:
     for seq, node, seq_expected in zip(data["QuestSequence"], sequences_node["items"], expected["QuestSequence"]):
         if seq["Sequence"] not in numbers:
             continue
-        assert set(seq) <= {"Sequence", "TerritoryId", "Steps"} and len(seq["Steps"]) == 1, f"sequence {seq['Sequence']} isn't plain"
-        indent = text[text.rfind("\n", 0, node["start"]) + 1:node["start"]]
-        replacement = (f"{{{newline}{indent}  \"Sequence\": {seq['Sequence']},{newline}"
-                       f"{indent}  \"Steps\": []{newline}{indent}}}")
+        assert set(seq) <= {"Sequence", "TerritoryId", "Steps"} and seq["Steps"], f"sequence {seq['Sequence']} isn't plain"
+        line = text[text.rfind("\n", 0, node["start"]) + 1:node["start"]]
+        indent = line[:len(line) - len(line.lstrip())]
+        kept = {key: value for key, value in seq["Steps"][-1].items() if key in SHORT_ENTRY}
+        assert not any(key in SHORT_ENTRY for step in seq["Steps"][:-1] for key in step), f"sequence {seq['Sequence']} answers early"
+        last = next(n for k, _, n in node["members"] if k == "Steps")["items"][-1]
+        lines = [f"\"Sequence\": {seq['Sequence']}"]
+        for key, key_start, value in last["members"]:
+            if key in kept:
+                step_line = text[text.rfind("\n", 0, key_start) + 1:key_start]
+                step_indent = step_line[:len(step_line) - len(step_line.lstrip())]
+                lines.append(text[key_start:value["end"]].replace("\n" + step_indent, f"\n{indent}  "))
+        lines.append("\"Steps\": []")
+        replacement = f"{{{newline}{indent}  " + f",{newline}{indent}  ".join(lines) + f"{newline}{indent}}}"
         edits.append((node["start"], node["end"], replacement))
         seq_expected.clear()
-        seq_expected.update({"Sequence": seq["Sequence"], "Steps": []})
+        seq_expected.update({"Sequence": seq["Sequence"], **kept, "Steps": []})
     for start, end, replacement in sorted(edits, reverse=True):
         text = text[:start] + replacement + text[end:]
     assert json.loads(text.lstrip("﻿")) == expected, "edited text doesn't parse to the expected data"
@@ -439,7 +453,7 @@ def run_strip_implicit(root: Path, write: bool, listing: Path) -> int:
         if line.strip():
             rel, number = line.split("\t")
             wanted.setdefault(rel, set()).add(int(number))
-    counts = {0: 0, 255: 0}
+    counts = {0: 0, 255: 0, 1: 0}
     errors = 0
     for rel, numbers in sorted(wanted.items()):
         path = root / rel
@@ -451,11 +465,11 @@ def run_strip_implicit(root: Path, write: bool, listing: Path) -> int:
             errors += 1
             continue
         for number in numbers:
-            counts[number] += 1
+            counts[number if number in (0, 255) else 1] += 1
         if write:
             path.write_bytes(new.encode("utf-8"))
-    print(f"{'Emptied' if write else 'Would empty'} {counts[0]} accept and {counts[255]} turn-in sequences "
-          f"in {len(wanted) - errors} files; errors: {errors}")
+    print(f"{'Emptied' if write else 'Would empty'} {counts[0]} accept, {counts[1]} talk and {counts[255]} turn-in "
+          f"sequences in {len(wanted) - errors} files; errors: {errors}")
     return 1 if errors else 0
 
 

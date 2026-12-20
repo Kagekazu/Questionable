@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000656,
-          "Position": [401.09537, -5.9241953, -103.80447],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1000656 (Dametta)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -37,15 +29,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1000656,
-          "Position": [401.09537, -5.9241953, -103.80447],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1000656 (Dametta)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

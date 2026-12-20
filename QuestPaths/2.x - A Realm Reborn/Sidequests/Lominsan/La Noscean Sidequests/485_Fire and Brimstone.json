@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002658,
-          "Position": [312.493, 75.9426, -308.204],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1002658 (Broenruht)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -55,15 +47,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002658,
-          "Position": [312.493, 75.9426, -308.204],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1002658 (Broenruht)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

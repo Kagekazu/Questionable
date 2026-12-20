@@ -5,89 +5,23 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.7284, 23.936245, 456.43982],
-          "InteractionType": "AcceptQuest",
-          "$": "auto: issuer 1006273 (Gegeruju)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006320,
-          "Position": [466.19223, 11.9579115, 156.63432],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1006320 (pitiless poacher)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 2002066,
-          "Position": [458.183, 12.3571, 163.043],
-          "InteractionType": "UseItem",
-          "ItemId": 2000661,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}],
-          "$": "auto: todo location -> 2002066 (destination); use item ITEM0=2000661 on it"
-        },
-        {
-          "DataId": 2002065,
-          "Position": [458.549, 12.6106, 190.478],
-          "InteractionType": "UseItem",
-          "ItemId": 2000661,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo location -> 2002065 (destination); use item ITEM0=2000661 on it"
-        },
-        {
-          "DataId": 2002064,
-          "Position": [458.457, 12.8984, 216.846],
-          "InteractionType": "UseItem",
-          "ItemId": 2000661,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo location -> 2002064 (destination); use item ITEM0=2000661 on it"
-        },
-        {
-          "DataId": 2002677,
-          "Position": [446.421, 13.9017, 239.545],
-          "InteractionType": "UseItem",
-          "ItemId": 2000661,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}],
-          "$": "auto: todo location -> 2002677 (destination); use item ITEM0=2000661 on it"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006320,
-          "Position": [466.19223, 11.9579115, 156.63432],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1006320 (pitiless poacher)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "DataId": 1006273,
-          "Position": [619.7284, 23.936245, 456.43982],
-          "InteractionType": "CompleteQuest",
-          "$": "auto: todo turn-in -> 1006273 (Gegeruju)"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

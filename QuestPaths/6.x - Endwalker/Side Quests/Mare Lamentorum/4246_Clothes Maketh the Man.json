@@ -12,45 +12,22 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041801,
-          "Position": [192.367, -49.6071, -399.789],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1041801,
-          "Position": [192.367, -49.6071, -399.789],
-          "InteractionType": "Emote",
-          "Emote": "pose",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKZE007_04246_Q1_000_000",
-              "Answer": "TEXT_AKTKZE007_04246_A1_000_001"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKZE007_04246_Q1_000_000",
+          "Answer": "TEXT_AKTKZE007_04246_A1_000_001"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041801,
-          "Position": [192.367, -49.6071, -399.789],
-          "InteractionType": "Emote",
-          "Emote": "battlestance"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

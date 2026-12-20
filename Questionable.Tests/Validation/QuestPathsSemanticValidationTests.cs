@@ -2,7 +2,6 @@
 // Initial version reviewed and owned by @alydevs
 
 using System.Globalization;
-using System.Text.Json;
 using Questionable.Domain;
 using Questionable.Model.Questing;
 using Questionable.Tests.TestData;
@@ -28,16 +27,8 @@ public sealed class QuestPathsSemanticValidationTests
                 $"Could not derive ElementId from '{embedded.ManifestName}'. " +
                 "Expected the filename to start with '<id>_' (see QuestRegistry.ExtractQuestIdFromName).");
 
-        QuestRoot root;
-        using (var stream = embedded.OpenStream())
-        {
-            root = JsonSerializer.Deserialize<QuestRoot>(stream)
-                   ?? throw new Xunit.Sdk.XunitException(
-                       $"'{embedded.ManifestName}' deserialized to a null QuestRoot.");
-        }
-
         Quest quest = QuestTestData.CreateQuest(questId,
-            [.. root.QuestSequence]);
+            [.. embedded.ReadFilled().QuestSequence]);
 
         List<ValidationIssue> errors = BuildValidators()
             .SelectMany(v => v.Validate(quest))

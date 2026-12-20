@@ -9,39 +9,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1012410,
-          "Position": [71.732666, 205.62819, 26.901611],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "DataId": 1014413,
-          "Position": [-42.008118, 205.79572, 3.4332886],
-          "InteractionType": "Say",
-          "$": "0 0 0 0 0 0 -> 1 0 0 0 0 64",
-          "ChatMessage": {
-            "Key": "TEXT_HEAVNA607_01656_SAYTODO_000"
-          },
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1012413,
-          "Position": [-69.230286, 205.88773, -68.61987],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_HEAVNA607_01656_SAYTODO_000"
-          },
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -12,39 +12,15 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041823,
-          "Position": [-86.8696, 76.9186, -31.7235],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012600,
-          "Position": [-89.8168, 76.3823, -31.5481],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_AKTKZE013_04252_SAYTODO_000_020"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041825,
-          "Position": [-132.40259, 60.491486, -93.70575],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

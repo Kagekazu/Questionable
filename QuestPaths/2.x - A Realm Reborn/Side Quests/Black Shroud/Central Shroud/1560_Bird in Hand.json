@@ -45,69 +45,27 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000471,
-          "Position": [-60.471558, 0.19999865, 6.301941],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000473,
-          "Position": [-44.14441, 0.74388826, -32.88324],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000471,
-          "Position": [-60.471558, 0.19999865, 6.301941],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000470,
-          "Position": [-59.006653, -0.010835781, 26.41333],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1009569,
-          "Position": [-56.10742, -0.020424694, 28.54956],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1000470,
-          "Position": [-59.006653, -0.010835781, 26.41333],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

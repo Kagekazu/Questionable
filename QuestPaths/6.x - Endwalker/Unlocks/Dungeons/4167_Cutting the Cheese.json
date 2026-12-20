@@ -8,15 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041862,
-          "Position": [-484.5197, 139.84578, 69.38269],
-          "InteractionType": "Interact",
-          "$": "TP to Bestways instead of Sinus so that ground pathing can still work"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -33,15 +25,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 1041862,
-          "Position": [-484.5197, 139.84578, 69.38269],
-          "InteractionType": "CompleteQuest",
-          "$": "TP to Bestways instead of Sinus so that ground pathing can still work"
-        }
-      ]
+      "Steps": []
     }
   ]
 }
