@@ -11,3 +11,4 @@
 - Bug fix: The window now has a Start button when your level is too low for the next story quest and Questionable can level you up in dungeons. -Kage
 - Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
 - Bug fix: When you're on a crafter or gatherer, story quests now go by your combat job's level. Questionable no longer says your level is too low when your combat job is high enough, and it switches to your combat job before leveling up in dungeons. -Kage
+- Bug fix: Questionable no longer skips a crafter or gatherer quest after you hand over the items it asked for, when only reporting back is left. -Kage

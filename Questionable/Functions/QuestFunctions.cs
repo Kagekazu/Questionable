@@ -460,7 +460,9 @@ internal sealed class QuestFunctions
         sequence == 255 && catalog.TryGetQuest(new QuestId(questId), out Quest? quest) &&
         quest.FindSequence(255)?.Steps is { Count: > 0 } steps &&
         steps.All(x => x.InteractionType == EInteractionType.CompleteQuest) &&
-        state.CollectGoals(questId).Any(x => x.Count >= 2 && state.ItemCount(x.ItemId) < x.Count);
+        state.CollectGoals(questId).Any(x => x.Count >= 2 && state.ItemCount(x.ItemId) < x.Count &&
+            // Items the path gets itself can be handed in before the last stage (1114).
+            !quest.AllSteps().Any(y => y.Step.ItemId == x.ItemId || y.Step.ItemsToGather.Any(z => z.ItemId == x.ItemId)));
 
     public bool OnlyTurnInLeft(Quest quest, byte sequence) =>
         quest.Root.Disabled && sequence == 255 && IsQuestAccepted(quest.Id) && IsReadyToCompleteQuest(quest);
