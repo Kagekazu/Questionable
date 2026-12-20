@@ -44,15 +44,6 @@
           "NpcWaitDistance": 6
         },
         {
-          "Position": [194.26257, 47.196045, 45.853394],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17654
-          ]
-        },
-        {
           "DataId": 2014276,
           "Position": [194.26257, 47.196045, 45.853394],
           "InteractionType": "Interact"

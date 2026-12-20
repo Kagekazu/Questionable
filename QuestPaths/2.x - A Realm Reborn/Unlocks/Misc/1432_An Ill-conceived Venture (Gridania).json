@@ -16,14 +16,6 @@
           "Aetheryte": "East Shroud - Hawthorne Hut"
         },
         {
-          "Position": [-53.214554, -8.980761, 297.15152],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            12
-          ]
-        },
-        {
           "DataId": 1008951,
           "Position": [-51.651794, -8.992504, 296.9253],
           "InteractionType": "Interact"

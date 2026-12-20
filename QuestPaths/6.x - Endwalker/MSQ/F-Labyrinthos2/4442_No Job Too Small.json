@@ -13,30 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "DataId": 1037271,
-          "Position": [84.64172, -31.530367, 31.021484],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
-          "$.1": "QuestVariables if done first: 1 0 0 0 0 64"
-        },
-        {
-          "DataId": 1037253,
-          "Position": [34.74475, -28.549177, 45.548096],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
-          "$.0": "[2]",
-          "$.1": "QuestVariables after: 2 0 0 0 0 192"
-        },
-        {
-          "DataId": 1037275,
-          "Position": [106.126465, -29.529999, -14.450317],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

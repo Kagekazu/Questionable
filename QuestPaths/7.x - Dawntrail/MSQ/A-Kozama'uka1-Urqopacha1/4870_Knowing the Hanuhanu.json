@@ -9,36 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "DataId": 1046753,
-          "Position": [-205.768, 6.277146, -439.3531],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_KINGMA111_04870_SAYTODO_000_046"
-          },
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1046699,
-          "Position": [-218.555, 6.4016876, -477.77527],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_KINGMA111_04870_SAYTODO_000_046"
-          },
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1046752,
-          "Position": [-218.18878, 9.558153, -545.0065],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_KINGMA111_04870_SAYTODO_000_046"
-          },
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

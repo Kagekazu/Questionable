@@ -27,10 +27,10 @@ public sealed class DailiesSafetyTests
 
     private Quest Load(ushort id, EAlliedSociety society, bool repeatable = false)
     {
-        string resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
-            .Single(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) &&
+        string? resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
+            .SingleOrDefault(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) &&
                 x.Contains($"/{id}_", StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal));
-        QuestRoot root = new EmbeddedQuest(resource).ReadFilled();
+        QuestRoot root = resource != null ? new EmbeddedQuest(resource).ReadFilled() : EmbeddedQuest.ReadListed(id);
         Quest quest = _catalog.Add(TestQuestInfo.Create(id).With(nameof(QuestInfo.AlliedSociety), society)
                 .With(nameof(QuestInfo.IsRepeatable), repeatable),
             [.. root.QuestSequence]);

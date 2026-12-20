@@ -56,6 +56,15 @@ public sealed class StageTargetsTests
         Assert.Equal([300u], target.ToStep().KillEnemyDataIds);
     }
 
+    [Fact]
+    public void AmbushOnTheWay_OnlyTalks()
+    {
+        StageTarget target = Assert.Single(Find([new(2, 0, Npc, 1), new(2, 255, 5_000_000, 10), new(2, 255, 300, 5)],
+            [new(2, Npc, 132, Here)], enemies: [300]));
+
+        Assert.Equal((EInteractionType.Interact, null), (target.Type, target.Spawn));
+    }
+
     [Theory]
     [InlineData(5_000_001u, 10, 300u, "AutoOnEnterArea")]
     [InlineData(300u, 5, 300u, "OverworldEnemies")]

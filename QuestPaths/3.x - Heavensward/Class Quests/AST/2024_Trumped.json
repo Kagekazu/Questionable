@@ -65,17 +65,6 @@
       "TerritoryId": 397,
       "Steps": [
         {
-          "Position": [614.313, 210.86438, -301.28937],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 4676,
-              "MinimumKillCount": 3
-            }
-          ]
-        },
-        {
           "DataId": 2006415,
           "Position": [614.313, 210.86438, -301.28937],
           "InteractionType": "Interact"

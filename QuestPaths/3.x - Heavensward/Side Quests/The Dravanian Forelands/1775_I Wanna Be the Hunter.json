@@ -13,44 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Top end of fallen tree/bridge to top",
-          "DataId": 2006129,
-          "Position": [841.0924, -5.2339478, 216.26611],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "$": "Under fallen tree/bridge to top",
-          "DataId": 2006456,
-          "Position": [832.4863, -7.370178, 222.70532],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        },
-        {
-          "$": "By tree, top level",
-          "DataId": 2006457,
-          "Position": [870.3898, -4.715088, 216.23547],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
-        },
-        {
-          "$": "By tree, low level",
-          "DataId": 2006127,
-          "Position": [871.88513, -20.615051, 193.59119],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "$": "By tree, under rocky outcropping",
-          "DataId": 2006128,
-          "Position": [872.6481, -16.434021, 216.7544],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

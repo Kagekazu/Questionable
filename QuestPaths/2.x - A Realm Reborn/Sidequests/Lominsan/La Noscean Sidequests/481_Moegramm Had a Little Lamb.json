@@ -13,33 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 1002600,
-          "Position": [477.668, 80.064, -97.7695],
-          "InteractionType": "UseItem",
-          "ItemId": 2000437,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo location -> 1002600 (shaggy sheep); use item ITEM0=2000437 on it"
-        },
-        {
-          "DataId": 1002614,
-          "Position": [495.87, 79.1454, -95.6482],
-          "InteractionType": "UseItem",
-          "ItemId": 2000437,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}],
-          "$": "auto: todo location -> 1002614 (shaggy sheep); use item ITEM0=2000437 on it"
-        },
-        {
-          "DataId": 1002611,
-          "Position": [491.478, 80.0334, -112.474],
-          "InteractionType": "UseItem",
-          "ItemId": 2000437,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo location -> 1002611 (shaggy sheep); use item ITEM0=2000437 on it"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

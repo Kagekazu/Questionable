@@ -25,16 +25,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 784,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -42,16 +33,8 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 960,
-      "$": "Currently only implemented with flying unlocked. Future devs, need interaction with portal for grounded.",
-      "Steps": [
-        {
-          "DataId": 1041896,
-          "Position": [200.48828, 567.50006, 242.78625],
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4601
-        }
-      ]
+      "NextQuestId": 4601,
+      "Steps": []
     }
   ]
 }

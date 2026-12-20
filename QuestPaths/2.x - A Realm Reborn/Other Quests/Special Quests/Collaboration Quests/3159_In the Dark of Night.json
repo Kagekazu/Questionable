@@ -9,52 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1006694,
-          "Position": [-115.346, -7.35198, 91.2336],
-          "TerritoryId": 132,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 2 }
-          ],
-          "$": "auto: todo location -> 1006694 (Roustebant)"
-        },
-        {
-          "DataId": 1000227,
-          "Position": [168.642, 15.671, -65.6771],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 8 }
-          ],
-          "$": "auto: todo location -> 1000227 (Hadrefort)"
-        },
-        {
-          "DataId": 1000257,
-          "Position": [150.164, 10.8529, -230.457],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            { "High": 4 }
-          ],
-          "$": "auto: todo location -> 1000257 (Mitainie)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

@@ -30,22 +30,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "DataId": 1001968,
-          "Position": [136.0647, 4.0099874, -67.85687],
-          "InteractionType": "Interact",
-          "$": "0 1  16 0  0 0 -> 17 1  0 0  0 64",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
-        },
-        {
-          "DataId": 1001966,
-          "Position": [126.7262, 4.01, -83.84839],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,

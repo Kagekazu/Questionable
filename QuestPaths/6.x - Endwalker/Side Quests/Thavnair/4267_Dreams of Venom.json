@@ -31,18 +31,6 @@
           "ItemId": 2003222
         },
         {
-          "Position": [535.337, 7.7033, -410.774],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 14108,
-              "RewardItemId": 2003224,
-              "RewardItemCount": 1
-            }
-          ]
-        },
-        {
           "DataId": 2012773,
           "Position": [535.267, 7.70393, -410.77],
           "InteractionType": "UseItem",

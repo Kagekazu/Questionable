@@ -5,15 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1010925,
-          "Position": [-1.4191895, 0.014982708, -0.07635498],
-          "TerritoryId": 395,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,
@@ -21,16 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 395,
-      "$": "Starting point after ARR skip",
-      "Steps": [
-        {
-          "DataId": 1012309,
-          "Position": [-163.89722, 304.1538, -333.05872],
-          "TerritoryId": 155,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3

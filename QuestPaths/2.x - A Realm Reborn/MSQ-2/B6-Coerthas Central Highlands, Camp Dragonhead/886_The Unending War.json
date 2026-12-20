@@ -34,15 +34,6 @@
           "InteractionType": "EquipRecommended"
         },
         {
-          "Position": [48.65701, 234.78163, 348.13953],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            724,
-            725
-          ]
-        },
-        {
           "DataId": 1006731,
           "Position": [52.231567, 235.30933, 347.85986],
           "InteractionType": "Interact"

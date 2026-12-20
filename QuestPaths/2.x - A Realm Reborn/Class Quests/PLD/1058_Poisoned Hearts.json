@@ -73,15 +73,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
-          "Position": [116.208305, 11.091853, -475.35126],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            1923,
-            1924
-          ]
-        },
-        {
           "DataId": 2002350,
           "Position": [115.983765, 11.184814, -482.7802],
           "InteractionType": "Interact"

@@ -47,82 +47,11 @@
           }
         },
         {
-          "Position": [-496.3975, 7.8566074, 71.93724],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 47,
-              "IgnoreQuestMarker": true,
-              "MinimumKillCount": 1
-            }
-          ]
-        },
-        {
-          "Position": [-393.63492, -0.28167063, 72.2678],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2483,
-              "IgnoreQuestMarker": true,
-              "MinimumKillCount": 3
-            }
-          ]
-        },
-        {
-          "Position": [-359.14633, 4.4168873, 63.1877],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2484,
-              "IgnoreQuestMarker": true,
-              "MinimumKillCount": 1
-            }
-          ]
-        },
-        {
-          "Position": [-324.51694, 8.511529, 69.76721],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2485,
-              "IgnoreQuestMarker": true,
-              "MinimumKillCount": 2
-            }
-          ]
-        },
-        {
           "DataId": 2482,
           "Position": [-238.72742, 7.8999486, 64.43884],
           "Mount": false,
           "InteractionType": "WaitForNpcAtPosition",
           "NpcWaitDistance": 5
-        },
-        {
-          "Position": [-242.57193, 11.837363, 19.533478],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2487,
-              "IgnoreQuestMarker": true,
-              "MinimumKillCount": 2
-            },
-            {
-              "DataId": 2488,
-              "IgnoreQuestMarker": true,
-              "MinimumKillCount": 1
-            }
-          ],
-          "CombatDelaySecondsAtStart": 3
         },
         {
           "DataId": 2482,

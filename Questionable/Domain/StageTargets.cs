@@ -83,7 +83,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     {
         Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
         Marker[] stageMarkers = [.. markers.Where(x => x.Stage == stage).Distinct()];
-        IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) ? enemiesOf() : [];
+        IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) && !IsAmbush(here) ? enemiesOf() : [];
         Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
         Listener[] objects = [.. wanted.Where(x => enemies.Count == 0 || !IsEnemy(x.Id))];
         if (wanted.Length > 0 && objects.All(x => x.Id >= FirstTrigger))
@@ -111,6 +111,12 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return [];
         return targets;
     }
+
+    // Enemies that jump out on the way to the stage's target aren't part of it; the interaction fights them off (939).
+    private static bool IsAmbush(Listener[] here) =>
+        here.Any(x => x.Id >= FirstTrigger) &&
+        here.Where(x => IsEnemy(x.Id) || x.Id >= FirstTrigger).All(x => x.Todo == Bystander) &&
+        here.Any(x => x is { Todo: not Bystander, Id: >= FirstNpc and < FirstLevel });
 
     private static bool IsEnemy(uint id) => id is < FirstNpc or (>= FirstLevel and < FirstTrigger);
 

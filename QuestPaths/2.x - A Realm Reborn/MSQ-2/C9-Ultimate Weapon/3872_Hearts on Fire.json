@@ -30,30 +30,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 147,
-      "Steps": [
-        {
-          "DataId": 1006648,
-          "Position": [-76.12726, 49.98848, -59.494934],
-          "InteractionType": "Emote",
-          "Emote": "psych",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1006650,
-          "Position": [-85.19116, 48, -34.40918],
-          "InteractionType": "Emote",
-          "Emote": "psych",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1006649,
-          "Position": [-34.53119, 46.999996, 32.73047],
-          "InteractionType": "Emote",
-          "Emote": "psych",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -12,17 +12,6 @@
       "TerritoryId": 138,
       "Steps": [
         {
-          "Position": [-109.63611, -31.296265, -93.85828],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2839,
-              "NameId": 2721
-            }
-          ]
-        },
-        {
           "DataId": 2003898,
           "Position": [-109.63611, -31.296265, -93.85828],
           "InteractionType": "Interact",
@@ -32,34 +21,12 @@
           ]
         },
         {
-          "Position": [-119.34088, -32.578064, -115.09888],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2839,
-              "NameId": 2721
-            }
-          ]
-        },
-        {
           "DataId": 2003897,
           "Position": [-119.34088, -32.578064, -115.09888],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
             {"High": 8}
-          ]
-        },
-        {
-          "Position": [-91.50836, -29.526245, -146.44086],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 2839,
-              "NameId": 2721
-            }
           ]
         },
         {

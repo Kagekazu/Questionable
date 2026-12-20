@@ -9,41 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 399,
-      "Steps": [
-        {
-          "DataId": 2006082,
-          "Position": [-437.388, 137.102, 604.897],
-          "InteractionType": "Combat",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            4016
-          ]
-        },
-        {
-          "DataId": 2006081,
-          "Position": [-327.22, 137.13, 664.799],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            4016
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo area 67y from lua EOBJECT0 -> 2006081 (destination); spawns enemies 4016"
-        },
-        {
-          "DataId": 2006083,
-          "Position": [-363.29, 137.13, 555.723],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            4016
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}],
-          "$": "auto: todo area 70y from lua EOBJECT2 -> 2006083 (destination); spawns enemies 4016"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

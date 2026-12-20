@@ -17,30 +17,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 135,
-      "Steps": [
-        {
-          "DataId": 2010149,
-          "Position": [345.3573, 58.457275, -63.523376],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2010150,
-          "Position": [369.43604, 64.59143, -88.85327],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2010151,
-          "Position": [360.95215, 69.90149, -119.06616],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

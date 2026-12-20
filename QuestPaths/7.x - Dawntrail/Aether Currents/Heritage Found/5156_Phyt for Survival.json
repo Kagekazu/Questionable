@@ -47,19 +47,6 @@
           "NpcWaitDistance": 5
         },
         {
-          "Position": [-529.6522, 41.341557, -311.63504],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 17679,
-              "MinimumKillCount": 1,
-              "IgnoreQuestMarker": true
-            }
-          ],
-          "CombatDelaySecondsAtStart": 2
-        },
-        {
           "DataId": 17678,
           "Position": [-549.0783, 38.5679, -342.1571],
           "InteractionType": "WaitForNpcAtPosition",

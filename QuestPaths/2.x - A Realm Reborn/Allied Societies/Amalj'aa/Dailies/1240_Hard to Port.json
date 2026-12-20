@@ -66,12 +66,6 @@
           "RequiredQuestVariables": [null, null, [{"Low": 3}, {"Low": 5}], null, null, null]
         },
         {
-          "Position": [135.42383, 8.102478, 178.36267],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [2456]
-        },
-        {
           "DataId": 2003056,
           "Position": [135.42383, 8.102478, 178.36267],
           "InteractionType": "Interact"

@@ -62,7 +62,7 @@ internal static class SummoningBell
         if (Bells.FirstOrDefault(x => x.TerritoryId == preference) is { } bell)
         {
             bellIds = [bell.DataId];
-            return new Travel.Task(bell.TerritoryId, bell.Position, bell.DataId);
+            return new Travel.Task(bell.TerritoryId, bell.Position, bell.DataId, AtPosition: true);
         }
 
         bellIds = CityBellIds;

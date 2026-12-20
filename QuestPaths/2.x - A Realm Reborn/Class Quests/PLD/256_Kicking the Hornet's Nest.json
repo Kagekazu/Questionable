@@ -10,37 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "DataId": 1003990,
-          "Position": [77.25635, 4.0999947, -138.62823],
-          "InteractionType": "Emote",
-          "Emote": "me",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1003984,
-          "Position": [45.029297, 3.9999998, -128.16058],
-          "InteractionType": "Emote",
-          "Emote": "me",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1003992,
-          "Position": [12.191956, 4.0999947, -155.53528],
-          "InteractionType": "Emote",
-          "Emote": "me",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1003994,
-          "Position": [15.976135, 7.9999995, -124.071106],
-          "InteractionType": "Emote",
-          "Emote": "me",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

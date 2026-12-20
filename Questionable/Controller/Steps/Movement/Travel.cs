@@ -54,7 +54,7 @@ internal static class Travel
             : 0;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false) : ITask
+        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false, bool AtPosition = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -158,7 +158,7 @@ internal static class Travel
 
         internal string Call => mappingTheRealm.LastCall;
 
-        private bool UseId => Task.DataId != null && !_byPosition;
+        private bool UseId => Task.DataId != null && !_byPosition && !(Task.AtPosition && Task.Position != null);
 
         private bool OnQuestMount => gameFunctions.IsQuestMount(GameFunctions.GetMountId());
 

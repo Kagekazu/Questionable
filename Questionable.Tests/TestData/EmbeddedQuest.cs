@@ -1,7 +1,9 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @alydevs
 
+using System.Globalization;
 using System.Text.Json;
+using Questionable.Data;
 using Questionable.Domain;
 using Questionable.Model.Questing;
 
@@ -30,7 +32,24 @@ public sealed class EmbeddedQuest
         using Stream stream = OpenStream();
         QuestRoot root = JsonSerializer.Deserialize<QuestRoot>(stream)
                          ?? throw new InvalidDataException($"'{ManifestName}' deserialized to a null quest");
-        if (!Facts.Value.Quests.TryGetValue(ShortName.Split('_', 2)[0], out Quest quest))
+        return Fill(root, ShortName.Split('_', 2)[0]);
+    }
+
+    // A quest on the checked list has no file; its stages are the ones the game data fills.
+    internal static QuestRoot ReadListed(ushort id)
+    {
+        using Stream stream = typeof(EmbeddedQuest).Assembly.GetManifestResourceStream(CheckedQuests.FileName)!;
+        CheckedQuests listed = CheckedQuests.Read(stream);
+        string key = id.ToString(CultureInfo.InvariantCulture);
+        if (!listed.Quests.ContainsKey(id) || !Facts.Value.Quests.TryGetValue(key, out Quest quest))
+            throw new InvalidDataException($"Quest {id} has no file and isn't on the checked list");
+
+        return Fill(listed.CreateRoot(id, [.. quest.Filled.Select(x => x.Seq).Append((byte)0).Append((byte)255).Distinct().Order()]), key);
+    }
+
+    private static QuestRoot Fill(QuestRoot root, string id)
+    {
+        if (!Facts.Value.Quests.TryGetValue(id, out Quest quest))
             return root;
 
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)

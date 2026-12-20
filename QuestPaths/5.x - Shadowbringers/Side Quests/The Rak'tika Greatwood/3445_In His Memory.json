@@ -23,16 +23,6 @@
       "TerritoryId": 817,
       "Steps": [
         {
-          "Position": [-444.81573, 2.4261475, 530.2357],
-          "Mount": false,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            11114,
-            11115
-          ]
-        },
-        {
           "DataId": 2009794,
           "Position": [-444.81573, 2.4261475, 530.2357],
           "InteractionType": "WaitForNpcAtPosition",

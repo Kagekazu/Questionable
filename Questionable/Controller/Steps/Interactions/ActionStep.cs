@@ -227,7 +227,7 @@ internal static class ActionStep
 
         public IEnumerable<ITask> CreateExtraTasks() => MoveCloser(
             new Travel.Task(clientState.TerritoryType, gameFunctions.FindObjectByDataId(Task.DataId!.Value)?.Position,
-                Task.DataId, _stopDistance),
+                Task.DataId, _stopDistance, AtPosition: true),
             Task with { MovedCloser = true });
 
         internal static bool RetriesCloser(uint? dataId, bool movedCloser) => dataId != null && !movedCloser;

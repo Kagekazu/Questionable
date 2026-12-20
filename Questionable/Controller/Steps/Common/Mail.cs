@@ -71,7 +71,7 @@ internal static class Mail
 
             HashSet<uint> moogleIds = MoogleIds(dataManager);
             if (objectTable.FirstOrDefault(x => moogleIds.Contains(x.BaseId)) is { } nearby)
-                return [new Travel.Task(clientState.TerritoryType, nearby.Position, nearby.BaseId), new Take(nearby.BaseId)];
+                return [new Travel.Task(clientState.TerritoryType, nearby.Position, nearby.BaseId, AtPosition: true), new Take(nearby.BaseId)];
 
             Moogle moogle = CityMoogles.FirstOrDefault(x => x.TerritoryId == clientState.TerritoryType) ??
                             CityMoogles[gameState.GrandCompany switch { 2 => 1, 3 => 2, _ => 0 }];
