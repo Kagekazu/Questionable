@@ -24,14 +24,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1119,
-      "Steps": [
-        {
-          "DataId": 1044270,
-          "Position": [-247.21143, -173, 131.88367],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

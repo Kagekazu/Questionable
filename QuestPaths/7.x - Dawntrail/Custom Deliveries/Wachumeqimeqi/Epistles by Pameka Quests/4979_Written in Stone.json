@@ -47,15 +47,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047127,
-          "Position": [526.232, 111.135, 730.117],
-          "InteractionType": "Interact",
-          "$": "auto: lua ACTOR5 -> 1047127 (Yok Huy stonemason)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,

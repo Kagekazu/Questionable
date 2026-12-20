@@ -22,23 +22,15 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1360,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1058752,
-          "Position": [-13.6017, 0.332853, -28.1275],
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Prompt": "TEXT_SUBGSC801_05466_YESNOCHECK_000_029",
-              "Type": "YesNo",
-              "Yes": true,
-              "PromptIsRegularExpression": true
-            }
-          ],
-          "$": "auto: todo turn-in -> 1058752 (magitype master)"
+          "Prompt": "TEXT_SUBGSC801_05466_YESNOCHECK_000_029",
+          "Type": "YesNo",
+          "Yes": true,
+          "PromptIsRegularExpression": true
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

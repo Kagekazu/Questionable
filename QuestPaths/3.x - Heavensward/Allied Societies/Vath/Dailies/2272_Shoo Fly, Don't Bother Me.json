@@ -14,15 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006924,
-          "Position": [-190.26477, -104.73892, 512.932],
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

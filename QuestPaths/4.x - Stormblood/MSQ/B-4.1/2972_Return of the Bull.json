@@ -17,31 +17,17 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 737,
-      "Steps": [
-        {
-          "DataId": 1024066,
-          "Position": [245.07507, 122, -349.0807],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 4
     },
     {
       "Sequence": 5,
-      "TerritoryId": 737,
-      "Steps": [
-        {
-          "DataId": 1024206,
-          "Position": [251.69751, 122, -345.5406],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,

@@ -22,15 +22,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 1369,
-      "Steps": [
-        {
-          "DataId": 1058690,
-          "Position": [-54.8562, 44.3783, -86.2288],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1058690 (Bea)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

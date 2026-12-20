@@ -56,6 +56,17 @@ public sealed class StageTargetsTests
         Assert.Equal([300u], target.ToStep().KillEnemyDataIds);
     }
 
+    [Theory]
+    [InlineData(5, 5)]
+    [InlineData(0, 8)]
+    public void ScriptTarget_KeepsHowItIsUsed(byte listed, byte expected)
+    {
+        Listener[] listeners = [new(1, 0, Other, 1), new(2, 255, Npc, listed), new(2, 255, 300, 5)];
+        Listener[] result = ScriptListeners(2, Npc, listed == 0 ? listeners[..1] : listeners, new Use(2, Npc, EUse.Item) { ItemId = 7 });
+
+        Assert.Equal([new(1, 0, Other, 1), new(2, 0, Npc, expected)], result);
+    }
+
     [Fact]
     public void AmbushOnTheWay_OnlyTalks()
     {

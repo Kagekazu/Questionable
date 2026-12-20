@@ -16,35 +16,28 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 918,
-      "Steps": [
+      "SinglePlayerDutyOptions": {"Enabled": true},
+      "DialogueChoices": [
         {
-          "DataId": 2011085,
-          "Position": [1.822433, -200.0001, -448.3325],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {"Enabled": true},
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 209,
-              "Answer": 211
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 209,
-              "Answer": 216
-            },
-            {
-              "Type": "List",
-              "ExcelSheet": "ContentTalk",
-              "Prompt": 241,
-              "Answer": 222
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 209,
+          "Answer": 211
+        },
+        {
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 209,
+          "Answer": 216
+        },
+        {
+          "Type": "List",
+          "ExcelSheet": "ContentTalk",
+          "Prompt": 241,
+          "Answer": 222
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 255,

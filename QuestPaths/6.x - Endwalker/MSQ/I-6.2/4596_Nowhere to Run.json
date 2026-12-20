@@ -58,21 +58,14 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1077,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1043832,
-          "Position": [104.234375, -0.50953794, -22.62915],
-          "InteractionType": "Interact",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKMI105_04596_Q1_000_000",
-              "Answer": "TEXT_AKTKMI105_04596_A1_000_002"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKMI105_04596_Q1_000_000",
+          "Answer": "TEXT_AKTKMI105_04596_A1_000_002"
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 6,

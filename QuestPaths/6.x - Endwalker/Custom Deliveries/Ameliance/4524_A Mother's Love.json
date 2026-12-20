@@ -24,15 +24,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "$": "Optional TODO - add a step to re-accompany NPC if separated? [i.e. this can happen if a DC happens]",
-          "DataId": 1042426,
-          "Position": [-297.29156, 21.648558, -152.05621],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

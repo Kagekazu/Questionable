@@ -16,6 +16,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint DutyCleared = 5_010_000;
     private const int MaxFlags = 8;
 
+    private readonly Dictionary<ushort, QuestScriptAnalysis> _scripts = [];
+
     internal readonly record struct Listener(byte Stage, byte Todo, uint Id, byte Use);
 
     internal readonly record struct Marker(byte Stage, uint Id, uint TerritoryId, Vector3 Position);
@@ -59,15 +61,50 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
             return DutyOf(quest) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty }] : [];
 
-        return Read(stage, quest.TargetEnd.RowId,
-            [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))],
-            [
-                .. quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
-                    .Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)),
-            ],
-            id => [.. gameData.LevelsForObject(id).Take(2).Select(x => ToMarker(stage, x))],
-            id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id),
+        Listener[] listeners = [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))];
+        Marker[] markers =
+        [
+            .. quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
+                .Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)),
+        ];
+        Func<uint, IReadOnlyList<Marker>> placements = id => [.. gameData.LevelsForObject(id).Take(2).Select(x => ToMarker(stage, x))];
+        Func<uint, Use> useOf = id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
+        IReadOnlyList<StageTarget> found = Read(stage, quest.TargetEnd.RowId, listeners, markers, placements, useOf,
             () => uses.Enemies(questId, stage));
+
+        // For some stages the sheet lists no target, but the quest's script names one.
+        return found.Count > 0 || ScriptTarget(questId, quest, stage) is not { } target
+            ? found
+            : Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, () => []);
+    }
+
+    private uint? ScriptTarget(ushort questId, ExcelQuest quest, byte stage)
+    {
+        QuestSymbols symbols = QuestSymbols.From(quest);
+        if (!_scripts.TryGetValue(questId, out QuestScriptAnalysis? script))
+        {
+            _scripts[questId] = script = gameData.LoadScript(quest, out _) is { } lua
+                ? QuestScriptAnalysis.Analyze(lua, symbols)
+                : QuestScriptAnalysis.Empty();
+        }
+
+        return script.Hints.GetValueOrDefault(stage) is { } hint
+            ? QuestUses.Only(hint.TargetSymbols.Select(symbols.DataId).OfType<uint>().Where(x => x is >= FirstNpc and < FirstLevel))
+            : null;
+    }
+
+    internal static Listener[] ScriptListeners(byte stage, uint target, IReadOnlyList<Listener> listeners, Use use)
+    {
+        Listener[] own = [.. listeners.Where(x => x.Stage == stage && x.Id == target).Select(x => x with { Todo = 0 })];
+        byte code = use.Kind switch
+        {
+            EUse.Item => 8,
+            EUse.Emote => 2,
+            EUse.Action => 18,
+            EUse.Say => 23,
+            _ => 1,
+        };
+        return [.. listeners.Where(x => x.Stage != stage), .. own.Length > 0 ? own : [new Listener(stage, 0, target, code)]];
     }
 
     private uint? DutyOf(ExcelQuest quest) =>
