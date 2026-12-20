@@ -2,9 +2,7 @@ namespace Questionable;
 
 internal sealed class PluginLifetime : IAsyncDisposable
 {
-#pragma warning disable CA2213 // Dispose can run more than once, so this is kept.
     private readonly SemaphoreSlim _gate = new(1, 1);
-#pragma warning restore CA2213
     private IAsyncDisposable? _services;
     private Func<ValueTask>? _stopEventSources;
     private Action? _releaseGlobals;

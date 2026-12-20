@@ -24,6 +24,7 @@ internal sealed class CombatController : IDisposable
     private const float MaxTargetRange = 55f;
     private const float MaxNameplateRange = 50f;
     private static readonly TimeSpan NoTargetGrace = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan AmbushWait = TimeSpan.FromSeconds(15);
     private readonly ChatFunctions _chatFunctions;
     private readonly IClientState _clientState;
 
@@ -146,6 +147,7 @@ internal sealed class CombatController : IDisposable
             {
                 Module = combatModule,
                 Data = combatData,
+                StartedAt = DateTime.Now,
                 LastDistanceCheck = DateTime.Now
             };
             _wasInCombat =
@@ -275,8 +277,18 @@ internal sealed class CombatController : IDisposable
         if (_wasInCombat)
             return EStatus.Complete;
 
+        if (AmbushIsOver(_currentFight.Data.SpawnType, _targetManager.Target != null, DateTime.Now - _currentFight.StartedAt))
+        {
+            _logger.LogInformation("Nothing attacked here, so the ambush was already fought on the way");
+            return EStatus.Complete;
+        }
+
         return EStatus.InCombat;
     }
+
+    // An ambush that starts while still riding in is fought as an interruption and never comes back (939).
+    internal static bool AmbushIsOver(EEnemySpawnType spawnType, bool hasTarget, TimeSpan waited) =>
+        spawnType == EEnemySpawnType.AutoOnEnterArea && !hasTarget && waited >= AmbushWait;
 
     // A fight that never picks a target leaves no trace otherwise (5220).
     private void LogNoTarget()
@@ -663,6 +675,7 @@ internal sealed class CombatController : IDisposable
     {
         public required ICombatModule Module { get; init; }
         public required CombatData Data { get; init; }
+        public required DateTime StartedAt { get; init; }
         public required DateTime LastDistanceCheck { get; set; }
         public ulong? LastTargetId { get; set; }
         public HashSet<ulong> CountedKills { get; } = [];

@@ -25,7 +25,7 @@ internal static class MoveTo
                 return [new Travel.Task(nextZone, null, null)];
 
             if (step.Position != null)
-                return CreateMoveTasks(step, step.Position.Value, Travel.Escorts(sequence));
+                return CreateMoveTasks(step, step.Position.Value, Travel.Escorts(sequence), Travel.StopRange(sequence, step));
             if (step is
                 {
                     InteractionType: EInteractionType.AttuneAetheryte
@@ -49,7 +49,7 @@ internal static class MoveTo
             return tasks;
         }
 
-        private IEnumerable<ITask> CreateMoveTasks(QuestStep step, Vector3 destination, bool escort = false)
+        private IEnumerable<ITask> CreateMoveTasks(QuestStep step, Vector3 destination, bool escort = false, float range = 0)
         {
             if (step.InteractionType == EInteractionType.Jump && step.JumpDestination != null &&
                 (objectTable[0]!.Position - step.JumpDestination.Position).Length() <=
@@ -60,7 +60,7 @@ internal static class MoveTo
             }
 
             yield return Travel.CanTravel(step)
-                ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), Travel.StopRange(step),
+                ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), range,
                     Travel.Follows(step) || escort && step.Mount == false,
                     step is { InteractionType: EInteractionType.WalkTo, Mount: false } ? step.DataId : null, OnFoot: Travel.OnFoot(step),
                     StopWithin: Travel.HoldBack(step), Redo: Travel.RedoAfterFight(step))

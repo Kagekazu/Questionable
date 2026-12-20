@@ -31,7 +31,13 @@ internal static class Travel
     };
 
     // MappingTheRealm otherwise stops at interaction range (2001481).
-    internal static float StopRange(QuestStep step) => step.InteractionType == EInteractionType.Action ? step.StopDistance ?? 3f : 0;
+    internal static float StopRange(QuestSequence sequence, QuestStep step) => step switch
+    {
+        { InteractionType: EInteractionType.Action, DataId: not null } => step.StopDistance ?? 3f,
+        // Nobody can stand in the middle of an object, so an exact route to it never ends (939).
+        { EnemySpawnType: EEnemySpawnType.AutoOnEnterArea } when sequence.Steps.Any(x => x.DataId != null && x.Position == step.Position) => 2f,
+        _ => 0,
+    };
 
     // A fight can end out of reach, and attuning doesn't move closer on its own (4875).
     internal static bool RedoAfterFight(QuestStep step) => step.InteractionType is EInteractionType.AttuneAetherCurrent
@@ -258,6 +264,8 @@ internal static class Travel
             // With a position MappingTheRealm only looks for the id on the way.
             _route = _escort
                 ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)
+                : Task is { DataId: null, Range: > 0, Position: { } spot }
+                ? mappingTheRealm.TravelNear(Task.TerritoryId, spot, Task.Range, withHeight: true, options, questMount)
                 : mappingTheRealm.Travel(Task.TerritoryId, UseId ? null : Task.Position, Task.DataId, Task.Range, options, questMount);
         }
 

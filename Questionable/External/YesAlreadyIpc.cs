@@ -1,5 +1,4 @@
-﻿#pragma warning disable CS0649, CS8618 // EzIPC.Init fills these; an "= null!" would run after it and wipe them.
-namespace Questionable.External;
+﻿namespace Questionable.External;
 
 [RegisterSingleton]
 internal sealed class YesAlreadyIpc : Ipc, IDisposable

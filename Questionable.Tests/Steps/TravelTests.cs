@@ -137,7 +137,19 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Action, 20f, 20f)]
     [InlineData(EInteractionType.Interact, 20f, 0f)]
     public void StopRange_ShootsFromTheStepsDistance(EInteractionType type, float? distance, float expected) =>
-        Assert.Equal(expected, Travel.StopRange(new QuestStep { InteractionType = type, StopDistance = distance }));
+        Assert.Equal(expected, Travel.StopRange(new QuestSequence(), new QuestStep { InteractionType = type, DataId = 1, StopDistance = distance }));
+
+    [Theory]
+    [InlineData(5, EEnemySpawnType.AutoOnEnterArea, 2)]
+    [InlineData(6, EEnemySpawnType.AutoOnEnterArea, 0)]
+    [InlineData(5, EEnemySpawnType.OverworldEnemies, 0)]
+    public void StopRange_AmbushOnAnObject(float objectX, EEnemySpawnType spawn, float expected)
+    {
+        QuestStep ambush = new(EInteractionType.Combat, dataId: null, new(5, 0, 0), 155) { EnemySpawnType = spawn };
+        QuestSequence sequence = new() { Steps = [ambush, new QuestStep(EInteractionType.Interact, 2002170, new(objectX, 0, 0), 155)] };
+
+        Assert.Equal(expected, Travel.StopRange(sequence, ambush));
+    }
 
     [Theory]
     [InlineData(true, false, true)]

@@ -24,14 +24,12 @@ internal sealed class Configuration : IPluginConfiguration
     public const int PluginSetupVersion = 6;
     public const int PluginConfigVersion = 2;
     public int PluginSetupCompleteVersion { get; set; }
-#pragma warning disable IDE1006 // Configuration members are never renamed (AGENTS.md naming rules).
     [JsonProperty(nameof(General))] private GeneralConfiguration _general { get; } = new();
     [JsonProperty(nameof(Stop))] private StopConfiguration _stop { get; } = new();
     [JsonProperty(nameof(Duties))] private DutyConfiguration _duties { get; } = new();
     [JsonProperty(nameof(SinglePlayerDuties))] private SinglePlayerDutyConfiguration _singlePlayerDuties { get; } = new();
     [JsonProperty(nameof(Notifications))] private NotificationConfiguration _notifications { get; } = new();
     [JsonProperty(nameof(Advanced))] private AdvancedConfiguration _advanced { get; } = new();
-#pragma warning restore IDE1006
     public WindowConfig DebugWindowConfig { get; } = new();
     public WindowConfig ConfigWindowConfig { get; } = new();
     public WindowConfig JournalWindowConfig { get; } = new();
@@ -451,7 +449,7 @@ internal sealed class Configuration : IPluginConfiguration
 
     internal sealed class CharacterResult
     {
-        public Controller.CharacterRun.EResult Result { get; set; }
+        public CharacterRun.EResult Result { get; set; }
         public string Reason { get; set; } = string.Empty;
         public List<ushort> Quests { get; set; } = [];
     }

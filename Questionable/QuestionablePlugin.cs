@@ -27,11 +27,9 @@ public sealed class QuestionablePlugin(
 {
     private readonly PluginLifetime _lifetime = new();
     private readonly CancellationTokenSource _buildCancel = new();
-#pragma warning disable CA2213 // PluginLifetime disposes these.
     private DalamudInitializer? _initializer;
     private QuestController? _questController;
     private PathDataUpdater? _pathDataUpdater;
-#pragma warning restore CA2213
     private Configuration? _runtimeConfiguration;
     private bool _ecommonsInitialized;
     private readonly Stopwatch _loadClock = new();
@@ -85,9 +83,7 @@ public sealed class QuestionablePlugin(
         try
         {
             // Stop background work before its dependencies are disposed.
-#pragma warning disable CA1849 // Only cancel here; it is disposed once events have stopped.
             Interlocked.Exchange(ref _pathDataUpdater, null)?.Dispose();
-#pragma warning restore CA1849
         }
         finally
         {
@@ -111,9 +107,7 @@ public sealed class QuestionablePlugin(
                 {
                     // Dispatch can fail during shutdown; still detach the events.
                     initializer?.Dispose();
-#pragma warning disable CA2219 // PluginLifetime logs this and still cleans up.
                     throw;
-#pragma warning restore CA2219
                 }
             }
             else

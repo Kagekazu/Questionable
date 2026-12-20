@@ -14,15 +14,6 @@
         {
           "DataId": 2002170,
           "Position": [-488.6702, 150.1029, -318.71527],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            46
-          ]
-        },
-        {
-          "DataId": 2002170,
-          "Position": [-488.6702, 150.1029, -318.71527],
           "InteractionType": "Interact"
         }
       ]

@@ -76,11 +76,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
         return Track(start);
     }
 
-    public Task TravelNear(uint territoryId, Vector3 center, float radius, bool withHeight)
+    public Task TravelNear(uint territoryId, Vector3 center, float radius, bool withHeight, MovementOptions? options = null,
+        bool keepMount = false)
     {
         _logger.LogDebug("Asking MappingTheRealm for ground within {Radius} of {Center} in T{TerritoryId}", radius,
             center.ToString("G5", CultureInfo.InvariantCulture), territoryId);
-        MovementOptions? options = Options(null);
+        options = keepMount ? WithoutFlight(options, _configuration.Advanced.NeverFly) : Options(options);
         LastCall = "PathToArea";
         return Track(() => _pathToArea(territoryId, center, radius, withHeight, options));
     }
