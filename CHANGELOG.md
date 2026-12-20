@@ -1,30 +1,22 @@
+- Feature: New setting "Try quests without a path" on the Questing page, off by default. Questionable then also does about 600 quests nobody has made a path for, reading the steps from the game. They're untested, so stay at your keyboard; the journal marks them with a flask. -Kage
+- Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, each with a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
 - Change: Questionable now needs MappingTheRealm 1.2.3.4 or newer for all movement. vnavmesh is no longer needed. -Kage
+- Change: Questionable now takes most simple quest steps straight from the game instead of from a written path, so they can't go out of date: talking to NPCs, using quest items, emotes, actions, /say, many fights, duties and quest battles. -Kage
+- Change: Questionable now attunes aetherytes, aethernet shards and chocobo porters you don't have yet when you pass them, plus the aetheryte and porter nearest to the quest when you arrive in a new zone. With "Pick up aether currents" on, it picks those up on the way too. -Kage
+- Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
+- Change: When a quest asks you something Questionable has no set answer for, it now picks the first answer, or Yes, instead of waiting for you. -Kage
+- Change: When a quest can't be done on an allied society mount, Questionable gets off it and lets MappingTheRealm travel, instead of always teleporting. -Kage
+- Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
+- Change: The Plugins page now lists Wrath Combo as optional. It only shows as required if you pick it as your combat plugin on the Basics page. -Kage
+- Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
 - Removed: Questionable's own detours around travel problems, such as walking the last bit straight and trying a failed route again. When MappingTheRealm can't reach something, Questionable now stops and tells you why. -Kage
 - Removed: Rotation Solver Reborn. If you used it, your combat plugin is now Boss Mod; you can also pick Wrath Combo on the Basics page. -Kage
 - Removed: Boss Mod Reborn. Questionable no longer starts while it's loaded: turn it off and use Boss Mod. -Kage
-- Change: The Plugins page now lists Wrath Combo as optional. It only shows as required if you pick it as your combat plugin on the Basics page. -Kage
-- Change: When a quest can't be done on an allied society mount, Questionable gets off it and lets MappingTheRealm travel, instead of always teleporting. -Kage
+- Bug fix: Questionable now goes to NPCs and enemies where they are during a quest. Before, it sometimes went to an NPC's usual spot, in some quests hundreds of yalms away, or to the quest NPC instead of the enemies. -Kage
+- Bug fix: Fights on the way no longer trip Questionable up: it doesn't keep bumping into an object when a fight starts right at it, doesn't wait at a quest spot for an ambush you already won, and walks back after a fight that ended further away instead of stopping with "Too far away". -Kage
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage
-- Bug fix: Allied society dailies Questionable can't do on its own, such as the FATE ones, are now accepted when you add them to Priority Quests as accept only. "Accept all quests" still skips them. -Kage
-- Bug fix: Questionable no longer keeps trying to open a coffer or gear set the game won't let you open, for example because you already have the weapon inside. It now skips it after the first try. -Kage
-- Bug fix: When Questionable runs dungeons to reach the next story quest's level, it no longer picks one you haven't unlocked, which left AutoDuty stuck in the Duty Support window. -Kage
-- Bug fix: The window now has a Start button when your level is too low for the next story quest and Questionable can level you up in dungeons. -Kage
-- Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
-- Bug fix: When you're on a crafter or gatherer, story quests now go by your combat job's level. Questionable no longer says your level is too low when your combat job is high enough, and it switches to your combat job before leveling up in dungeons. -Kage
-- Bug fix: Questionable no longer skips a crafter or gatherer quest after you hand over the items it asked for, when only reporting back is left. -Kage
-- Bug fix: The journal no longer drops your fps when many quests are open. -Kage
-- Bug fix: Clearing a search in the journal closes the groups the search opened. What you had open yourself stays open. -Kage
-- Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, and each one has a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
-- Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
-- Bug fix: Questionable no longer keeps bumping into an object when a fight starts right at it. -Kage
-- Bug fix: Starting one specific quest that you had already accepted, as Reliquary does, no longer stops right away when another quest is first in your quest list. -Kage
-- Bug fix: When you're ambushed on the way to a quest spot and win that fight before you get there, Questionable no longer waits there for the same fight. -Kage
 - Bug fix: Questionable no longer stands still when an NPC first offers to complete another quest you finished. It now hands that quest in and carries on. -Kage
-- Bug fix: When a quest sends you out to kill enemies, Questionable now goes to where they are. In a few quests it would have gone to the quest NPC instead. -Kage
-- Change: When a quest asks you something and Questionable has no set answer for it, it now picks the first answer, or Yes, instead of waiting for you. -Kage
-- Change: Questionable now takes most simple quest steps straight from the game instead of from a written path, so they can't go out of date: talking to NPCs (also several in a row), using a quest item, emotes, actions, /say, many fights, duties and quest battles. -Kage
-- Feature: New setting "Try quests without a path" on the Questing page, off by default. Questionable then also does about 600 quests nobody has made a path for, reading the steps from the game. They're untested, so stay at your keyboard; the journal marks them with a flask. -Kage
-- Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
-- Bug fix: When you're attacked while talking to someone or using something and the fight ends further away, Questionable now walks back instead of stopping with "Too far away". -Kage
-- Bug fix: Questionable now walks to NPCs where they stand during a quest. Before, it sometimes went to the NPC's usual spot, in some quests hundreds of yalms away. -Kage
-- Change: Questionable now attunes aetherytes, aethernet shards and chocobo porters you don't have yet when you pass them, and the aetheryte and porter nearest to the quest when you arrive in a new zone. Aether currents are picked up on the way too when "Pick up aether currents" is on. -Kage
+- Bug fix: Questionable no longer keeps trying to open a coffer or gear set the game won't let you open, for example because you already have the weapon inside. It now skips it after the first try. -Kage
+- Bug fix: Leveling up in dungeons for the next story quest works better: the window now has a Start button for it, Questionable only picks dungeons you've unlocked (AutoDuty no longer gets stuck in the Duty Support window), and on a crafter or gatherer it goes by your combat job's level and switches to that job first. -Kage
+- Bug fix: Questionable no longer skips a crafter or gatherer quest after you hand over the items it asked for, when only reporting back is left. -Kage
+- Bug fix: The journal no longer drops your fps when many quests are open, and clearing a search closes only the groups the search opened. -Kage

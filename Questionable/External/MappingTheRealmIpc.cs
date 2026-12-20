@@ -22,6 +22,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("PathToNearestEobj")] private readonly Func<uint[], MovementOptions?, Task> _pathToNearestEobj = null!;
     [EzIPC("CanReach")] private readonly Func<uint, Vector3, CancellationToken, MovementOptions?, Task<bool>> _canReach = null!;
     [EzIPC("Stop")] private readonly Action _stop = null!;
+    [EzIPC("GetUnlocks")] private readonly Func<uint, (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[]> _getUnlocks = null!;
 
     internal const uint OwnMount = 0;
     internal const uint RouletteMount = uint.MaxValue;
@@ -39,8 +40,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     // MappingTheRealm's own answer is false in loading screens; only builds that replace vnavmesh answer at all.
     public override bool IsReady() => GetReady() != null;
     public bool IsOutdated() => IsTooOld(GetApiVersion(), GetReady());
-
-    // ApiVersion went from 10 back to 1 with MappingTheRealm 1.2.3.4.
+    
     internal static bool IsTooOld(int? apiVersion, bool? ready) => apiVersion != null && ready == null;
 
     private int? GetApiVersion() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null);
@@ -129,11 +129,13 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public Task<bool> CanReach(uint territoryId, Vector3 position, CancellationToken token) =>
         _canReach(territoryId, position, token, null);
 
+    public (byte Kind, uint DataId, uint UnlockId, Vector3 Position, bool Unlocked, bool Available)[] GetUnlocks(uint territoryId) =>
+        IpcInvoke.SafeFunc(() => _getUnlocks(territoryId), []);
+
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
     public void Dispose() => DisposeAll(_disposalTokens);
-
-    // From MappingTheRealm's docs/MovementOptions.cs; null leaves MappingTheRealm's own settings.
+    
     internal sealed record MovementOptions
     {
         public bool? UseMount { get; init; }

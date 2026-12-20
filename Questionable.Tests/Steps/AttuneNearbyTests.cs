@@ -1,5 +1,4 @@
 using System.Numerics;
-using Dalamud.Game.ClientState.Objects.Enums;
 using Questionable.Controller.Steps.Common;
 using Questionable.Model.Common;
 using Questionable.Model.Questing;
@@ -10,52 +9,64 @@ namespace Questionable.Tests.Steps;
 
 public sealed class AttuneNearbyTests
 {
-    private const uint Current = 2005000;
+    private static (byte, uint, uint, Vector3, bool, bool) Unlock(EKind kind, uint id, float x, bool unlocked = false, bool available = true) =>
+        ((byte)kind, id, id + 1000, new(x, 0, 0), unlocked, available);
 
-    private const uint Porter = 1001607;
-
-    private static List<Spot> Pick(bool withCurrents = true, Func<uint, bool>? skipped = null, bool withPorters = true, params Seen[] seen) =>
-        AttuneNearby.Pick(seen, Vector3.Zero, new Lookup(_ => false, x => x == Current ? 7u : null, _ => false,
-            x => x == Porter ? 1179662u : null, _ => false, withCurrents, withPorters), skipped ?? (_ => false));
+    private static List<Spot> Missing(bool withCurrents = true, bool withPorters = true, Func<uint, bool>? skipped = null,
+        params (byte, uint, uint, Vector3, bool, bool)[] unlocks) =>
+        AttuneNearby.Missing(unlocks, withCurrents, withPorters, skipped ?? (_ => false));
 
     [Fact]
-    public void NearbyUnattuned_PickedNearestFirst()
+    public void NearbyMissing_PickedNearestFirst()
     {
-        List<Spot> spots = Pick(seen:
+        List<Spot> spots = Pick(Missing(unlocks:
         [
-            new(ObjectKind.Aetheryte, (uint)EAetheryteLocation.Gridania, new(40, 0, 0), true),
-            new(ObjectKind.Aetheryte, (uint)EAetheryteLocation.GridaniaArcher, new(10, 0, 0), true),
-            new(ObjectKind.EventObj, Current, new(20, 0, 0), true),
-        ]);
+            Unlock(EKind.Aetheryte, (uint)EAetheryteLocation.Gridania, 40),
+            Unlock(EKind.AethernetShard, (uint)EAetheryteLocation.GridaniaArcher, 10),
+            Unlock(EKind.AetherCurrent, 4, 20),
+            Unlock(EKind.Porter, 5, 60),
+        ]), Vector3.Zero);
 
         Assert.Equal([(EKind.AethernetShard, 10f), (EKind.AetherCurrent, 20f), (EKind.Aetheryte, 40f)],
             spots.Select(x => (x.Kind, x.Position.X)));
     }
 
     [Theory]
-    [InlineData(60f, true, true, false)]
-    [InlineData(10f, false, true, false)]
-    [InlineData(10f, true, false, false)]
-    [InlineData(10f, true, true, true)]
-    public void Current_OnlyCloseTargetableAndWanted(float distance, bool targetable, bool withCurrents, bool expected) =>
-        Assert.Equal(expected, Pick(withCurrents, seen: new Seen(ObjectKind.EventObj, Current, new(distance, 0, 0), targetable)).Count == 1);
+    [InlineData(true, true, true, 1)]
+    [InlineData(false, true, true, 0)]
+    [InlineData(true, false, true, 0)]
+    [InlineData(true, true, false, 0)]
+    public void Current_OnlyMissingAvailableWanted(bool missing, bool available, bool withCurrents, int expected) =>
+        Assert.Equal(expected, Missing(withCurrents, unlocks: Unlock(EKind.AetherCurrent, 4, 5, !missing, available)).Count);
 
     [Theory]
     [InlineData(true, 1)]
     [InlineData(false, 0)]
     public void Porter_OnlyFromLevelTen(bool withPorters, int expected) =>
-        Assert.Equal(expected, Pick(withPorters: withPorters, seen: new Seen(ObjectKind.EventNpc, Porter, new(5, 0, 0), true)).Count);
+        Assert.Equal(expected, Missing(withPorters: withPorters, unlocks: Unlock(EKind.Porter, 5, 5)).Count);
 
-    [Theory]
-    [InlineData(true, 2u)]
-    [InlineData(false, 3u)]
-    public void OnArrival_NearestMissingToTarget(bool secondMissing, uint expected) =>
-        Assert.Equal(expected, AttuneNearby.Nearest([(1, new(90, 0, 0)), (2, new(10, 0, 0)), (3, new(30, 0, 0))], Vector3.Zero,
-            x => x != 1 && (secondMissing || x != 2)));
+    [Fact]
+    public void Porter_NearestPlacementKept() =>
+        Assert.Equal(5f, Assert.Single(Pick(Missing(unlocks: [Unlock(EKind.Porter, 5, 30), Unlock(EKind.Porter, 5, 5)]), Vector3.Zero)).Position.X);
+
+    [Fact]
+    public void OnArrival_NearestAetheryteAndPorter() =>
+        Assert.Equal([(EKind.Aetheryte, (uint)EAetheryteLocation.Uldah), (EKind.Porter, 6u)], OnArrival(Missing(unlocks:
+        [
+            Unlock(EKind.Aetheryte, (uint)EAetheryteLocation.Gridania, 90),
+            Unlock(EKind.Aetheryte, (uint)EAetheryteLocation.Uldah, 10),
+            Unlock(EKind.Aetheryte, (uint)EAetheryteLocation.Limsa, 5, unlocked: true),
+            Unlock(EKind.AethernetShard, 4, 1),
+            Unlock(EKind.Porter, 6, 300),
+        ]), Vector3.Zero).Select(x => (x.Kind, x.DataId)));
+
+    [Fact]
+    public void UnknownAetheryte_Ignored() =>
+        Assert.Empty(Missing(unlocks: Unlock(EKind.Aetheryte, 99999, 5)));
 
     [Fact]
     public void FailedSpot_Skipped() =>
-        Assert.Empty(Pick(skipped: x => x == Current, seen: new Seen(ObjectKind.EventObj, Current, new(5, 0, 0), true)));
+        Assert.Empty(Missing(skipped: x => x == 4, unlocks: Unlock(EKind.AetherCurrent, 4, 5)));
 
     [Theory]
     [InlineData(EInteractionType.Interact, true)]
