@@ -37,12 +37,6 @@
           "Aetheryte": "The Sea of Clouds - Ok' Zundu"
         },
         {
-          "DataId": 2005695,
-          "Position": [-621.51526, -58.51837, -319.4171],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179693
-        },
-        {
           "DataId": 1013095,
           "Position": [-560.69275, -52.30738, -427.57312],
           "InteractionType": "CompleteQuest"

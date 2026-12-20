@@ -16,16 +16,6 @@
       "TerritoryId": 613,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ruby Sea - Onokoro"
-        },
-        {
-          "DataId": 1021500,
-          "Position": [44.144287, 0.7369439, -563.2258],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179703
-        },
-        {
           "DataId": 2007999,
           "Position": [21.286316, 24.002441, -623.621],
           "InteractionType": "AttuneAetherCurrent",

@@ -57,10 +57,6 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Tuliyollal] Bayside Bevy Marketplace"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Tuliyollal] Vollok Shoonsa"
         },
         {

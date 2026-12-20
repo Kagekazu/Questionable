@@ -58,18 +58,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1188,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kozama'uka - Dock Poga"
-        },
-        {
-          "DataId": 1051721,
-          "Position": [737.5753, 8.14118, -278.0957],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

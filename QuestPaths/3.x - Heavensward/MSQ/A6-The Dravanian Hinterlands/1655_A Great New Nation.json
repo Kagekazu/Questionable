@@ -49,18 +49,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Idyllshire"
-        },
-        {
-          "DataId": 1012097,
-          "Position": [73.3501, 205.88956, 23.483582],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

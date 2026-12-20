@@ -12,10 +12,6 @@
       "TerritoryId": 1188,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kozama'uka - Many Fires"
-        },
-        {
           "DataId": 2013943,
           "Position": [485.89294, 121.3855, 831.29626],
           "InteractionType": "AttuneAetherCurrent",

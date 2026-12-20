@@ -16,11 +16,6 @@
           "Aetheryte": "Lower La Noscea - Moraby Drydocks"
         },
         {
-          "TerritoryId": 250,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Wolves' Den Pier"
-        },
-        {
           "DataId": 1005184,
           "Position": [0.015197754, 3.5836844, -30.380737],
           "TerritoryId": 250,

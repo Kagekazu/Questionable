@@ -20,10 +20,6 @@
       "TerritoryId": 1191,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Heritage Found - Yyasulani Station"
-        },
-        {
           "DataId": 2013817,
           "Position": [482.62744, 147.1427, 224.23132],
           "InteractionType": "Interact",

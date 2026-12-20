@@ -27,3 +27,4 @@
 - Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
 - Bug fix: When you're attacked while talking to someone or using something and the fight ends further away, Questionable now walks back instead of stopping with "Too far away". -Kage
 - Bug fix: Questionable now walks to NPCs where they stand during a quest. Before, it sometimes went to the NPC's usual spot, in some quests hundreds of yalms away. -Kage
+- Change: Questionable now attunes aetherytes, aethernet shards and chocobo porters you don't have yet when you pass them, and the aetheryte and porter nearest to the quest when you arrive in a new zone. Aether currents are picked up on the way too when "Pick up aether currents" is on. -Kage

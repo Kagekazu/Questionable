@@ -10,23 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 152,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut"
-        },
-        {
-          "DataId": 2000889,
-          "Position": [-276.93604, 11.734131, 367.20825],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "ItemId": 2000121,
-          "KillEnemyDataIds": [
-            297
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

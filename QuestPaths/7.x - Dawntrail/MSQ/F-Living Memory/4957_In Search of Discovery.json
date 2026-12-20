@@ -9,43 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1192,
-      "Steps": [
-        {
-          "DataId": 1047991,
-          "Position": [-208.72821, 30.49966, -177.01996],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2013788,
-          "Position": [-202.86877, 29.984009, -229.29736],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
-        },
-        {
-          "DataId": 1047992,
-          "Position": [-255.23767, 31.341942, -365.74353],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2013789,
-          "Position": [-286.97644, 29.984009, -335.74432],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Living Memory - Leynode Aero"
-        },
-        {
-          "DataId": 1047993,
-          "Position": [-281.91046, 54.31037, -412.2835],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

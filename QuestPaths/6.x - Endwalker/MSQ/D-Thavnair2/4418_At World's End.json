@@ -16,10 +16,6 @@
       "TerritoryId": 963,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Radz-at-Han"
-        },
-        {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Radz-at-Han] Hall of the Radiant Host"
         },

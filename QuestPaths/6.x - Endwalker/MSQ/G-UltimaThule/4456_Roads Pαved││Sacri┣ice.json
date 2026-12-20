@@ -38,45 +38,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 2012354,
-          "Position": [30.777344, 272.51086, -600.7019],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
-          "$.0": "[1]",
-          "$.1": "QuestVariables if done first: 1 0 0 0 0 128"
-        },
-        {
-          "DataId": 2012355,
-          "Position": [64.10315, 272.4497, -616.4492],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
-          "$.0": "[2]",
-          "$.1": "QuestVariables if done after [1]: 2 0 0 0 0 192"
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ultima Thule - Abode of the Ea"
-        },
-        {
-          "DataId": 2012356,
-          "Position": [115.526, 272.99915, -617.853],
-          "InteractionType": "Interact",
-          "$.0": "[3]",
-          "$.1": "QuestVariables if done after [2]: 3 0 0 0 0 224",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2012357,
-          "Position": [151.59839, 272.9381, -592.5841],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,16],
-          "$.0": "[4]",
-          "$.1": "QuestVariables if done first: 1 0 0 0 0 16"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

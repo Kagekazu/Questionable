@@ -50,12 +50,6 @@
           "Aetheryte": "Lakeland - Ostall Imperative"
         },
         {
-          "DataId": 1028312,
-          "Position": [-589.01355, 67.179344, -173.84613],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179722
-        },
-        {
           "DataId": 1028947,
           "Position": [-648.9509, 64.32663, -271.65643],
           "InteractionType": "CompleteQuest"

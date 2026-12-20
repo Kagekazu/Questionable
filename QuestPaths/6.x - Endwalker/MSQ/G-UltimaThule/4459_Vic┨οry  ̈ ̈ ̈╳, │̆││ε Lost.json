@@ -145,10 +145,6 @@
       "TerritoryId": 960,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ultima Thule - Base Omicron"
-        },
-        {
           "DataId": 1039791,
           "Position": [502.98303, 436.99966, 308.97986],
           "InteractionType": "CompleteQuest"

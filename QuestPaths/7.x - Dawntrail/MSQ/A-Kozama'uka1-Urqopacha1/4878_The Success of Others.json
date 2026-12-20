@@ -24,18 +24,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1185,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Tuliyollal] Wachumeqimeqi"
-        },
-        {
-          "DataId": 1046763,
-          "Position": [-114.64105, -19.642736, 201.12915],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

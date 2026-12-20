@@ -17,31 +17,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1192,
-      "Steps": [
-        {
-          "DataId": 1047944,
-          "Position": [665.5221, 24.999493, -266.55988],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Living Memory - Leynode Pyro"
-        },
-        {
-          "DataId": 1047943,
-          "Position": [653.7117, 24.999493, -303.18152],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1047942,
-          "Position": [634.14966, 24.999489, -292.77484],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
