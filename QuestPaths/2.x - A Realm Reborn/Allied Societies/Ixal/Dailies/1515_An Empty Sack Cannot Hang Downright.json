@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 1000776,
-          "Position": [115.88527, 286.80994, 141.1587],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1009639,
-          "Position": [59.952637, 298.56396, 176.25696],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANIXA302_01515_SYSTEM_100_062"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

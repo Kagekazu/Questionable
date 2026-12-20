@@ -17,33 +17,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "DataId": 1047124,
-          "Position": [493.326, 111.135, 589.152],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047124 (young Yok Huy)"
-        },
-        {
-          "DataId": 1047125,
-          "Position": [449.68, 120.235, 560.905],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047125 (severe Yok Huy)"
-        },
-        {
-          "DataId": 1047126,
-          "Position": [367.574, 129.046, 635.218],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047126 (drowsy Yok Huy)"
-        },
-        {
-          "DataId": 1047123,
-          "Position": [525.586, 105.124, 660.617],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1047123 (Pameka)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

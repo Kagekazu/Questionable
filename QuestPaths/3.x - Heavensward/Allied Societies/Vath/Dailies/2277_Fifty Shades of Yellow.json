@@ -10,33 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 1016872,
-          "Position": [-42.954163, -33.573986, -24.490784],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANGNA602_02277_SYSTEM_000_012"
-          }
-        },
-        {
-          "DataId": 1016871,
-          "Position": [-113.38989, -34.45324, -206.65302],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANGNA602_02277_SYSTEM_000_012"
-          }
-        },
-        {
-          "DataId": 1016873,
-          "Position": [-178.17963, -35.40849, -80.094604],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANGNA602_02277_SYSTEM_000_012"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

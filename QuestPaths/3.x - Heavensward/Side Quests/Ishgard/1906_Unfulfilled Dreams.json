@@ -8,29 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 418,
-      "Steps": [
-        {
-          "DataId": 1014728,
-          "Position": [103.25781, 3.5978973, 48.752563],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "High": 8
-            }
-          ]
-        },
-        {
-          "DataId": 2006254,
-          "Position": [33.951294, -12.008911, 29.129395],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

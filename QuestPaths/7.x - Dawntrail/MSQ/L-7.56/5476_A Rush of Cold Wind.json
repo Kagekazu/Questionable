@@ -9,27 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 1364,
-      "Steps": [
-        {
-          "DataId": 2015323,
-          "Position": [18.5669, -10.725, 26.9266],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2015323 (icebound tree)"
-        },
-        {
-          "DataId": 2015324,
-          "Position": [-18.1308, 0, 0.866608],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2015324 (icy surface)"
-        },
-        {
-          "DataId": 2015325,
-          "Position": [26.8734, -0.0695292, -6.15354],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 2015325 (vantage point)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

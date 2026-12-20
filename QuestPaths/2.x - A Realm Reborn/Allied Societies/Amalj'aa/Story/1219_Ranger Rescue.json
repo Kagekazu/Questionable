@@ -48,29 +48,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 1008284,
-          "Position": [-306.44696, 6.321288, 392.5078],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1008287,
-          "Position": [-366.10974, 6.9095497, 394.64404],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1008285,
-          "Position": [-319.50867, 8.2855835, 428.18335],
-          "InteractionType": "Interact"
-        },
-        {
-          "DataId": 1008286,
-          "Position": [-330.5562, 8.096848, 480.0641],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,

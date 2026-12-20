@@ -47,22 +47,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2004449,
-          "Position": [708.7357, 287.52563, 109.97168],
-          "InteractionType": "UseItem",
-          "ItemId": 2001439,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2004450,
-          "Position": [589.9595, 286.51855, 183.00134],
-          "InteractionType": "UseItem",
-          "ItemId": 2001439
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,

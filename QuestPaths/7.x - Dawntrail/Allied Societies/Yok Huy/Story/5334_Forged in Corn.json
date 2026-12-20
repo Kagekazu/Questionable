@@ -25,21 +25,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1187,
-      "Steps": [
-        {
-          "$": "5334 → 5 - QW: 0 0    0 0    0 0",
-          "DataId": 1054662,
-          "Position": [-355.51996, 101.70931, 497.0016],
-          "InteractionType": "Interact"
-        },
-        {
-          "$": "5334 → 5 - QW: 1(1) 0    128 0    0 128",
-          "DataId": 1054675,
-          "Position": [-360.61652, 113.62453, 560.1738],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,

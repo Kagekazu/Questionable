@@ -336,6 +336,7 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
             }
         }
 
+        isTaxiStandUnlock |= _questController.TaskQueue.CurrentTaskExecutor?.CurrentTask is Steps.Interactions.Interact.Task { InteractionType: EInteractionType.UnlockTaxiStand };
         AddUnlockChoices(quest, isTaxiStandUnlock, favoredAetherytes, dialogueChoices);
         AddWarpChoices(currentQuest, answers, dialogueChoices);
     }
