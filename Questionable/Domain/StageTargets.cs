@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen;
 using Questionable.AutoGen.Analysis;
@@ -17,9 +18,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint JobItem = 100;
     private const int MaxFlags = 8;
 
-    private readonly Dictionary<ushort, QuestScriptAnalysis> _scripts = [];
-    private readonly Dictionary<ushort, ProgressBits?> _bits = [];
-    private readonly Dictionary<ushort, IReadOnlyList<StageItem>> _handIns = [];
+    private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
+    private readonly ConcurrentDictionary<ushort, ProgressBits?> _bits = [];
+    private readonly ConcurrentDictionary<ushort, IReadOnlyList<StageItem>> _handIns = [];
     private readonly Lazy<HashSet<uint>> _craftable = new(() =>
         [.. gameData.GameData.GetExcelSheet<Recipe>()!.Select(x => x.ItemResult.RowId).Where(x => x != 0)]);
     private readonly Lazy<HashSet<uint>> _fish = new(() =>

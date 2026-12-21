@@ -137,28 +137,40 @@ internal sealed class QuestRegistry : IDisposable
         _logger.LogError(e, "Failed to load all quests from user directory (some may have been successfully loaded)");
 
     // Written paths and the checked list always win.
-    private void AddUntested()
+    private void AddUntested(List<Ready>? filled = null)
     {
         if (!_configuration.General.TryQuestsWithoutPath || _projectLoad != null ||
             _quests.Values.All(x => x.Source is Quest.ESource.UserDirectory or Quest.ESource.Assembly))
             return;
 
         int count = 0;
-        foreach (IQuestInfo info in _questData.GetAll())
+        foreach (Ready quest in filled ?? Untested(_quests.ContainsKey))
         {
-            if (info.QuestId is not QuestId { Value: var id } || _quests.ContainsKey(info.QuestId) ||
-                QuestFunctions.IsQuestRemoved(info.QuestId) || _stageTargets.NeedsPath(id))
+            if (_quests.ContainsKey(quest.Id))
                 continue;
 
-            QuestRoot root = ImplicitSteps.EmptyRoot(_stageTargets.Stages(id));
-            if (!ImplicitSteps.Fill(root, stage => _stageTargets.For(id, stage)))
-                continue;
-
-            _quests[info.QuestId] = new Quest { Id = info.QuestId, Root = root, Info = info, Source = Quest.ESource.GameData };
+            _quests[quest.Id] = new Quest { Id = quest.Id, Root = quest.Root, Info = quest.Info, Source = Quest.ESource.GameData };
             ++count;
         }
 
         _logger.LogInformation("Added {Count} untested quests without a path", count);
+    }
+
+    private List<Ready> Untested(Func<ElementId, bool> skip)
+    {
+        List<Ready> found = [];
+        foreach (IQuestInfo info in _questData.GetAll())
+        {
+            if (info.QuestId is not QuestId { Value: var id } || skip(info.QuestId) ||
+                QuestFunctions.IsQuestRemoved(info.QuestId) || _stageTargets.NeedsPath(id))
+                continue;
+
+            QuestRoot root = ImplicitSteps.EmptyRoot(_stageTargets.Stages(id));
+            if (ImplicitSteps.Fill(root, stage => _stageTargets.For(id, stage)))
+                found.Add(new(info.QuestId, root, info));
+        }
+
+        return found;
     }
 
     private void AddCurrentZones()
@@ -201,9 +213,9 @@ internal sealed class QuestRegistry : IDisposable
         Reloaded?.Invoke(this, EventArgs.Empty);
     }
 
-    private void FinishReload()
+    private void FinishReload(List<Ready>? untested = null)
     {
-        AddUntested();
+        AddUntested(untested);
         AddCurrentZones();
         LoadCfcIds();
         ValidateQuests();
@@ -271,9 +283,18 @@ internal sealed class QuestRegistry : IDisposable
         {
             try
             {
-                CheckedQuests? listed = CheckedQuests.ReadFrom(projectDirectory);
+                List<Ready> listed = Checked(CheckedQuests.ReadFrom(projectDirectory));
                 List<ParsedQuest> quests = ReadProject(projectDirectory, token);
-                await _framework.RunOnFrameworkThread(() => ApplyProject(listed, quests, load)).ConfigureAwait(false);
+                // Filling takes seconds; on the game's thread the game freezes meanwhile.
+                foreach ((ElementId id, QuestRoot root) in listed.Select(x => (x.Id, x.Root)).Concat(quests.Select(x => (x.QuestId, x.Root))))
+                {
+                    token.ThrowIfCancellationRequested();
+                    FillSteps(id, root);
+                }
+
+                HashSet<ElementId> known = [.. listed.Select(x => x.Id), .. quests.Select(x => x.QuestId)];
+                List<Ready>? untested = _configuration.General.TryQuestsWithoutPath ? Untested(known.Contains) : null;
+                await _framework.RunOnFrameworkThread(() => ApplyProject(listed, quests, untested, load)).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
             {
@@ -322,20 +343,21 @@ internal sealed class QuestRegistry : IDisposable
             ReadDirectory(childDirectory, quests, token);
     }
 
-    private void ApplyProject(CheckedQuests? listed, List<ParsedQuest> quests, CancellationTokenSource load)
+    private void ApplyProject(List<Ready> listed, List<ParsedQuest> quests, List<Ready>? untested, CancellationTokenSource load)
     {
         if (_projectLoad != load || load.IsCancellationRequested)
             return;
 
         _projectLoad = null;
         load.Dispose();
-        uint fromGame = AddChecked(listed, Quest.ESource.ProjectDirectory);
+        foreach (Ready quest in listed)
+            AddQuest(quest.Id, quest.Root, quest.Info, Quest.ESource.ProjectDirectory, filled: true);
         foreach (ParsedQuest quest in quests)
-            AddQuest(quest, Quest.ESource.ProjectDirectory);
+            AddQuest(quest, Quest.ESource.ProjectDirectory, filled: true);
         _logger.LogInformation("Loaded {Count} quests from project directory ({Files} path files, {Listed} from game data)",
-            fromGame + quests.Count, quests.Count, fromGame);
+            listed.Count + quests.Count, quests.Count, listed.Count);
         LoadFromUserDirectory();
-        FinishReload();
+        FinishReload(untested);
     }
 
     private bool LoadFromBundle()
@@ -438,6 +460,8 @@ internal sealed class QuestRegistry : IDisposable
 
     internal sealed record ParsedQuest(ElementId QuestId, JsonNode Node, QuestRoot Root);
 
+    private sealed record Ready(ElementId Id, QuestRoot Root, IQuestInfo Info);
+
     private static ParsedQuest? ParseQuest(string fileName, Stream stream)
     {
         // Older downloaded bundles still carry custom delivery paths (S*).
@@ -449,19 +473,25 @@ internal sealed class QuestRegistry : IDisposable
         return new ParsedQuest(questId, questNode, questNode.Deserialize<QuestRoot>()!);
     }
 
-    private void AddQuest(ParsedQuest parsed, Quest.ESource source)
+    private void AddQuest(ParsedQuest parsed, Quest.ESource source, bool filled = false)
     {
         if (source != Quest.ESource.DownloadedBundle)
             _jsonSchemaValidator.Enqueue(parsed.QuestId, parsed.Node);
-        AddQuest(parsed.QuestId, parsed.Root, _questData.GetQuestInfo(parsed.QuestId), source);
+        AddQuest(parsed.QuestId, parsed.Root, _questData.GetQuestInfo(parsed.QuestId), source, filled);
     }
 
-    private void AddQuest(ElementId questId, QuestRoot root, IQuestInfo info, Quest.ESource source)
+    private void FillSteps(ElementId questId, QuestRoot root)
     {
         if (!ImplicitSteps.Place(root, _stageTargets.SpotOf))
             _logger.LogWarning("Quest {QuestId} has a step without a position the game data doesn't know either", questId);
         if (!ImplicitSteps.Fill(root, stage => questId is QuestId quest ? _stageTargets.For(quest.Value, stage) : []))
             _logger.LogWarning("Quest {QuestId} has an empty sequence the game data can't fill", questId);
+    }
+
+    private void AddQuest(ElementId questId, QuestRoot root, IQuestInfo info, Quest.ESource source, bool filled = false)
+    {
+        if (!filled)
+            FillSteps(questId, root);
 
         _quests[questId] = new Quest
         {
@@ -474,22 +504,27 @@ internal sealed class QuestRegistry : IDisposable
 
     private uint AddChecked(CheckedQuests? listed, Quest.ESource source)
     {
-        if (listed == null)
-            return 0;
+        List<Ready> quests = Checked(listed);
+        foreach (Ready quest in quests)
+            AddQuest(quest.Id, quest.Root, quest.Info, source);
+        return (uint)quests.Count;
+    }
 
-        uint count = 0;
+    private List<Ready> Checked(CheckedQuests? listed)
+    {
+        List<Ready> quests = [];
+        if (listed == null)
+            return quests;
+
         foreach (ushort id in listed.Quests.Keys)
         {
             QuestId questId = new(id);
             // The list can be newer than this client's game.
-            if (!_questData.TryGetQuestInfo(questId, out IQuestInfo? info))
-                continue;
-
-            AddQuest(questId, listed.CreateRoot(id, _stageTargets.Stages(id)), info, source);
-            ++count;
+            if (_questData.TryGetQuestInfo(questId, out IQuestInfo? info))
+                quests.Add(new(questId, listed.CreateRoot(id, _stageTargets.Stages(id)), info));
         }
 
-        return count;
+        return quests;
     }
 
     private uint LoadFromDirectory(DirectoryInfo directory, Quest.ESource source,
