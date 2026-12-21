@@ -10,26 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1000254,
-          "Position": [157.7019, 15.900381, -270.34418],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

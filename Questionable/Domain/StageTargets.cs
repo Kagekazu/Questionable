@@ -22,10 +22,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     internal readonly record struct Marker(byte Stage, uint Id, uint TerritoryId, Vector3 Position);
 
-    private readonly Lazy<Dictionary<uint, uint>> _duties = new(() => gameData.GameData.GetExcelSheet<ContentFinderCondition>()!
+    private readonly Lazy<Dictionary<uint, (uint Duty, uint TerritoryId)>> _duties = new(() => gameData.GameData.GetExcelSheet<ContentFinderCondition>()!
         .Where(x => x is { ContentLinkType: 1, Content.RowId: not 0 })
         .GroupBy(x => x.Content.RowId)
-        .ToDictionary(x => x.Key, x => x.First().RowId));
+        .ToDictionary(x => x.Key, x => (x.First().RowId, x.First().TerritoryType.RowId)));
 
     // A quest that is done on accept has no later stage.
     internal IReadOnlyList<byte> Stages(ushort questId)
@@ -57,26 +57,47 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 : [];
         }
 
-        // Lumina names these columns wrong: ActorSpawnSeq is the stage, ActorDespawnSeq the to-do, QuestUInt8A what to do.
-        if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
-            return DutyOf(quest) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty }] : [];
-
-        Listener[] listeners = [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))];
         Marker[] markers =
         [
             .. quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
                 .Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)),
         ];
-        Func<uint, IReadOnlyList<Marker>> placements = id => [.. gameData.LevelsForObject(id).Take(2).Select(x => ToMarker(stage, x))];
+
+        // Lumina names these columns wrong: ActorSpawnSeq is the stage, ActorDespawnSeq the to-do, QuestUInt8A what to do.
+        if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
+            return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty }] : [];
+
+        Listener[] listeners = [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))];
+        uint[] zones = [.. markers.Select(x => x.TerritoryId).Distinct()];
+        Func<uint, IReadOnlyList<Marker>> placements = id =>
+        {
+            Marker[] levels = [.. gameData.LevelsForObject(id).Take(2).Select(x => ToMarker(stage, x))];
+            // Objects placed only in the zone's layout have no Level row (1486).
+            return levels.Length > 0 || zones is not [var zone] ? levels
+                : [.. gameData.LayerPositions(id, zone).Take(2).Select(x => new Marker(stage, id, zone, x))];
+        };
         Func<uint, Use> useOf = id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
         IReadOnlyList<StageTarget> found = Read(stage, quest.TargetEnd.RowId, listeners, markers, placements, useOf,
             () => uses.Enemies(questId, stage));
 
         // For some stages the sheet lists no target, but the quest's script names one.
-        return found.Count > 0 || ScriptTarget(questId, quest, stage) is not { } target
-            ? found
-            : Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, () => []);
+        if (found.Count == 0 && ScriptTarget(questId, quest, stage) is { } target)
+            found = Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, () => []);
+        return found.Count > 0 ? [.. Setup(quest, stage, found[0].TerritoryId), .. found] : found;
     }
+
+    // A class unlock quest sets up the new class's gear right after it is accepted (345).
+    private static StageTarget[] Setup(ExcelQuest quest, byte stage, uint territoryId) =>
+        stage == 1 && quest.ClassJobUnlock.RowId != 0
+            ? [.. new[] { EInteractionType.CreateGearset, EInteractionType.EquipRecommended, EInteractionType.UpdateGearset }
+                .Select(x => new StageTarget(x, 0, territoryId, default)
+                {
+                    Setup = new QuestStep(x, null, null, territoryId)
+                    {
+                        SkipConditions = new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } },
+                    },
+                })]
+            : [];
 
     private uint? ScriptTarget(ushort questId, ExcelQuest quest, byte stage)
     {
@@ -107,9 +128,20 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return [.. listeners.Where(x => x.Stage != stage), .. own.Length > 0 ? own : [new Listener(stage, 0, target, code)]];
     }
 
-    private uint? DutyOf(ExcelQuest quest) =>
-        QuestUses.Only(QuestSymbols.From(quest).All.Where(x => x.Key.StartsWith("INSTANCEDUNGEON", StringComparison.Ordinal)).Select(x => x.Value)) is { } instance &&
-        _duties.Value.TryGetValue(instance, out uint duty) ? duty : null;
+    private uint? DutyOf(ExcelQuest quest, Marker[] markers)
+    {
+        (uint Duty, uint TerritoryId)[] duties =
+        [
+            .. QuestSymbols.From(quest).All.Where(x => x.Key.StartsWith("INSTANCEDUNGEON", StringComparison.Ordinal))
+                .Select(x => _duties.Value.TryGetValue(x.Value, out var duty) ? duty : default).Where(x => x.Duty != 0).Distinct(),
+        ];
+        return PickDuty(duties, markers);
+    }
+
+    // With several duties in a quest, the stage's objective lies inside its own one (4522).
+    internal static uint? PickDuty(IReadOnlyList<(uint Duty, uint TerritoryId)> duties, IReadOnlyList<Marker> markers) =>
+        duties.Count == 1 ? duties[0].Duty
+            : duties.Where(x => markers.Any(m => m.TerritoryId == x.TerritoryId)).ToList() is [var one] ? one.Duty : null;
 
     private static Marker ToMarker(byte stage, Level level) =>
         new(stage, level.Object.RowId, level.Territory.RowId, new(level.X, level.Y, level.Z));
@@ -195,6 +227,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public EEnemySpawnType? Spawn { get; init; }
     public IReadOnlyList<uint>? Enemies { get; init; }
     public uint? Duty { get; init; }
+    public QuestStep? Setup { get; init; }
 
     internal StageTarget With(Use use) => use.Kind switch
     {

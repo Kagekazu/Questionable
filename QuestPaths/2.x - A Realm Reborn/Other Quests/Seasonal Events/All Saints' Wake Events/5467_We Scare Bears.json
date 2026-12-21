@@ -13,23 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 133,
-      "Steps": [
-        {
-          "DataId": 1058683,
-          "Position": [-232.0933, 6.100875, -161.4812],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo area 10y from lua ACTOR2 -> 1058683 (adamant adventurer)"
-        },
-        {
-          "DataId": 1058684,
-          "Position": [-165.9055, 7.304168, -82.48528],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],
-          "$": "auto: todo area 10y from lua ACTOR3 -> 1058684 (ebullient adventurer)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

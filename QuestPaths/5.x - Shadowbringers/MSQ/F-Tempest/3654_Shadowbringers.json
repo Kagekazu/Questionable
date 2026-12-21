@@ -33,16 +33,7 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 818,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "ContentFinderConditionId": 652,
-            "Enabled": true
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8

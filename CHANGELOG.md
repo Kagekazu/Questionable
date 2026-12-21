@@ -14,6 +14,8 @@
 - Removed: Boss Mod Reborn. Questionable no longer starts while it's loaded: turn it off and use Boss Mod. -Kage
 - Bug fix: Questionable now goes to NPCs and enemies where they are during a quest. Before, it sometimes went to an NPC's usual spot, in some quests hundreds of yalms away, or to the quest NPC instead of the enemies. -Kage
 - Bug fix: Fights on the way no longer trip Questionable up: it doesn't keep bumping into an object when a fight starts right at it, doesn't wait at a quest spot for an ambush you already won, and walks back after a fight that ended further away instead of stopping with "Too far away". -Kage
+- Bug fix: Questionable no longer stands still in a fight when the enemies are far away and Boss Mod or Wrath Combo is your combat plugin. It now walks closer, without mounting, until it can target them. -Kage
+- Bug fix: With Stylist managing your gear, Questionable no longer saves a quest's own gear (such as an unfinished relic weapon) into your gear set, which kept it equipped and stopped the hand-in. -Kage
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage
 - Bug fix: Questionable no longer stands still when an NPC first offers to complete another quest you finished. It now hands that quest in and carries on. -Kage
 - Bug fix: Questionable no longer keeps trying to open a coffer or gear set the game won't let you open, for example because you already have the weapon inside. It now skips it after the first try. -Kage

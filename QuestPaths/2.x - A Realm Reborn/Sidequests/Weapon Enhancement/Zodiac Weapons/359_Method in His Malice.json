@@ -8,16 +8,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "Enabled": true,
-            "ContentFinderConditionId": 10
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -25,16 +16,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "Enabled": true,
-            "ContentFinderConditionId": 18
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -42,16 +24,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "Enabled": true,
-            "ContentFinderConditionId": 23
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
@@ -59,16 +32,7 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "InteractionType": "Duty",
-          "DutyOptions": {
-            "Enabled": true,
-            "ContentFinderConditionId": 26
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 8,

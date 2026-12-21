@@ -39,29 +39,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 957,
-      "Steps": [
-        {
-          "DataId": 1038566,
-          "Position": [211.4368, 9.768845, 556.4662],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
-          "$": "auto: todo area 14y from lua ACTOR11 -> 1038566 (preoccupied alchemist)"
-        },
-        {
-          "DataId": 1038568,
-          "Position": [206.9044, 15.13672, 520.7289],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}],
-          "$": "auto: todo area 13y from lua ACTOR13 -> 1038568 (merchant)"
-        },
-        {
-          "DataId": 1038567,
-          "Position": [212.9792, -1.192093e-7, 718.4195],
-          "InteractionType": "Interact",
-          "$": "auto: todo area 16y from lua ACTOR12 -> 1038567 (fisherman)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,

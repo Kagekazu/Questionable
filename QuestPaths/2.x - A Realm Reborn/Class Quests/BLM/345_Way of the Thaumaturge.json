@@ -10,27 +10,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 130,
-      "Steps": [
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1001709,
-          "Position": [-240.4975, 18.7, 85.58777],
-          "InteractionType": "Interact",
-          "NextQuestId": 351
-        }
-      ]
+      "NextQuestId": 351,
+      "Steps": []
     },
     {
       "Sequence": 2,

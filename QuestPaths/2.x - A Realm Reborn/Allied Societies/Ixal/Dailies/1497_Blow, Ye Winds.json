@@ -9,17 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "DataId": 1009633,
-          "Position": [254.77979, -20.989405, 351.76624],
-          "InteractionType": "Say",
-          "ChatMessage": {
-            "Key": "TEXT_BANIXA104_01497_SYSTEM_100_062"
-          }
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

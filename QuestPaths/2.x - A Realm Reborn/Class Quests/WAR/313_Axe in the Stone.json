@@ -18,30 +18,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 2001481,
-          "Position": [-52.140076, 46.158447, 15.823547],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2001482,
-          "Position": [-73.80792, 43.259277, 4.623413],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2001480,
-          "Position": [-68.467285, 43.503418, 20.248657],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
@@ -49,30 +26,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 134,
-      "Steps": [
-        {
-          "DataId": 2001483,
-          "Position": [-12.314087, 46.402588, 31.47937],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2001485,
-          "Position": [1.663208, 48.2948, 9.597839],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2001484,
-          "Position": [-14.572449, 47.40979, 12.344482],
-          "InteractionType": "Action",
-          "Action": "Heavy Swing",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,

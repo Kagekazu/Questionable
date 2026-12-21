@@ -43,6 +43,18 @@ public sealed class EquipRecommendedTests
         Assert.Equal(EGearsetUpdateSource.Stylist, _configuration.General.GearsetUpdateSource);
     }
 
+    [Theory]
+    [InlineData(1735u, true)]
+    [InlineData(2000u, false)]
+    public void QuestWeapon_NotSaved(uint questItem, bool wears)
+    {
+        var equipped = new InventoryItem[14];
+        equipped[0].ItemId = 1735;
+        equipped[1].ItemId = 3000;
+
+        Assert.Equal(wears, EquipRecommended.WearsAny(equipped, [questItem]));
+    }
+
     [Fact]
     public void UnchangedGear_MatchesSavedSet()
     {

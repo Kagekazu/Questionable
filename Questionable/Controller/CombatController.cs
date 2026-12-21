@@ -22,6 +22,7 @@ internal sealed class CombatController : IDisposable
     }
 
     private const float MaxTargetRange = 55f;
+    private const float ApproachRange = MaxTargetRange - 5f;
     private const float MaxNameplateRange = 50f;
     private static readonly TimeSpan NoTargetGrace = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan AmbushWait = TimeSpan.FromSeconds(15);
@@ -567,16 +568,23 @@ internal sealed class CombatController : IDisposable
         return false;
     }
 
+    // A route of ours fights Boss Mod's movement and fails (1204), but beyond targeting range it has nothing to walk to.
+    internal static bool ModuleWalks(bool movesPlayer, float distance) => movesPlayer && distance <= MaxTargetRange;
+
     private void MoveToTarget(IGameObject gameObject)
     {
-        // A route of ours fights Boss Mod's movement and fails (1204).
         IGameObject? player = _objectTable[0];
-        if (player == null || _currentFight?.Module.MovesPlayer == true)
+        if (player == null)
             return;
 
         float hitboxOffset = player.HitboxRadius + gameObject.HitboxRadius;
         float actualDistance = Vector3.Distance(player.Position, gameObject.Position);
-        float maxDistance = ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
+        bool movesPlayer = _currentFight?.Module.MovesPlayer == true;
+        if (ModuleWalks(movesPlayer, actualDistance))
+            return;
+
+        float maxDistance = movesPlayer ? ApproachRange
+            : ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
         bool outOfRange = actualDistance - hitboxOffset >= maxDistance;
         bool isInLineOfSight = IsInLineOfSight(gameObject);
         if (outOfRange || !isInLineOfSight)

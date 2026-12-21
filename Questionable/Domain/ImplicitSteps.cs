@@ -29,6 +29,8 @@ internal static class ImplicitSteps
 
     private static bool FillStage(QuestSequence sequence, IReadOnlyList<StageTarget> targets, QuestStep? last)
     {
+        QuestStep[] setup = [.. targets.Select(x => x.Setup).OfType<QuestStep>()];
+        targets = [.. targets.Where(x => x.Setup == null)];
         // An answer, a place or a battle can't say which of several targets it is for.
         if (targets.Count == 0 || (targets.Count > 1 &&
                 (sequence.DialogueChoices.Count > 0 || sequence.Position != null || sequence.SinglePlayerDutyOptions != null)))
@@ -36,6 +38,7 @@ internal static class ImplicitSteps
         if (sequence.SinglePlayerDutyOptions != null && targets[0].Type is not (EInteractionType.Interact or EInteractionType.UseItem))
             return false;
 
+        sequence.Steps.AddRange(setup);
         List<StageTarget> left = [.. targets.Select(x => x with { Position = sequence.Position ?? x.Position })];
         targets = [.. left];
         while (left.Count > 0)

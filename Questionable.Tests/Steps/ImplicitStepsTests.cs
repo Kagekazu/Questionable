@@ -30,6 +30,23 @@ public sealed class ImplicitStepsTests
         Assert.True(root.QuestSequence[0].FromGameData);
     }
 
+    [Fact]
+    public void SetupSteps_ComeFirstWithoutFlags()
+    {
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+        StageTarget setup = new(EInteractionType.CreateGearset, 0, 140, default) { Setup = new QuestStep(EInteractionType.CreateGearset, null, null, 140) };
+
+        Assert.True(ImplicitSteps.Fill(root, _ => [setup, Near]));
+
+        Assert.Equal([EInteractionType.CreateGearset, EInteractionType.Interact], root.QuestSequence[0].Steps.Select(x => x.InteractionType));
+        Assert.All(root.QuestSequence[0].Steps, x => Assert.Empty(x.CompletionQuestVariablesFlags));
+    }
+
+    [Fact]
+    public void SetupAlone_DoesNotFill() =>
+        Assert.False(ImplicitSteps.Fill(Root("""{"Sequence":1,"Steps":[]}"""),
+            _ => [new StageTarget(EInteractionType.CreateGearset, 0, 140, default) { Setup = new QuestStep(EInteractionType.CreateGearset, null, null, 140) }]));
+
     [Theory]
     [InlineData("""{"Sequence":2}""", 0)]
     [InlineData("""{"Sequence":255}""", 1)]

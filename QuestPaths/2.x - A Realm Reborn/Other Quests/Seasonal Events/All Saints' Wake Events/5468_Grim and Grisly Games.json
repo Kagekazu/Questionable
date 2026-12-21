@@ -26,17 +26,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 1369,
-      "Steps": [
-        {
-          "$": "QW: (-) (1L) (-) (-) (-) (-)",
-          "DataId": 1058691,
-          "Position": [62.28433, 39.28275, -71.73069],
-          "InteractionType": "UseItem",
-          "GroundTarget": true,
-          "ItemId": 2003819
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

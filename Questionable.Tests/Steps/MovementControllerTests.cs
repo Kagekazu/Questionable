@@ -1,5 +1,6 @@
 using Dalamud.Game.ClientState.Objects.Enums;
 using Questionable.Controller;
+using Questionable.Model.Common;
 using Xunit;
 
 namespace Questionable.Tests.Steps;
@@ -14,4 +15,10 @@ public sealed class MovementControllerTests
     [InlineData(null, false)]
     public void TargetKind_PicksRoute(ObjectKind? kind, bool byId) =>
         Assert.Equal(byId, MovementController.ById(kind));
+
+    [Theory]
+    [InlineData(EMovementType.Combat, false)]
+    [InlineData(EMovementType.Quest, null)]
+    public void CombatWalk_NeverMounts(EMovementType type, bool? useMount) =>
+        Assert.Equal(useMount, MovementController.OptionsFor(type)?.UseMount);
 }

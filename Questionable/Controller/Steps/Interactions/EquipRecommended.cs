@@ -9,6 +9,21 @@ namespace Questionable.Controller.Steps.Interactions;
 
 internal static class EquipRecommended
 {
+    internal static IReadOnlyList<uint> QuestItems(Quest quest) =>
+    [
+        .. quest.Root.QuestSequence.SelectMany(x => x.Steps)
+            .Where(x => x.InteractionType == EInteractionType.EquipItem && x.ItemId != null)
+            .Select(x => x.ItemId!.Value).Distinct(),
+    ];
+
+    internal static bool WearsAny(ReadOnlySpan<InventoryItem> equipped, IReadOnlyList<uint> items)
+    {
+        foreach (InventoryItem item in equipped)
+            if (item.ItemId != 0 && items.Contains(item.ItemId))
+                return true;
+        return false;
+    }
+
     internal static unsafe bool GearsetMatches(ref RaptureGearsetModule.GearsetEntry saved,
         ReadOnlySpan<InventoryItem> equipped, uint classJob)
     {
@@ -45,7 +60,7 @@ internal static class EquipRecommended
             if (step.InteractionType != EInteractionType.EquipRecommended)
                 return null;
 
-            return new EquipTask();
+            return new EquipTask(QuestItems(quest));
         }
     }
 
@@ -76,11 +91,11 @@ internal static class EquipRecommended
                     yield return new CreateGearset.Task();
                 }
             }
-            yield return new EquipTask();
+            yield return new EquipTask(QuestItems(quest));
         }
     }
 
-    internal sealed class EquipTask : ITask
+    internal sealed record EquipTask(IReadOnlyList<uint>? QuestItems = null) : ITask
     {
         public override string ToString() => "EquipRecommended";
     }
@@ -121,14 +136,16 @@ internal static class EquipRecommended
                     RecommendEquipModule.Instance()->SetupForClassJob(PlayerState.Instance()->CurrentClassJobId);
                     break;
                 case EGearsetUpdateSource.Stylist:
-                    SaveCurrentGearset();
+                    if (!SaveCurrentGearset(Task.QuestItems ?? []))
+                        logger.LogInformation("Wearing an item this quest put on; not saving it into the gear set");
                     break;
             }
 
             return true;
         }
 
-        private static void SaveCurrentGearset()
+        // A quest's own gear (an unfinished relic) saved into the set stays on, so it can't be handed in (1121).
+        private static bool SaveCurrentGearset(IReadOnlyList<uint> questItems)
         {
             RaptureGearsetModule* gearsets = RaptureGearsetModule.Instance();
             InventoryManager* inventory = InventoryManager.Instance();
@@ -138,15 +155,18 @@ internal static class EquipRecommended
 
             int index = gearsets->CurrentGearsetIndex;
             if (index < 0 || index >= gearsets->Entries.Length || !gearsets->IsValidGearset(index))
-                return;
+                return true;
 
             InventoryContainer* equipped = inventory->GetInventoryContainer(InventoryType.EquippedItems);
             if (equipped == null || equipped->Items == null)
                 throw new TaskException(_LE("Current equipment is unavailable."));
 
-            if (!GearsetMatches(ref gearsets->Entries[index],
-                    new ReadOnlySpan<InventoryItem>(equipped->Items, equipped->Size), player->CurrentClassJobId))
+            ReadOnlySpan<InventoryItem> items = new(equipped->Items, equipped->Size);
+            if (WearsAny(items, questItems))
+                return false;
+            if (!GearsetMatches(ref gearsets->Entries[index], items, player->CurrentClassJobId))
                 gearsets->UpdateGearset(index);
+            return true;
         }
 
         private ETaskResult FallBackToVanilla(string reason)
