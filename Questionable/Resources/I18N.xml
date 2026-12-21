@@ -14413,4 +14413,12 @@
     <Value lang="zh-cn">“{0}”的这一部分（阶段 {1}）没有路径，游戏数据也没有明确说明该做什么。请自行完成这一部分，然后再次点击开始。</Value>
     <Value lang="zh-tw">「{0}」的這一部分（階段 {1}）沒有路徑，遊戲資料也沒有明確說明該做什麼。請自行完成這一部分，然後再次點擊開始。</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/QuestController.cs -->
+    <Key>Quest paths are still loading.</Key>
+    <Value lang="en">Quest paths are still loading.</Value>
+    <Value lang="ja-jp">クエストパスを読み込み中です。</Value>
+    <Value lang="zh-cn">任务路线仍在加载中。</Value>
+    <Value lang="zh-tw">任務路線仍在載入中。</Value>
+  </Entry>
 </I18N>

@@ -1456,6 +1456,13 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     internal bool CanPrepareQuestTasks()
     {
+        // A start before the paths are in finds no quest and stops the character list.
+        if (_questRegistry.IsLoading)
+        {
+            DebugState = _L("Quest paths are still loading.");
+            return false;
+        }
+
         bool ready = _externalOperations.CanPrepareQuestTasks(out string? reason);
         if (reason != null)
             DebugState = reason;

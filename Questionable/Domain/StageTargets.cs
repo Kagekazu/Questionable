@@ -178,6 +178,19 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return new(source, 0, territoryId, default) { Setup = step };
     }
 
+    // The list can be newer than this client's game.
+    internal StageTarget? PickUp(ushort questId)
+    {
+        if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { IssuerLocation.ValueNullable: { } start } quest)
+            return null;
+
+        QuestStep step = new(EInteractionType.AcceptQuest, quest.IssuerStart.RowId, new(start.X, start.Y, start.Z), start.Territory.RowId)
+        {
+            PickUpQuestId = new QuestId(questId),
+        };
+        return new(EInteractionType.AcceptQuest, 0, start.Territory.RowId, default) { Setup = step };
+    }
+
     internal static StageTarget Supplier(StageTarget target)
     {
         QuestStep step = target.ToStep();

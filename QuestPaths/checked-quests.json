@@ -106,6 +106,7 @@
     "242": "Guildmaster, Prelate, and Plot",
     "259": "Releasing a Burden",
     "271": "Way of the Culinarian",
+    "272": "Life, Materia and Everything",
     "273": "Way of the Armorer",
     "275": "From Thigh to Neck",
     "277": "One's Own Worst Critic",
@@ -512,9 +513,12 @@
     "1622": "Mogwin's Trial",
     "1623": "Moglin's Judgment",
     "1624": "Leaving Moghome",
+    "1625": "The Road to Zenith",
     "1627": "Heart of Ice",
+    "1629": "New Winds, Old Friends",
     "1631": "Awakening in Ul'dah",
     "1633": "Ready to Fly",
+    "1635": "The Song Begins",
     "1636": "Unrest in Ishgard",
     "1638": "Ill-weather Friends",
     "1642": "In Search of the Soleil",
@@ -525,6 +529,8 @@
     "1652": "Lost in the Lifestream",
     "1653": "Tataru's Surprise",
     "1654": "Onward to Sharlayan",
+    "1658": "Leaving Idyllshire",
+    "1659": "Matoya's Cave",
     "1661": "An Eye for Aether",
     "1662": "Hour of Departure",
     "1664": "Systematic Exploration",
@@ -846,6 +852,8 @@
     "2462": "Crossing the Velodyna",
     "2464": "The Fires Fade",
     "2465": "Bereft of Hearth and Home",
+    "2466": "Divide and Conquer",
+    "2467": "Lies, Damn Lies, and Pirates",
     "2468": "Tales from the Far East",
     "2477": "Open Water",
     "2478": "Boys with Boats",
@@ -855,12 +863,15 @@
     "2490": "Tide Goes in, Imperials Go Out",
     "2497": "Daughter of the Deep",
     "2499": "All the Little Angels",
+    "2502": "An Impossible Dream",
     "2503": "Stars in the Dark",
     "2505": "The Heart of Nations",
+    "2506": "A Trial Before the Trial",
     "2508": "The Children of Azim",
     "2509": "The Labors of Magnai",
     "2510": "For Love of the Moon",
     "2512": "The Undying Ones",
+    "2513": "A Final Peace",
     "2514": "As the Gods Will",
     "2517": "In Crimson They Walked",
     "2518": "The Hour of Reckoning",
@@ -869,12 +880,14 @@
     "2522": "The Doma Within",
     "2523": "On the Eve of Destiny",
     "2527": "While You Were Away",
+    "2531": "The Lure of the Dream",
     "2533": "The Silence of the Gods",
     "2535": "Strong and Unified",
     "2538": "The Road Home",
     "2539": "For the Living and the Dead",
     "2540": "Above the Churning Waters",
     "2541": "The Path Forward",
+    "2542": "With Tired Hands We Toil",
     "2545": "Raubahn's Invitation",
     "2546": "Liberty or Death",
     "2547": "The Lady in Red",
@@ -1129,14 +1142,17 @@
     "3298": "The Time Left to Us",
     "3299": "Tears on the Sand",
     "3301": "Warrior of Darkness",
+    "3307": "Sul Uin's Request",
     "3308": "Ys Iala's Errand",
     "3315": "Spore Sweeper",
     "3318": "A Resounding Roar",
+    "3319": "Memento of a Friend",
     "3321": "The Wheel Turns",
     "3325": "A Day in the Neighborhood",
     "3326": "A Helping Hand",
     "3328": "Saying Good-bye",
     "3331": "An Unwanted Proposal",
+    "3332": "Put to the Proof",
     "3333": "Into the Wood",
     "3338": "The Aftermath",
     "3341": "Bearing with It",
@@ -1204,6 +1220,7 @@
     "3479": "Seeing Eye to Eye",
     "3483": "In Pursuit of Knowledge",
     "3488": "Water Palaver",
+    "3511": "Charmless Man",
     "3515": "Flowering Friendships",
     "3516": "My Heart Will (Not) Go On",
     "3519": "Scattered to the Winds",
@@ -1262,8 +1279,10 @@
     "3632": "Paradise Fallen",
     "3639": "The Duergar's Tewel",
     "3641": "That None Shall Ever Again",
+    "3642": "A Breath of Respite",
     "3644": "Reassuring the Masses",
     "3645": "In His Garden",
+    "3653": "A Greater Purpose",
     "3655": "The Crystalline Mean",
     "3656": "The Great Deceiver",
     "3657": "Slither Along",
@@ -1591,6 +1610,7 @@
     "4408": "Returning Home",
     "4412": "Beyond the Depths of Despair",
     "4415": "Warm Hearts, Rekindled Hopes",
+    "4416": "Simple Pleasures",
     "4417": "Under His Wing",
     "4422": "In Search of Hermes",
     "4424": "Lives Apart",
@@ -1768,6 +1788,7 @@
     "4848": "Enter the Viper",
     "4864": "The Rite of Succession",
     "4866": "A Festive People",
+    "4870": "Knowing the Hanuhanu",
     "4872": "Traders of Happiness",
     "4874": "Mablu's Dream",
     "4875": "A Premium Deal",
@@ -1780,6 +1801,7 @@
     "4890": "The Feat of Proof",
     "4892": "An Echo of Madness",
     "4895": "The Feat of Ice",
+    "4896": "The Promise of Peace",
     "4898": "Village of the Hunt",
     "4899": "A History of Violence",
     "4900": "The Feat of Repast",
@@ -1797,11 +1819,15 @@
     "4928": "A Royal Welcome",
     "4929": "A Day in the Life",
     "4938": "Little Footfalls",
+    "4941": "At a Crossroads",
     "4943": "A Comforting Hand",
     "4944": "Unto the Summit",
     "4946": "A New Family",
     "4949": "Those Who Live Forever",
     "4950": "In Serenity and Sorrow",
+    "4951": "The Land of Dreams",
+    "4953": "The Sanctuary of the Strong",
+    "4956": "An Explorer's Delight",
     "4957": "In Search of Discovery",
     "4958": "A Journey Never-ending",
     "4963": "Yaana's Yarn",
@@ -2550,5 +2576,146 @@
     "5486": 5487,
     "5490": 5491,
     "5510": 5520
+  },
+  "PickUps": {
+    "272": {
+      "1": [
+        638
+      ]
+    },
+    "1625": {
+      "255": [
+        1823
+      ]
+    },
+    "1629": {
+      "1": [
+        1835
+      ]
+    },
+    "1635": {
+      "255": [
+        1828
+      ]
+    },
+    "1658": {
+      "1": [
+        1945
+      ]
+    },
+    "1659": {
+      "1": [
+        1963
+      ]
+    },
+    "2466": {
+      "2": [
+        2655
+      ]
+    },
+    "2467": {
+      "1": [
+        2661
+      ]
+    },
+    "2502": {
+      "1": [
+        2760
+      ]
+    },
+    "2506": {
+      "2": [
+        2771
+      ]
+    },
+    "2513": {
+      "1": [
+        2791
+      ]
+    },
+    "2531": {
+      "1": [
+        2821
+      ]
+    },
+    "2542": {
+      "1": [
+        2842
+      ]
+    },
+    "3307": {
+      "1": [
+        3395
+      ]
+    },
+    "3319": {
+      "1": [
+        3427
+      ]
+    },
+    "3332": {
+      "1": [
+        3656
+      ]
+    },
+    "3511": {
+      "255": [
+        3503
+      ]
+    },
+    "3642": {
+      "2": [
+        3537
+      ]
+    },
+    "3653": {
+      "1": [
+        3593,
+        3594,
+        3592
+      ]
+    },
+    "4416": {
+      "255": [
+        4259,
+        4257
+      ]
+    },
+    "4870": {
+      "255": [
+        5064,
+        5081
+      ]
+    },
+    "4896": {
+      "1": [
+        5055,
+        5047
+      ]
+    },
+    "4941": {
+      "2": [
+        5159
+      ],
+      "3": [
+        5156
+      ]
+    },
+    "4951": {
+      "1": [
+        5174
+      ]
+    },
+    "4953": {
+      "1": [
+        5176
+      ]
+    },
+    "4956": {
+      "1": [
+        5178,
+        5179
+      ]
+    }
   }
 }

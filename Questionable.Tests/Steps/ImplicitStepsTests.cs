@@ -160,6 +160,7 @@ public sealed class ImplicitStepsTests
         Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
         Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
         Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
+        Assert.All(listed.PickUps ?? [], x => Assert.True(listed.Quests.ContainsKey(x.Key)));
     }
 
     [Fact]
@@ -229,6 +230,19 @@ public sealed class ImplicitStepsTests
         Assert.Equal(filled ? Vector3.One : null, root.QuestSequence[0].Steps[0].Position);
         root.QuestSequence[0].Steps[0].Position = null;
         Assert.Equal(!filled, ImplicitSteps.Place(root, (_, _) => null));
+    }
+
+    [GameDataFact]
+    public void PickUp_AcceptsAtQuestGiver()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+
+        QuestStep step = GameStages.Create(gameData).PickUp(1431)!.Value.Setup!;
+
+        Assert.Equal((EInteractionType.AcceptQuest, 1005411u, 128u), (step.InteractionType, step.DataId!.Value, step.TerritoryId));
+        Assert.Equal(new QuestId(1431), step.PickUpQuestId);
+        Assert.Null(GameStages.Create(gameData).PickUp(65000));
     }
 
     [GameDataFact]

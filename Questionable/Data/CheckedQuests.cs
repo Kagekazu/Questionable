@@ -2,7 +2,8 @@ using System.Text.Json;
 
 namespace Questionable.Data;
 
-internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<ushort> NotInterruptible, Dictionary<ushort, ushort> NextQuests)
+internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<ushort> NotInterruptible, Dictionary<ushort, ushort> NextQuests,
+    Dictionary<ushort, Dictionary<byte, ushort[]>>? PickUps = null)
 {
     internal const string FileName = "checked-quests.json";
 
@@ -27,4 +28,7 @@ internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<
             root.QuestSequence[^1].NextQuestId = new QuestId(next);
         return root;
     }
+
+    internal IReadOnlyList<ushort> PickUpsOf(ushort questId, byte stage) =>
+        PickUps?.GetValueOrDefault(questId)?.GetValueOrDefault(stage) ?? [];
 }
