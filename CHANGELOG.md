@@ -2,7 +2,7 @@
 - Feature: The Profiles page now lists your AutoRetainer characters at the title screen too, each with a button to log in to it. The button also switches characters in game. Needs Lifestream. -Kage
 - Change: Questionable now needs MappingTheRealm 1.2.3.4 or newer for all movement. vnavmesh is no longer needed. -Kage
 - Change: Questionable now takes most simple quest steps straight from the game instead of from a written path, so they can't go out of date: talking to NPCs, using quest items, emotes, actions, /say, many fights, duties, quest battles, and crafting, gathering or fishing the items a quest asks for. -Kage
-- Change: Questionable now attunes aetherytes, aethernet shards and chocobo porters you don't have yet when you pass them, plus the aetheryte and porter nearest to the quest when you arrive in a new zone. With "Pick up aether currents" on, it picks those up on the way too. -Kage
+- Change: Questionable now attunes aetherytes, aethernet shards and chocobo porters you don't have yet when you pass them, plus the aetheryte and porter nearest to the quest when you arrive in a new zone. With "Pick up aether currents" on, it also picks up currents when a quest brings you close, and fetches the last ones once the quests that open up the zone are done. -Kage
 - Change: When Questionable can't tell what to do next in a quest, it now stops and tells you which part to do yourself, instead of waiting without a word. -Kage
 - Change: When a quest asks you something Questionable has no set answer for, it now picks the first answer, or Yes, instead of waiting for you. -Kage
 - Change: When a quest can't be done on an allied society mount, Questionable gets off it and lets MappingTheRealm travel, instead of always teleporting. -Kage
@@ -16,6 +16,7 @@
 - Bug fix: Fights on the way no longer trip Questionable up: it doesn't keep bumping into an object when a fight starts right at it, doesn't wait at a quest spot for an ambush you already won, and walks back after a fight that ended further away instead of stopping with "Too far away". -Kage
 - Bug fix: Questionable no longer stands still in a fight when the enemies are far away and Boss Mod or Wrath Combo is your combat plugin. It now walks closer, without mounting, until it can target them. -Kage
 - Bug fix: With Stylist managing your gear, Questionable no longer saves a quest's own gear (such as an unfinished relic weapon) into your gear set, which kept it equipped and stopped the hand-in. -Kage
+- Bug fix: Questionable no longer gets held up at the chocobo porter in Gridania, Limsa Lominsa or Ul'dah when it also offers you a quest. -Kage
 - Bug fix: Questionable no longer stands still in a quest battle when you press Start while the game is already asking you to enter it. -Kage
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage
 - Bug fix: Questionable no longer stands still when an NPC first offers to complete another quest you finished. It now hands that quest in and carries on. -Kage

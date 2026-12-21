@@ -1,7 +1,10 @@
 using System.Numerics;
 using Questionable.Controller.Steps.Common;
+using Questionable.Data;
+using Questionable.Domain;
 using Questionable.Model.Common;
 using Questionable.Model.Questing;
+using Questionable.Tests.TestData;
 using Xunit;
 using static Questionable.Controller.Steps.Common.AttuneNearby;
 
@@ -30,6 +33,30 @@ public sealed class AttuneNearbyTests
         Assert.Equal([(EKind.AethernetShard, 10f), (EKind.AetherCurrent, 20f), (EKind.Aetheryte, 40f)],
             spots.Select(x => (x.Kind, x.Position.X)));
     }
+
+    [Theory]
+    [InlineData(140, 1)]
+    [InlineData(160, 0)]
+    public void Current_PickedFromFurtherAway(float distance, int expected) =>
+        Assert.Equal(expected, Pick(Missing(unlocks: [Unlock(EKind.AetherCurrent, 4, distance), Unlock(EKind.Porter, 5, distance)]), Vector3.Zero).Count);
+
+    [Fact]
+    public void Currents_GoOneAtATime()
+    {
+        Spot porter = new(EKind.Porter, 5, 1, default), near = new(EKind.AetherCurrent, 6, 2, default), far = near with { DataId = 7 };
+
+        Assert.Equal([porter], NextGroup([near, porter, far]));
+        Assert.Equal([near], NextGroup([near, far]));
+        Assert.Empty(NextGroup([]));
+    }
+
+    [Theory]
+    [InlineData(1608, true, 0, 1)]
+    [InlineData(1608, false, 0, 0)]
+    [InlineData(1, true, 0, 0)]
+    [InlineData(1, false, 397, 1)]
+    public void Leftovers_OnlyForZoneJustOpened(ushort previous, bool mainScenario, uint zone, int expected) =>
+        Assert.Equal(expected, ZonesToFinish(TestQuestInfo.Create(9, mainScenario: mainScenario, previous: new PreviousQuestInfo(new QuestId(previous))), zone).Count());
 
     [Theory]
     [InlineData(true, true, true, 1)]

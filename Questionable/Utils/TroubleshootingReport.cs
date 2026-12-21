@@ -100,8 +100,8 @@ internal static class TroubleshootingReport
     private static readonly string[] TravelRows =
     [
         "UseMount", "UseFlight", "MountId", "UseSprint", "MinRunDistance", "MinMountDistance", "MaxWalkDistance",
-        "MinimumGilReserve", "UseAetherytes", "UseAethernet", "UseWarps", "UseChocoboPorter", "UseConnectionCheck",
-        "UseMountRoulette",
+        "MinimumGilReserve", "UsePaidTravelSavingsThreshold", "MinimumPaidTravelSavingsSeconds", "UseAetherytes",
+        "MinimumTeleportDistance", "UseAethernet", "UseWarps", "UseChocoboPorter", "UseMountRoulette",
     ];
 
     // The rest of the file has other characters' ids.

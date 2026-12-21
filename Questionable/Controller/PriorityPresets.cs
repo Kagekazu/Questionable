@@ -271,11 +271,12 @@ internal sealed class PriorityPresets(
             new("Primals", _T<JournalCategory>(16), QuestData.HardModePrimals.Cast<ElementId>().ToList()),
             new("CrystalTower", _T<JournalCategory>(18), QuestData.CrystalTowerQuests.Cast<ElementId>().ToList()),
             new("CustomDeliveries", _T<Addon>(5700), unlockCustomDeliveries),
-            Currents(1, GetAetherCurrentQuests(397, 398, 399, 400, 401)),
-            Currents(2, GetAetherCurrentQuests(612, 613, 614, 620, 621, 622)),
-            Currents(3, GetAetherCurrentQuests(813, 814, 815, 816, 817, 818)),
-            Currents(4, GetAetherCurrentQuests(956, 957, 958, 959, 960, 961)),
-            Currents(5, GetAetherCurrentQuests(1187, 1188, 1189, 1190, 1191, 1192)),
+            .. questData.GetAll().OfType<AetherCurrentZoneInfo>().OrderBy(x => x.SortKey).GroupBy(x => (uint)x.Expansion).OrderBy(x => x.Key)
+                .Select(x => Currents(x.Key,
+                [
+                    .. x.SelectMany(zone => (ElementId[])
+                        [zone.QuestId, .. questData.AetherCurrentQuestsByTerritory.GetValueOrDefault(zone.QuestId.Value, [])]),
+                ])),
             Role("RoleQuestsTank", 1082, Job.PLD),
             Role("RoleQuestsHealer", 1083, Job.WHM),
             Role("RoleQuestsMelee", 1084, Job.MNK),
@@ -299,13 +300,4 @@ internal sealed class PriorityPresets(
         }
     }
 
-    private List<ElementId> GetAetherCurrentQuests(params uint[] territories)
-    {
-        return territories
-            .SelectMany(t => GetZoneEntry(t).Concat(questData.AetherCurrentQuestsByTerritory.GetValueOrDefault(t, [])))
-            .ToList();
-
-        static IEnumerable<ElementId> GetZoneEntry(uint territory) =>
-            QuestData.AetherCurrentZoneQuests.ContainsKey((ushort)territory) ? [new AetherCurrentId((ushort)territory)] : [];
-    }
 }

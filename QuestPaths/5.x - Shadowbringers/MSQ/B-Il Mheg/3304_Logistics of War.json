@@ -40,12 +40,6 @@
       "TerritoryId": 813,
       "Steps": [
         {
-          "DataId": 2010032,
-          "Position": [-619.6537, 51.499146, -199.11499],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818231
-        },
-        {
           "InteractionType": "AttuneAetheryte",
           "Aetheryte": "Lakeland - Ostall Imperative"
         },

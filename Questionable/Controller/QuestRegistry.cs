@@ -28,6 +28,7 @@ internal sealed class QuestRegistry : IDisposable
 
     private readonly ICallGateProvider<object> _reloadDataIpc;
     private readonly StageTargets _stageTargets;
+    private readonly AetherCurrentData _aetherCurrents;
     private readonly TerritoryData _territoryData;
     private CancellationTokenSource? _projectLoad;
 
@@ -41,8 +42,10 @@ internal sealed class QuestRegistry : IDisposable
         Configuration configuration,
         IFramework framework,
         IChatGui chatGui,
-        StageTargets stageTargets)
+        StageTargets stageTargets,
+        AetherCurrentData aetherCurrents)
     {
+        _aetherCurrents = aetherCurrents;
         _stageTargets = stageTargets;
         _framework = framework;
         _pluginInterface = pluginInterface;
@@ -137,7 +140,7 @@ internal sealed class QuestRegistry : IDisposable
     private void AddUntested()
     {
         if (!_configuration.General.TryQuestsWithoutPath || _projectLoad != null ||
-            _quests.Values.All(x => x.Source == Quest.ESource.UserDirectory))
+            _quests.Values.All(x => x.Source is Quest.ESource.UserDirectory or Quest.ESource.Assembly))
             return;
 
         int count = 0;
@@ -158,6 +161,38 @@ internal sealed class QuestRegistry : IDisposable
         _logger.LogInformation("Added {Count} untested quests without a path", count);
     }
 
+    private void AddCurrentZones()
+    {
+        if (_quests.Count == 0)
+            return;
+
+        foreach (AetherCurrentZoneInfo zone in _questData.GetAll().OfType<AetherCurrentZoneInfo>())
+        {
+            uint territoryId = zone.QuestId.Value;
+            _quests.TryAdd(zone.QuestId, new Quest
+            {
+                Id = zone.QuestId,
+                Root = new()
+                {
+                    QuestSequence =
+                    [
+                        new()
+                        {
+                            Sequence = 0,
+                            Steps =
+                            [
+                                .. _aetherCurrents.Spots(territoryId).Select(x =>
+                                    new QuestStep(EInteractionType.AttuneAetherCurrent, x.DataId, x.Position, territoryId) { AetherCurrentId = x.Id }),
+                            ],
+                        },
+                    ],
+                },
+                Info = zone,
+                Source = Quest.ESource.Assembly,
+            });
+        }
+    }
+
     public void UpdateUntested()
     {
         foreach (ElementId id in _quests.Values.Where(x => x.Source == Quest.ESource.GameData).Select(x => x.Id).ToList())
@@ -169,6 +204,7 @@ internal sealed class QuestRegistry : IDisposable
     private void FinishReload()
     {
         AddUntested();
+        AddCurrentZones();
         LoadCfcIds();
         ValidateQuests();
         Reloaded?.Invoke(this, EventArgs.Empty);

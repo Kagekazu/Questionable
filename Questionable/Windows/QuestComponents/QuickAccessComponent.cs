@@ -199,7 +199,7 @@ internal sealed class QuickAccessComponent
     private static readonly string[] LoggedPlugins = ["Questionable", "MappingTheRealm"];
 
     private static readonly string[] HelperPlugins =
-        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "vnavmesh", "WahTools", "WrathCombo"];
+        ["Artisan", "AutoDuty", "GatherChill", "Mogmail", "WahTools", "WrathCombo"];
 
     private static readonly string[] ProblemPlugins = ["BossMod", "BossModReborn"];
 

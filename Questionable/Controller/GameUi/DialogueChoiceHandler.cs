@@ -354,6 +354,13 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
                 Prompt = ExcelRef.FromKey("TEXT_CHOCOBOTAXISTAND_00000_Q1_000_1"),
                 Answer = ExcelRef.FromKey("TEXT_CHOCOBOTAXISTAND_00000_A1_000_3"),
             }));
+            // A keep that also offers a quest asks what you came for first (1000136).
+            dialogueChoices.Add(new(quest, new()
+            {
+                Type = EDialogChoiceType.List,
+                ExcelSheet = "Addon",
+                Answer = ExcelRef.FromRowId(102381), // Chocobo Porter
+            }));
         }
 
         if (favoredAetherytes.Exists(x =>

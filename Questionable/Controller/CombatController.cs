@@ -538,10 +538,7 @@ internal sealed class CombatController : IDisposable
 
         float distance = Vector3.Distance(playerPosition.Value, target.Position);
         if (distance > MaxTargetRange)
-        {
-            _logger.LogInformation("Moving to target, distance: {Distance:N2}", distance);
             MoveToTarget(target);
-        }
         else
         {
             _logger.LogInformation("Setting target to {TargetName} ({TargetId:X8})", target.Name.ToString(),

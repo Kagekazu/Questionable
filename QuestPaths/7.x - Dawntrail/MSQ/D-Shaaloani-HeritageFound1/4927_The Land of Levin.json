@@ -32,12 +32,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
-          "DataId": 2013964,
-          "Position": [397.8789, 145.34216, 224.2008],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818464
-        },
-        {
           "DataId": 2013819,
           "Position": [485.83203, 147.50891, 184.22205],
           "InteractionType": "Interact",

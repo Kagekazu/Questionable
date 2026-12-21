@@ -9,20 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010034,
-          "Position": [650.5377, 0.3508911, 556.38965],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818238
-        },
-        {
-          "DataId": 1027286,
-          "Position": [626.1234, 3.237296, 471.97668],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

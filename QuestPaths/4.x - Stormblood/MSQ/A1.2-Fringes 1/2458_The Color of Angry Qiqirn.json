@@ -18,24 +18,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 620,
-      "Steps": [
-        {
-          "DataId": 2007978,
-          "Position": [-271.2597, 157.91565, -280.2625],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818151
-        },
-        {
-          "Position": [-281.3983, 200.71988, -294.9439],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            7555,
-            8047
-          ]
-        }
-      ]
+      "Position": [-281.3983, 200.71988, -294.9439],
+      "Steps": []
     },
     {
       "Sequence": 4,

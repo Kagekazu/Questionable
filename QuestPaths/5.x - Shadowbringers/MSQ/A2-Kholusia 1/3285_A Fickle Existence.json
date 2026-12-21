@@ -37,20 +37,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "DataId": 2010038,
-          "Position": [-651.1788, -0.015319824, 588.4031],
-          "InteractionType": "AttuneAetherCurrent",
-          "AetherCurrentId": 2818242
-        },
-        {
-          "DataId": 1029823,
-          "Position": [-330.40363, 19.081778, 389.27283],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }
