@@ -194,15 +194,16 @@ internal sealed class QuestRegistry : IDisposable
             {
                 try
                 {
-                    uint count = AddChecked(CheckedQuests.ReadFrom(pathProjectDirectory), Quest.ESource.ProjectDirectory);
+                    uint files = 0, listed = AddChecked(CheckedQuests.ReadFrom(pathProjectDirectory), Quest.ESource.ProjectDirectory);
                     foreach (string expansionFolder in ExpansionData.ExpansionFolders.Values)
                     {
-                        count += LoadFromDirectory(
+                        files += LoadFromDirectory(
                             new(Path.Combine(pathProjectDirectory.FullName, expansionFolder)),
                             Quest.ESource.ProjectDirectory,
                             LogLevel.Trace);
                     }
-                    _logger.LogInformation("Loaded {Count} quests from project directory", count);
+                    _logger.LogInformation("Loaded {Count} quests from project directory ({Files} path files, {Listed} from game data)",
+                        listed + files, files, listed);
                 }
                 catch (Exception e)
                 {
@@ -292,10 +293,11 @@ internal sealed class QuestRegistry : IDisposable
 
         _projectLoad = null;
         load.Dispose();
-        uint count = AddChecked(listed, Quest.ESource.ProjectDirectory) + (uint)quests.Count;
+        uint fromGame = AddChecked(listed, Quest.ESource.ProjectDirectory);
         foreach (ParsedQuest quest in quests)
             AddQuest(quest, Quest.ESource.ProjectDirectory);
-        _logger.LogInformation("Loaded {Count} quests from project directory", count);
+        _logger.LogInformation("Loaded {Count} quests from project directory ({Files} path files, {Listed} from game data)",
+            fromGame + quests.Count, quests.Count, fromGame);
         LoadFromUserDirectory();
         FinishReload();
     }

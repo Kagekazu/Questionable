@@ -179,6 +179,11 @@ internal sealed class DebugConfigComponent
             }
         }
 
+        DrawCheckbox(_L("Compare quest icons with the paths"),
+            () => Configuration.Advanced.LogQuestMarkers,
+            value => Configuration.Advanced.LogQuestMarkers = value,
+            _L("At every step, writes down which targets show a quest icon, next to the target the path names. Quests run as usual. The file is marker-log.tsv in Questionable's config folder."));
+
         bool showStatusInfo = DrawCheckbox(_L("Draw additional status information"),
             () => Configuration.Advanced.AdditionalStatusInformation,
             value => Configuration.Advanced.AdditionalStatusInformation = value);
