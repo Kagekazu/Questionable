@@ -15,17 +15,12 @@
     },
     {
       "Sequence": 2,
-      "Steps": [
-        {
-          "Position": {
-            "X": -30.0239,
-            "Y": 35.298462,
-            "Z": -258.165
-          },
-          "TerritoryId": 133,
-          "InteractionType": "WalkTo"
-        }
-      ]
+      "Position": {
+        "X": -30.0239,
+        "Y": 35.298462,
+        "Z": -258.165
+      },
+      "Steps": []
     },
     {
       "Sequence": 3,

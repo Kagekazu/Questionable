@@ -24,14 +24,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 351,
-      "Steps": [
-        {
-          "DataId": 2015512,
-          "InteractionType": "Interact",
-          "$": "auto: lua EOBJECT4 -> 2015512 (path to the unmoored isle)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

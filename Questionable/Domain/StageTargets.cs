@@ -15,6 +15,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const byte Bystander = 255;
     private const byte EnterArea = 10;
     private const uint DutyCleared = 5_010_000;
+    private const uint ZoneEntered = 5_020_000;
     private const uint JobItem = 100;
     private const int MaxFlags = 8;
     private const uint RaidContent = 5;
@@ -375,6 +376,19 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) && !IsAmbush(here) ? enemiesOf() : [];
         Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
         Listener[] objects = [.. wanted.Where(x => enemies.Count == 0 || !IsEnemy(x.Id))];
+        if (objects.Any(x => x.Id == ZoneEntered))
+        {
+            // Whoever is listed next to the zone takes the player there (3160).
+            objects = [.. objects.Where(x => x.Id != ZoneEntered)];
+            if (objects.Length == 0)
+                return enemies.Count == 0 && stageMarkers is [{ Id: 0 } entry]
+                    ? [new(EInteractionType.WalkTo, 0, entry.TerritoryId, entry.Position) { EntersZone = true }] : [];
+            // Any one of several is enough, and each would wait for a flag of its own (3015).
+            if (objects.DistinctBy(x => x.Id).Count() > 1)
+                return [];
+            stageMarkers = [.. stageMarkers.Where(x => x.Id != 0)];
+        }
+
         if (wanted.Length > 0 && objects.All(x => x.Id >= FirstTrigger))
             return Area(objects, stageMarkers, enemies) is { } area ? [area] : [];
 
@@ -448,6 +462,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public IReadOnlyList<uint>? Enemies { get; init; }
     public uint? Duty { get; init; }
     public bool Manual { get; init; }
+    public bool EntersZone { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
 

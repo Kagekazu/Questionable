@@ -39,7 +39,7 @@ internal static class ImplicitSteps
                 filled &= !sequence.Unfilled;
             }
 
-            last = sequence.Steps.LastOrDefault(x => x.Position != null) ?? last;
+            last = sequence.Steps.LastOrDefault(x => x.Position != null || x.TargetTerritoryId != null) ?? last;
         }
 
         return filled;
@@ -63,8 +63,8 @@ internal static class ImplicitSteps
         {
             StageTarget next = last == null
                 ? left[0]
-                : left.OrderBy(x => x.Todo).ThenBy(x => x.TerritoryId == last.TerritoryId
-                    ? Vector3.Distance(x.Position, last.Position!.Value)
+                : left.OrderBy(x => x.Todo).ThenBy(x => last.Position is { } from && x.TerritoryId == last.TerritoryId
+                    ? Vector3.Distance(x.Position, from)
                     : float.MaxValue).First();
             left.Remove(next);
             uint zone = last?.TargetTerritoryId ?? last?.TerritoryId ?? 0;
@@ -72,6 +72,8 @@ internal static class ImplicitSteps
             // The marker is inside the duty; the player queues from where the last step ended.
             if (next.Duty != null)
                 last.TerritoryId = zone;
+            if (next.EntersZone && zone > 1 && zone != next.TerritoryId)
+                (last.TerritoryId, last.TargetTerritoryId, last.Position) = (zone, (ushort)next.TerritoryId, null);
             // Waiting for a bit the target never sets would never end (4395).
             var tick = next.Progress ?? new(5, (byte)(128 >> targets.IndexOf(next)));
             if (targets.Count > 1 && tick.Mask > 0)

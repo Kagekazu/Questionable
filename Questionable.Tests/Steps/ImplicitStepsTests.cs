@@ -220,6 +220,25 @@ public sealed class ImplicitStepsTests
     }
 
     [Theory]
+    [InlineData(140u, 140u, 212)]
+    [InlineData(212u, 212u, null)]
+    public void ZoneEntry_LeavesFromLastZone(uint from, uint zone, int? target)
+    {
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""", """{"Sequence":2,"Steps":[]}""", """{"Sequence":3,"Steps":[]}""");
+
+        Assert.True(ImplicitSteps.Fill(root, x => x switch
+        {
+            1 => [Near with { TerritoryId = from }],
+            2 => [new StageTarget(EInteractionType.WalkTo, 0, 212, Vector3.One) { EntersZone = true }],
+            _ => [new StageTarget(EInteractionType.Duty, 0, 0, default) { Duty = 92 }],
+        }));
+
+        QuestStep step = root.QuestSequence[1].Steps[0];
+        Assert.Equal((zone, target, target == null), (step.TerritoryId, (int?)step.TargetTerritoryId, step.Position != null));
+        Assert.Equal(212u, root.QuestSequence[2].Steps[0].TerritoryId);
+    }
+
+    [Theory]
     [InlineData("Interact", true)]
     [InlineData("WaitForNpcAtPosition", false)]
     public void MissingPosition_FilledForNpcCalls(string type, bool filled)

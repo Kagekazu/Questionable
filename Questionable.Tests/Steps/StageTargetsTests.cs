@@ -99,6 +99,24 @@ public sealed class StageTargetsTests
         Assert.Empty(Find([new(2, 0, 5_000_001, 15)], [new(2, 0, 132, Here)]));
 
     [Fact]
+    public void ZoneEntry_GoesToZone() =>
+        Assert.Equal([new StageTarget(EInteractionType.WalkTo, 0, 212, Here) { EntersZone = true }],
+            Find([new(2, 0, 5_020_000, 15), new(2, 255, Other, 1)], [new(2, 0, 212, Here)]));
+
+    [Fact]
+    public void ZoneEntryWithNpc_TalksToNpc()
+    {
+        StageTarget target = Assert.Single(Find([new(2, 0, 5_020_000, 15), new(2, 0, Npc, 1)], [new(2, 0, 833, There)], [new(2, Npc, 132, Here)]));
+
+        Assert.Equal((EInteractionType.Interact, Npc, 132u, false), (target.Type, target.DataId, target.TerritoryId, target.EntersZone));
+    }
+
+    [Fact]
+    public void ZoneEntryWithSeveralNpcs_LeftOut() =>
+        Assert.Empty(Find([new(2, 0, 5_020_000, 15), new(2, 0, Npc, 1), new(2, 0, Other, 1)], [new(2, 0, 833, There)],
+            [new(2, Npc, 132, Here), new(2, Other, 132, There)]));
+
+    [Fact]
     public void ItemTarget_UsesItem()
     {
         StageTarget target = Assert.Single(Find([new(2, 0, Npc, 8)], [new(2, Npc, 132, Here)],

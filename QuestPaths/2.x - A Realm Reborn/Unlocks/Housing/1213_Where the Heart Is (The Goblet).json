@@ -13,22 +13,15 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 140,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "Position": [316.94064, 67.1549, 237],
-          "InteractionType": "WalkTo",
-          "TargetTerritoryId": 341,
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "ExcelSheet": "Addon",
-              "Prompt": 6347,
-              "Answer": 6349
-            }
-          ]
+          "Type": "List",
+          "ExcelSheet": "Addon",
+          "Prompt": 6347,
+          "Answer": 6349
         }
-      ]
+      ],
+      "Steps": []
     },
     {
       "Sequence": 3,
