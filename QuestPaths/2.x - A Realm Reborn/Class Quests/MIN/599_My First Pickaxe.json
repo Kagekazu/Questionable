@@ -38,23 +38,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 5106,
-              "ItemCount": 10
-            }
-          ]
-        },
-        {
-          "DataId": 1002298,
-          "TerritoryId": 131,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

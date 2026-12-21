@@ -195,6 +195,15 @@ public sealed class ImplicitStepsTests
         Assert.Equal(["CompleteQuest 1047097"], Steps(4997, 255));
         Assert.Equal(["EquipRecommended ", "Gather 5124", "CompleteQuest 1002298"], Steps(602, 255));
         Assert.True(stages.NeedsPath(4997));
+        Assert.Equal(["Craft 2670", "Craft 3322", "CompleteQuest 1003818"], Steps(590, 255));
+        Assert.Equal((5276u, 12, EItemQuality.Any), Craft(135));
+        Assert.Equal((3823u, 1, EItemQuality.HQ), Craft(593));
+
+        (uint, int, EItemQuality) Craft(ushort id)
+        {
+            QuestStep step = stages.For(id, 255)[0].Setup!;
+            return (step.ItemId!.Value, step.ItemCount!.Value, step.ItemQuality);
+        }
     }
 
     [GameDataFact]
