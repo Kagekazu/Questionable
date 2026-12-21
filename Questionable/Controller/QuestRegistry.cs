@@ -156,11 +156,12 @@ internal sealed class QuestRegistry : IDisposable
         _logger.LogInformation("Added {Count} untested quests without a path", count);
     }
 
-    private List<Ready> Untested(Func<ElementId, bool> skip)
+    private List<Ready> Untested(Func<ElementId, bool> skip, CancellationToken token = default)
     {
         List<Ready> found = [];
         foreach (IQuestInfo info in _questData.GetAll())
         {
+            token.ThrowIfCancellationRequested();
             if (info.QuestId is not QuestId { Value: var id } || skip(info.QuestId) ||
                 QuestFunctions.IsQuestRemoved(info.QuestId) || _stageTargets.NeedsPath(id))
                 continue;
@@ -293,7 +294,7 @@ internal sealed class QuestRegistry : IDisposable
                 }
 
                 HashSet<ElementId> known = [.. listed.Select(x => x.Id), .. quests.Select(x => x.QuestId)];
-                List<Ready>? untested = _configuration.General.TryQuestsWithoutPath ? Untested(known.Contains) : null;
+                List<Ready>? untested = _configuration.General.TryQuestsWithoutPath ? Untested(known.Contains, token) : null;
                 await _framework.RunOnFrameworkThread(() => ApplyProject(listed, quests, untested, load)).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
