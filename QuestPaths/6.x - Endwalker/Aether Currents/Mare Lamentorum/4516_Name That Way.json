@@ -17,21 +17,18 @@
       "Steps": [
         {
           "DataId": 1041745,
-          "Position": [66.23938, -133.00002, -432.8222],
           "InteractionType": "Interact",
           "Comment": "Cheerful Loporrit",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1041746,
-          "Position": [-85.83203, -133.0356, -507.1336],
           "InteractionType": "Interact",
           "Comment": "Stern Loporrit",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1041744,
-          "Position": [-110.12439, -133.07341, -556.7865],
           "InteractionType": "Interact",
           "Comment": "Easygoing Loporrit",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]

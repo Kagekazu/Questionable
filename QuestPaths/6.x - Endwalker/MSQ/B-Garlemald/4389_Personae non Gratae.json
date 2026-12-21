@@ -13,35 +13,30 @@
       "Steps": [
         {
           "DataId": 1037716,
-          "Position": [524.43726, -36.65, -186.69415],
           "InteractionType": "Interact",
           "Comment": "Caeso",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1037718,
-          "Position": [512.62683, -36.65, -160.3266],
           "InteractionType": "Interact",
           "Comment": "Octavia",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 1037715,
-          "Position": [500.57214, -36.65, -178.85101],
           "InteractionType": "Interact",
           "Comment": "Sabinianus",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1037717,
-          "Position": [495.35352, -36.06746, -205.1576],
           "InteractionType": "Interact",
           "Comment": "Marcellinus",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2012062,
-          "Position": [512.1679, -34.82775, -201.7169],
           "InteractionType": "Interact",
           "Comment": "Magitek Radio",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]

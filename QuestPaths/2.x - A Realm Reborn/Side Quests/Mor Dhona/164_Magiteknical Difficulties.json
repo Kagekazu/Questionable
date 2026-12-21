@@ -14,7 +14,6 @@
         {
           "$": "Enter workshop (Slafborn)",
           "DataId": 1006530,
-          "Position": [21.927185, 20.746975, -682.06305],
           "InteractionType": "Interact",
           "TargetTerritoryId": 156,
           "SkipConditions": {
@@ -30,7 +29,6 @@
         {
           "$": "Talk to Jessie",
           "DataId": 1006980,
-          "Position": [-7.1260376, -158.5813, -2.3651733],
           "InteractionType": "Interact"
         }
       ]
@@ -42,7 +40,6 @@
         {
           "$": "Magitek Converter #49 - Pickup",
           "DataId": 2004314,
-          "Position": [-644.67847, -1.3580933, -382.1012],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -53,7 +50,6 @@
         {
           "$": "Magitek Cannon Barrel #51 - Pickup",
           "DataId": 2004316,
-          "Position": [-569.8787, -1.3886108, -318.07434],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -64,7 +60,6 @@
         {
           "$": "Magitek Oscillator #50 - Pickup",
           "DataId": 2004315,
-          "Position": [-451.34668, -2.395752, -280.72028],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -81,7 +76,6 @@
         {
           "$": "Enter workshop (Slafborn)",
           "DataId": 1006530,
-          "Position": [21.927185, 20.746975, -682.06305],
           "InteractionType": "Interact",
           "TargetTerritoryId": 156,
           "SkipConditions": {
@@ -97,7 +91,6 @@
         {
           "$": "Talk to Jessie",
           "DataId": 1006980,
-          "Position": [-7.1260376, -158.5813, -2.3651733],
           "InteractionType": "CompleteQuest"
         }
       ]

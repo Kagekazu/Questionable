@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2009361,
-          "Position": [-522.6368, 122.72827, -452.14008],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 4}, {"Low": 5}, {"Low": 6}, {"Low": 8}, {"Low": 9}, {"Low": 10}
@@ -23,7 +22,6 @@
         },
         {
           "DataId": 2009360,
-          "Position": [-410.66608, 131.85315, -481.62054],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 3}, {"Low": 4}, {"Low": 5}, {"Low": 6}, {"Low": 7}, {"Low": 8}
@@ -33,7 +31,6 @@
         },
         {
           "DataId": 2009359,
-          "Position": [-395.62067, 128.83191, -509.72766],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 3}, {"Low": 6}, {"Low": 7}, {"Low": 8}, {"Low": 9}, {"Low": 10}
@@ -43,7 +40,6 @@
         },
         {
           "DataId": 2009364,
-          "Position": [-475.21173, 97.58142, -344.0147],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 2}, {"Low": 5}, {"Low": 7}, {"Low": 8}, {"Low": 9}, {"Low": 10}
@@ -53,7 +49,6 @@
         },
         {
           "DataId": 2009363,
-          "Position": [-472.43463, 93.43091, -325.76483],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 3}, {"Low": 4}, {"Low": 6}, {"Low": 9}
@@ -63,7 +58,6 @@
         },
         {
           "DataId": 2009362,
-          "Position": [-554.00934, 103.471436, -310.10913],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}, {"Low": 2}, {"Low": 3}, {"Low": 4}, {"Low": 5}, {"Low": 7}, {"Low": 10}

@@ -14,7 +14,6 @@
         {
           "Comment": "Speak with Sybell",
           "DataId": 1003629,
-          "Position": [-171.89, 4, 175.33],
           "InteractionType": "Interact"
         }
       ]
@@ -26,7 +25,6 @@
         {
           "Comment": "Speak with Chuchuroon",
           "DataId": 1003516,
-          "Position": [-185.837, 4, 169.625],
           "InteractionType": "Interact"
         }
       ]

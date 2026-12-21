@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2006305,
-          "Position": [-94.95697, 298.63428, -212.66504],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_JOBDRK500_02058_SAY_000_000"

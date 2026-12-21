@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1018251,
-          "Position": [285.7556, -112.76572, 562.1881],
           "InteractionType": "Emote",
           "Emote": "mogdance"
         }

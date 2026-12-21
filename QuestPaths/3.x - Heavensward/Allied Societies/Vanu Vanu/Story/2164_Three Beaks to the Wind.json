@@ -30,30 +30,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1016158,
-          "Position": [-779.263, -117.906494, -393.54547],
-          "InteractionType": "Action",
-          "Action": "Buffet (Sanuwa)",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1016157,
-          "Position": [-813.2906, -110.49066, -434.1955],
-          "InteractionType": "Action",
-          "Action": "Buffet (Sanuwa)",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 1016156,
-          "Position": [-860.59357, -122.91144, -378.34747],
-          "InteractionType": "Action",
-          "Action": "Buffet (Sanuwa)",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

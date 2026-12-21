@@ -9,7 +9,6 @@
       "Steps": [
         {
           "DataId": 1031681,
-          "Position": [8.102478, -16.00001, 146.34924],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -19,7 +18,6 @@
         },
         {
           "DataId": 1031677,
-          "Position": [52.750366, -16, 168.9325],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -29,7 +27,6 @@
         },
         {
           "DataId": 1031692,
-          "Position": [52.780884, -16.000002, 170.61108],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -39,7 +36,6 @@
         },
         {
           "DataId": 1031680,
-          "Position": [40.482178, -16.000002, 138.47559],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -49,7 +45,6 @@
         },
         {
           "DataId": 1031693,
-          "Position": [-21.25586, -16, 138.93335],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -59,7 +54,6 @@
         },
         {
           "DataId": 1031694,
-          "Position": [-18.60083, -16, 138.99438],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -69,7 +63,6 @@
         },
         {
           "DataId": 1031695,
-          "Position": [-32.852783, -16, 169.9397],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -79,7 +72,6 @@
         },
         {
           "DataId": 1031681,
-          "Position": [8.102478, -16.00001, 146.34924],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -89,7 +81,6 @@
         },
         {
           "DataId": 1031992,
-          "Position": [-8.255188, -16, 162.43225],
           "InteractionType": "AcceptQuest"
         }
       ]

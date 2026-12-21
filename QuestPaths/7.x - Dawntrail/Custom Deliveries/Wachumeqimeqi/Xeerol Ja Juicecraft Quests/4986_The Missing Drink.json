@@ -38,13 +38,11 @@
         },
         {
           "DataId": 1047115,
-          "Position": [335.91, -154.137, -372.702],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047115 (Xeerol Ja); npc trade"
         },
         {
           "DataId": 1047167,
-          "Position": [354.793, -155.876, -370.9],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047167 (Halnaruk); npc trade"
         }

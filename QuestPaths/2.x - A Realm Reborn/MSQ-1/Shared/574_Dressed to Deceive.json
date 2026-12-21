@@ -21,31 +21,26 @@
         },
         {
           "DataId": 1004327,
-          "Position": [-412.03937, -48.15, 102.61682],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 32]
         },
         {
           "DataId": 1004506,
-          "Position": [-416.64764, -54.15, 96.42175],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 16]
         },
         {
           "DataId": 1004325,
-          "Position": [-402.45673, -57.07999, 131.82263],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 64]
         },
         {
           "DataId": 1004556,
-          "Position": [-394.85773, -57.30005, 173.32715],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 8]
         },
         {
           "DataId": 1003947,
-          "Position": [-369.19202, -57.079987, 140.0625],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 128]
         }
@@ -69,7 +64,6 @@
         },
         {
           "DataId": 1005116,
-          "Position": [39.29187, 1.2148079, 0.8086548],
           "TerritoryId": 212,
           "InteractionType": "CompleteQuest"
         }

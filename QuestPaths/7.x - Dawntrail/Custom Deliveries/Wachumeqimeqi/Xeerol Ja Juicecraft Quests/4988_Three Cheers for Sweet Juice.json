@@ -18,13 +18,11 @@
         },
         {
           "DataId": 1047109,
-          "Position": [155.056, -13.98, 2.99969],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047109 (Xeerol Ja); npc trade"
         },
         {
           "DataId": 1047129,
-          "Position": [156.523, -13.1, 4.52775],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047129 (supply crate); npc trade"
         }

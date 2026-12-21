@@ -29,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1014010,
-          "Position": [-621.51526, 121.248, -649.13403],
           "InteractionType": "Emote",
           "Emote": "rally",
           "DelaySecondsAtStart": 1,

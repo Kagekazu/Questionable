@@ -49,7 +49,6 @@
         },
         {
           "DataId": 1020041,
-          "Position": [446.73828, 14.626371, 705.0431],
           "InteractionType": "Emote",
           "Emote": "imperialsalute",
           "$": "0 0 0 0 0 0 -> 17 0 0 0 0 64",
@@ -57,7 +56,6 @@
         },
         {
           "DataId": 1020040,
-          "Position": [436.14856, 14.6418705, 706.1721],
           "InteractionType": "Emote",
           "Emote": "imperialsalute",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
@@ -73,7 +71,6 @@
         },
         {
           "DataId": 1020042,
-          "Position": [435.2329, 14.64187, 619.8672],
           "InteractionType": "Interact"
         }
       ]

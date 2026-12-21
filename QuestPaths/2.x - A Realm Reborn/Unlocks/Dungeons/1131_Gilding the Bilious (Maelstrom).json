@@ -14,7 +14,6 @@
         {
           "Comment": "Clearing normal unlock quest",
           "DataId": 1005021,
-          "Position": [-472.49567, 23.008797, -355.00116],
           "TerritoryId": 140,
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1014,
@@ -22,7 +21,6 @@
         },
         {
           "DataId": 1007625,
-          "Position": [-354.1772, 214.60808, 692.65283],
           "TerritoryId": 155,
           "InteractionType": "Interact"
         }

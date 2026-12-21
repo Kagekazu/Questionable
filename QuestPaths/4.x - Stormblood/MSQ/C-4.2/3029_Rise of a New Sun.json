@@ -9,7 +9,6 @@
       "Steps": [
         {
           "DataId": 1025008,
-          "Position": [-0.19836426, 0.021091364, -2.7619019],
           "TerritoryId": 744,
           "InteractionType": "AcceptQuest",
           "DelaySecondsAtStart": 3,

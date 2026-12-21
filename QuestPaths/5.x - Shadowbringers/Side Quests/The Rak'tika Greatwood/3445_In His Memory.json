@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1029878,
-          "Position": [-295.12476, 7.516978, 591.82104],
           "InteractionType": "Interact"
         }
       ]
@@ -42,7 +41,6 @@
       "Steps": [
         {
           "DataId": 1029879,
-          "Position": [-445.465, 2.46754, 531.341],
           "InteractionType": "Interact",
           "Comment": "Speak with Varthon"
         }

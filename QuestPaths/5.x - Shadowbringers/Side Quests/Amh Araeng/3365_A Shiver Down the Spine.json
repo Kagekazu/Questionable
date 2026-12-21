@@ -8,7 +8,6 @@
       "Steps": [
         {
           "DataId": 1030503,
-          "Position": [320.59, 1.46858, -295.377],
           "InteractionType": "AcceptQuest",
           "CompletionQuestVariablesFlags": [
             {
@@ -45,7 +44,6 @@
       "Steps": [
         {
           "DataId": 1030504,
-          "Position": [446.70776, -28.632536, -333.30286],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [
             {
@@ -62,7 +60,6 @@
         },
         {
           "DataId": 1030505,
-          "Position": [447.07397, -28.942085, -335.40863],
           "InteractionType": "Interact"
         }
       ]

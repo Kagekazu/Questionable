@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2003249,
-          "Position": [360.6775, -17.563171, -128.06903],
           "InteractionType": "Action",
           "Action": "Big Sneeze",
           "RequiredQuestVariables": [null,null,null,[
@@ -26,7 +25,6 @@
         },
         {
           "DataId": 2003251,
-          "Position": [442.34375, -17.990417, -200.3357],
           "InteractionType": "Action",
           "Action": "Big Sneeze",
           "RequiredQuestVariables": [null,null,null,[
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 2003252,
-          "Position": [406.08826, -16.983276, -254.99353],
           "InteractionType": "Action",
           "Action": "Big Sneeze",
           "RequiredQuestVariables": [null,null,null,[
@@ -44,7 +41,6 @@
         },
         {
           "DataId": 2003250,
-          "Position": [323.7506, -17.990417, -217.60895],
           "InteractionType": "Action",
           "Action": "Big Sneeze",
           "RequiredQuestVariables": [null,null,null,[
@@ -53,7 +49,6 @@
         },
         {
           "DataId": 2003253,
-          "Position": [295.67407, -20.157227, -297.74933],
           "InteractionType": "Action",
           "Action": "Big Sneeze",
           "RequiredQuestVariables": [null,null,null,[

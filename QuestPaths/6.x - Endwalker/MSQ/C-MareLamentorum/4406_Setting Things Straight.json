@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2012235,
-          "Position": [183.30652, 87.20532, -30.47229],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -46,7 +45,6 @@
       "Steps": [
         {
           "DataId": 2012337,
-          "Position": [466.8496, -168.01715, -654.13904],
           "InteractionType": "Snipe",
           "Comment": "Find \"Runninway?\""
         }

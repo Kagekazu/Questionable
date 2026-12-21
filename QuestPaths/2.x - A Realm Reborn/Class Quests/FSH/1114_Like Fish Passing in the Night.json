@@ -15,7 +15,6 @@
         {
           "Comment": "Speak with Tocktix",
           "DataId": 1003628,
-          "Position": [-184.75, 4, 169.295],
           "InteractionType": "Interact"
         }
       ]

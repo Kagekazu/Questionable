@@ -20,7 +20,6 @@
       "Steps": [
         {
           "DataId": 1054466,
-          "Position": [420.37073, -0.65818214, 390.67664],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -32,7 +31,6 @@
         },
         {
           "DataId": 2014823,
-          "Position": [478.96545, 4.7455444, 237.53711],
           "InteractionType": "Interact"
         }
       ]
@@ -43,7 +41,6 @@
       "Steps": [
         {
           "DataId": 1054466,
-          "Position": [420.37073, -0.65818214, 390.67664],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -55,7 +52,6 @@
         },
         {
           "DataId": 2014824,
-          "Position": [349.813, 7.1869507, 220.78271],
           "InteractionType": "Interact"
         }
       ]
@@ -66,7 +62,6 @@
       "Steps": [
         {
           "DataId": 1054466,
-          "Position": [420.37073, -0.65818214, 390.67664],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -78,7 +73,6 @@
         },
         {
           "DataId": 2014822,
-          "Position": [402.42603, -11.276428, 40.604248],
           "InteractionType": "Interact"
         }
       ]
@@ -100,7 +94,6 @@
       "Steps": [
         {
           "DataId": 1054469,
-          "Position": [-215.04541, 45.13145, -756.89325],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1301,
           "SkipConditions": {
@@ -113,7 +106,6 @@
         },
         {
           "DataId": 1054471,
-          "Position": [23.056335, 101, 733.7604],
           "TerritoryId": 1301,
           "InteractionType": "Interact"
         }
@@ -125,7 +117,6 @@
       "Steps": [
         {
           "DataId": 1054469,
-          "Position": [-215.04541, 45.13145, -756.89325],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1301,
           "SkipConditions": {
@@ -138,7 +129,6 @@
         },
         {
           "DataId": 1054471,
-          "Position": [23.056335, 101, 733.7604],
           "TerritoryId": 1301,
           "InteractionType": "Interact"
         }
@@ -173,7 +163,6 @@
       "Steps": [
         {
           "DataId": 1054465,
-          "Position": [0.165078, -14, 106.233],
           "InteractionType": "CompleteQuest",
           "SkipConditions": {
             "StepIf": {

@@ -33,7 +33,6 @@
       "Steps": [
         {
           "DataId": 1030046,
-          "Position": [433.9818, 66.317635, -277.48535],
           "InteractionType": "Action",
           "Action": "Heavy Swing",
           "DelaySecondsAtStart": 2

@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1030512,
-          "Position": [303.70032, -12.183666, -86.686584],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -35,7 +34,6 @@
       "Steps": [
         {
           "DataId": 1030511,
-          "Position": [335.695, 1.46858, -211.33],
           "InteractionType": "CompleteQuest",
           "Emote": "doubt"
         }

@@ -25,13 +25,11 @@
       "Steps": [
         {
           "DataId": 1002703,
-          "Position": [-12.375122, 91.499985, -0.5340576],
           "InteractionType": "Interact",
           "Comment": "Limsa Arrivals Attendant"
         },
         {
           "DataId": 1002693,
-          "Position": [-6.515625, 91.49996, -13.656921],
           "InteractionType": "Interact"
         }
       ]
@@ -81,7 +79,6 @@
         },
         {
           "DataId": 1002695,
-          "Position": [-25.92511, 91.999954, -3.6774292],
           "TerritoryId": 128,
           "InteractionType": "Interact"
         }
@@ -97,13 +94,11 @@
       "Steps": [
         {
           "DataId": 1004434,
-          "Position": [-27.17633, 83.19998, 2.304016],
           "InteractionType": "Interact",
           "Comment": "Ul'dah Arrivals Attendant"
         },
         {
           "DataId": 1004336,
-          "Position": [-12.619263, 82.99987, 4.562378],
           "InteractionType": "Interact"
         }
       ]
@@ -118,7 +113,6 @@
         },
         {
           "DataId": 1001821,
-          "Position": [-24.124573, 38.000004, 85.31323],
           "InteractionType": "CompleteQuest"
         }
       ]

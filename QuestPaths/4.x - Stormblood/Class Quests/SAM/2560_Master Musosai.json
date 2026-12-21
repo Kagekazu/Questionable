@@ -59,7 +59,6 @@
         },
         {
           "DataId": 1023637,
-          "Position": [-89.28058, 2.150006, 59.739014],
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {"Enabled": true}
         }

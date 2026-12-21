@@ -38,7 +38,6 @@
         },
         {
           "DataId": 1039203,
-          "Position": [-277.689, 21.846, -139.064],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1039203 (Rurusha)"
         }

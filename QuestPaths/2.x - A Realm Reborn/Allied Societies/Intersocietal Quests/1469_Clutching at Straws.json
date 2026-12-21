@@ -25,7 +25,6 @@
       "Steps": [
         {
           "DataId": 1005946,
-          "Position": [-239.27673, -42.130188, 15.213196],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {

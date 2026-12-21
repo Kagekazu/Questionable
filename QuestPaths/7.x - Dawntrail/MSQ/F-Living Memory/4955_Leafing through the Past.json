@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 2013780,
-          "Position": [707.24023, 50.06482, -548.14984],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -38,7 +37,6 @@
         },
         {
           "DataId": 2013782,
-          "Position": [722.25525, 50.18689, -573.6019],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -55,7 +53,6 @@
         },
         {
           "DataId": 1047955,
-          "Position": [712.76404, 49.000027, -570.24493],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {

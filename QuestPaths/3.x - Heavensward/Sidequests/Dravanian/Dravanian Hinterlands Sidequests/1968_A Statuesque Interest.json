@@ -29,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1012140,
-          "Position": [-3.43521, 37.4297, -6.60358],
           "InteractionType": "CompleteQuest",
           "Emote": "cry",
           "$": "auto: todo turn-in -> 1012140 (statuesque broom)"

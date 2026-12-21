@@ -162,7 +162,6 @@
       "Steps": [
         {
           "DataId": 1008119,
-          "Position": [62.333008, 31.28805, -739.98627],
           "InteractionType": "PurchaseItem",
           "ItemId": 6267,
           "ItemCount": 1

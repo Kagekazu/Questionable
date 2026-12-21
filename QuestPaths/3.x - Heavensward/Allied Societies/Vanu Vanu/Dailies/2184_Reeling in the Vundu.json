@@ -21,13 +21,11 @@
       "Steps": [
         {
           "DataId": 1016227,
-          "Position": [473.1975, -98.03464, -527.7333],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)"
         },
         {
           "DataId": 1016226,
-          "Position": [710.9331, -98.032555, -741.0239],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)"
         }

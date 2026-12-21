@@ -66,14 +66,6 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.Executor.KeepsRoute(routeOpen, pathing));
 
     [Theory]
-    [InlineData(1007541u, true, false)]
-    [InlineData(2001563u, true, false)]
-    [InlineData(1007541u, false, true)]
-    [InlineData(null, true, false)]
-    public void ById_OnlyWithoutPosition(uint? dataId, bool hasPosition, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.ById(dataId, hasPosition ? Vector3.One : null));
-
-    [Theory]
     [InlineData(EInteractionType.Interact, null, true)]
     [InlineData(EInteractionType.WaitForNpcAtPosition, null, false)]
     [InlineData(EInteractionType.Combat, EEnemySpawnType.AutoOnEnterArea, false)]

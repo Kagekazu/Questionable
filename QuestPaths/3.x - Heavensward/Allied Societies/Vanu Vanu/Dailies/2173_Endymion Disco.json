@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2006649,
-          "Position": [-539.0555, 64.22522, -377.0047],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)",
           "$": "0 0  0 0  0 0 --> 1 0  0 0  0 16",
@@ -25,7 +24,6 @@
         },
         {
           "DataId": 2006647,
-          "Position": [-504.78372, -26.68805, -530.93774],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)",
           "$": "1 0  0 0  0 16 --> 2 0  0 0  0 80",
@@ -33,7 +31,6 @@
         },
         {
           "DataId": 2006648,
-          "Position": [-477.40906, -28.885437, -668.32996],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)",
           "$": "2 0  0 0  0 80 --> 3 0  0 0  0 112",
@@ -41,7 +38,6 @@
         },
         {
           "DataId": 2006646,
-          "Position": [-96.20813, 0.32037354, -620.26404],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)",
           "$": "3 0  0 0  0 112 --> 0 0  0 0  0 0"

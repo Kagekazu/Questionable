@@ -24,13 +24,11 @@
         },
         {
           "DataId": 1024303,
-          "Position": [44.44892, 3.6636732, -619.0603],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [17, 35], null, null, null]
         },
         {
           "DataId": 1024301,
-          "Position": [-11.886841, 3.194641, -622.88855],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null, null, [18, 19], null, null, null]
         }

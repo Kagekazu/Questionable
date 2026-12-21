@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1019517,
-          "Position": [-653.0099, 129.91537, -510.67374],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2639
         },
         {
           "DataId": 2007955,
-          "Position": [-228.22925, 59.861084, -409.5064],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [

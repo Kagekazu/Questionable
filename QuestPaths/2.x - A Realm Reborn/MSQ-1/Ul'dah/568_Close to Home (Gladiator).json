@@ -19,7 +19,6 @@
         {
           "$": "Speak with Seseroga",
           "DataId": 1003908,
-          "Position": [137.95679, 4.041112, -41.09259],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
@@ -71,7 +70,6 @@
         {
           "$": "Class guild",
           "DataId": 1002277,
-          "Position": [-97.550964, 7.05, 23.605652],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
@@ -83,7 +81,6 @@
       "Steps": [
         {
           "DataId": 1002277,
-          "Position": [-97.550964, 7.05, 23.605652],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 253,
           "DialogueChoices": [
@@ -97,7 +94,6 @@
         },
         {
           "DataId": 1001353,
-          "Position": [21.072632, 7.45, -78.78235],
           "TerritoryId": 130,
           "InteractionType": "CompleteQuest"
         }

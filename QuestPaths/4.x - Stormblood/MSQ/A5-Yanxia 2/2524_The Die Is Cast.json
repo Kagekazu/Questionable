@@ -25,7 +25,6 @@
       "Steps": [
         {
           "DataId": 1019267,
-          "Position": [276.17297, 8.117117, -404.10468],
           "InteractionType": "UnlockTaxiStand",
           "TaxiStandId": 1179706
         },

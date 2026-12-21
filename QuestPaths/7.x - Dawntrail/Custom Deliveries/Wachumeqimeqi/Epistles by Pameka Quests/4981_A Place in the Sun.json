@@ -22,13 +22,11 @@
         },
         {
           "DataId": 1047120,
-          "Position": [165.852, -13.98, 18.3505],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047120 (Pameka); npc trade"
         },
         {
           "DataId": 1047122,
-          "Position": [164.08, -14, 16.113],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047122 (Zemoweni); npc trade"
         }

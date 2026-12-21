@@ -218,6 +218,32 @@ public sealed class ImplicitStepsTests
         Assert.Empty(Steps(1004, 255)[0].CompletionQuestVariablesFlags);
     }
 
+    [Theory]
+    [InlineData("Interact", true)]
+    [InlineData("WaitForNpcAtPosition", false)]
+    public void MissingPosition_FilledForNpcCalls(string type, bool filled)
+    {
+        QuestRoot root = Root($"{{\"Sequence\":1,\"TerritoryId\":128,\"Steps\":[{{\"DataId\":1000972,\"InteractionType\":\"{type}\"}}]}}");
+
+        Assert.True(ImplicitSteps.Place(root, (_, _) => Vector3.One));
+        Assert.Equal(filled ? Vector3.One : null, root.QuestSequence[0].Steps[0].Position);
+        root.QuestSequence[0].Steps[0].Position = null;
+        Assert.Equal(!filled, ImplicitSteps.Place(root, (_, _) => null));
+    }
+
+    [GameDataFact]
+    public void OnlySpot_NeedsLayoutAndSamePlace()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+
+        Vector3 baderon = gameData.LevelSpot(1000972, 128)!.Value;
+        Assert.True(gameData.IsOnlySpot(1000972, 128, baderon));
+        Assert.False(gameData.IsOnlySpot(1000972, 128, baderon + new Vector3(5, 0, 0)));
+        Assert.False(gameData.IsOnlySpot(1010548, 133, gameData.LevelSpot(1010548, 133)!.Value));
+        Assert.False(gameData.IsOnlySpot(2001467, 148, gameData.LayerPositions(2001467, 148)[0]));
+    }
+
     [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
     {
@@ -233,6 +259,7 @@ public sealed class ImplicitStepsTests
                 continue;
             using Stream stream = embedded.OpenStream();
             var root = JsonSerializer.Deserialize<QuestRoot>(stream)!;
+            Assert.True(ImplicitSteps.Place(root, stages.SpotOf), $"{embedded.ShortName}: a step has no position and the game data doesn't know it either");
             Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)), $"{embedded.ShortName}: game data can't fill its empty sequence");
             checkedSequences += root.QuestSequence.Count(x => x.FromGameData);
         }

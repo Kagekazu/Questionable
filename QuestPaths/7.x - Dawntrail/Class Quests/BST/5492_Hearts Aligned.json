@@ -70,7 +70,6 @@
         },
         {
           "DataId": 1059325,
-          "Position": [72.2791, -6.47596, -117.274],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1059325 (J'yhuh Tia)"
         }
@@ -102,7 +101,6 @@
         },
         {
           "DataId": 1059327,
-          "Position": [-38.8953, -32.2804, 326.131],
           "InteractionType": "Interact"
         }
       ]
@@ -383,7 +381,6 @@
         {
           "Comment": "You might get stuck in HandleCombat with the target dummy; interact manually with the guy to finish the quest",
           "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1059323 (J'yhuh Tia)"
         }

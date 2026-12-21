@@ -19,13 +19,11 @@
       "Steps": [
         {
           "DataId": 1053908,
-          "Position": [28.854736, 0, 13.351624],
           "InteractionType": "WaitForManualProgress",
           "Comment": "Fill the knowledge crystal with martial memories from duties and field operations, then hand it to Gerolt and pick the weapon's attributes"
         },
         {
           "DataId": 1053908,
-          "Position": [28.854736, 0, 13.351624],
           "InteractionType": "CompleteQuest"
         }
       ]

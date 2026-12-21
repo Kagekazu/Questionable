@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1017912,
-          "Position": [-35.690857, 15.965062, -68.2536],
           "InteractionType": "CompleteQuest",
           "Emote": "soothe",
           "NextQuestId": 2363

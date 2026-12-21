@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2011166,
-          "Position": [-721.70593, 68.86389, -1.5107422],
           "InteractionType": "UseItem",
           "ItemId": 2003030,
           "GroundTarget": true,
@@ -23,7 +22,6 @@
         },
         {
           "DataId": 2011167,
-          "Position": [-724.7578, 68.833374, 1.0527954],
           "InteractionType": "UseItem",
           "ItemId": 2003030,
           "GroundTarget": true,

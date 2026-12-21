@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1038912,
-          "Position": [-455.40552, -168, -620.05035],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 3
         }
@@ -51,7 +50,6 @@
       "Steps": [
         {
           "DataId": 1038912,
-          "Position": [-455.40552, -168, -620.05035],
           "InteractionType": "CompleteQuest",
           "DelaySecondsAtStart": 2
         }

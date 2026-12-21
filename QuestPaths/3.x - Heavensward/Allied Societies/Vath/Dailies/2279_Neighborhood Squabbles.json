@@ -14,26 +14,22 @@
       "Steps": [
         {
           "DataId": 2006945,
-          "Position": [204.63867, -106.43176, 360.55542],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2006947,
-          "Position": [205.98145, -109.544556, 389.7306],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [5549]
         },
         {
           "DataId": 2006948,
-          "Position": [154.43652, -112.50476, 445.15137],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [5549]
         },
         {
           "DataId": 2006946,
-          "Position": [153.0022, -86.289795, 418.44812],
           "InteractionType": "Interact"
         }
       ]

@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1047809,
-          "Position": [-47.56244, -10.00001, 97.21521],
           "InteractionType": "CompleteQuest",
           "Comment": "Stops at the place where you can buy Lv99 gear"
         }

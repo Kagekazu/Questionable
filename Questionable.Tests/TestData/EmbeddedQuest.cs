@@ -2,6 +2,7 @@
 // Initial version reviewed and owned by @alydevs
 
 using System.Globalization;
+using System.Numerics;
 using System.Text.Json;
 using Questionable.Data;
 using Questionable.Domain;
@@ -52,6 +53,8 @@ public sealed class EmbeddedQuest
         if (!Facts.Value.Quests.TryGetValue(id, out Quest quest))
             return root;
 
+        ImplicitSteps.Place(root, (target, zone) => quest.Filled.Where(x => x.Object == target && x.Territory == zone)
+            .Select(x => (Vector3?)new Vector3(x.Pos[0], x.Pos[1], x.Pos[2])).FirstOrDefault());
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
             .Select(x => x.Type switch
             {

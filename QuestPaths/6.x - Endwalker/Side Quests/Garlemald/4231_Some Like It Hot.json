@@ -20,14 +20,12 @@
       "Steps": [
         {
           "DataId": 1037766,
-          "Position": [545.3115, -36.616177, -265.00348],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
           "$": "0 0 0 0 0 0 -> 1 32 0 0 0 64"
         },
         {
           "DataId": 1037774,
-          "Position": [518.181, -36.65, -212.14618],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -41,7 +39,6 @@
         },
         {
           "DataId": 1040632,
-          "Position": [537.4684, -36.65, -175.21942],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         }

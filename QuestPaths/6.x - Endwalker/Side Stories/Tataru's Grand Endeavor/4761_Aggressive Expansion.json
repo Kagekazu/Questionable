@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1045299,
-          "Position": [84.73328, 0, 106.46216],
           "InteractionType": "WaitForManualProgress",
           "Comment": "Interact with Gaius, then complete brief minigame"
         }

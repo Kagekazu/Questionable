@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2014046,
-          "Position": [-344.65558, 18.051392, -141.92426],
           "InteractionType": "Snipe",
           "Comment": "Click (from left to right) pump, middle of the connecting pipes, barrels"
         }

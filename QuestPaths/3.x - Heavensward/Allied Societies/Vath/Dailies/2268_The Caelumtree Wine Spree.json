@@ -14,17 +14,14 @@
       "Steps": [
         {
           "DataId": 2006913,
-          "Position": [566.7964, -20.553955, -530.2052],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2006914,
-          "Position": [595.3917, -20.187744, -547.4785],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2006912,
-          "Position": [639.8259, -19.60791, -588.098],
           "InteractionType": "Interact"
         }
       ]

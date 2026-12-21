@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2009935,
-          "Position": [328.48096, 1.449585, -289.5705],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -26,13 +25,11 @@
         },
         {
           "DataId": 2009934,
-          "Position": [231.15894, 4.0131226, -300.55695],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2009936,
-          "Position": [205.40161, 4.0131226, -293.59882],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         }

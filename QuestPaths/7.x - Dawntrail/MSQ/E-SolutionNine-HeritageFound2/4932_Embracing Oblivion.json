@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1047775,
-          "Position": [1.0527954, 0.003171, 0.6866455],
           "TerritoryId": 1171,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 3

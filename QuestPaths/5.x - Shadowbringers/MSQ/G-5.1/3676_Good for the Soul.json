@@ -21,19 +21,16 @@
       "Steps": [
         {
           "DataId": 2010811,
-          "Position": [-16.922302, 42.282715, -470.48145],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2010810,
-          "Position": [8.682312, 42.130127, -471.9463],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 2010809,
-          "Position": [19.760376, 42.130127, -463.3402],
           "InteractionType": "Interact",
           "Comment": "Combat not necessary to progress quest",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]

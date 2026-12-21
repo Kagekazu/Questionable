@@ -18,7 +18,6 @@
       "Steps": [
         {
           "DataId": 1000681,
-          "Position": [58.731934, 7.9804688, -138.5672],
           "InteractionType": "CompleteQuest",
           "Emote": "kneel"
         }

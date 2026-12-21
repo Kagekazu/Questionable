@@ -22,7 +22,6 @@
       "Steps": [
         {
           "DataId": 1039282,
-          "Position": [-504.87527, 147.53165, -199.17603],
           "InteractionType": "Action",
           "Action": "Diagnosis",
           "Comment": "This might get stuck if we are high level and killed the mob too fast?, we ended up locking ourselves on eukrasia aura, Diagnosis can't be casted!"

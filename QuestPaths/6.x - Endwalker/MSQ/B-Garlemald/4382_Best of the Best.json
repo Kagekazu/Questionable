@@ -21,35 +21,30 @@
       "Steps": [
         {
           "DataId": 1038811,
-          "Position": [244.31213, 122, -362.96637],
           "InteractionType": "Interact",
           "Comment": "A-Ruhn-Senna",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1038812,
-          "Position": [245.77698, 122, -366.47595],
           "InteractionType": "Interact",
           "Comment": "Sicard",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1038813,
-          "Position": [250.78198, 122, -366.84216],
           "InteractionType": "Interact",
           "Comment": "Lyse",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1038814,
-          "Position": [251.23975, 122, -363.9124],
           "InteractionType": "Interact",
           "Comment": "Lucia",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 1038815,
-          "Position": [250.17163, 122, -352.34613],
           "InteractionType": "Interact",
           "Comment": "Cirina",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]

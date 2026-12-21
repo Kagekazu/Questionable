@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2014724,
-          "Position": [232.89844, -160.29602, 432.5475],
           "InteractionType": "Action",
           "Action": "Shrouded Luminescence",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128
@@ -25,7 +24,6 @@
         },
         {
           "DataId": 2014725,
-          "Position": [238.20862, -160.54016, 401.3275],
           "InteractionType": "Action",
           "Action": "Shrouded Luminescence",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64
@@ -33,7 +31,6 @@
         },
         {
           "DataId": 2014726,
-          "Position": [205.06592, -160.54016, 397.5432],
           "InteractionType": "Action",
           "Action": "Shrouded Luminescence"
         }

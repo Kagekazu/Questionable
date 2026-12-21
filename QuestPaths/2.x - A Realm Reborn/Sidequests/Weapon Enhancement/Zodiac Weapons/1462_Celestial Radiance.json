@@ -24,7 +24,6 @@
       "Steps": [
         {
           "DataId": 1009151,
-          "Position": [105.363, 30.9041, -385.135],
           "InteractionType": "Instruction",
           "Comment": "Get three bottles of superior enchanted ink, then start Questionable again",
           "ItemId": 7885,
@@ -39,7 +38,6 @@
         },
         {
           "DataId": 1009151,
-          "Position": [105.363, 30.9041, -385.135],
           "InteractionType": "CompleteQuest"
         }
       ]

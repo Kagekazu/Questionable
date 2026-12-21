@@ -21,19 +21,16 @@
       "Steps": [
         {
           "DataId": 1041342,
-          "Position": [-123.9491, 0.3411509, 642.8778],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1041344,
-          "Position": [-160.29602, -0.10002975, 661.86],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1041343,
-          "Position": [-181.10938, 0.2237328, 640.2533],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }

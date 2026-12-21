@@ -18,7 +18,6 @@
       "Steps": [
         {
           "DataId": 2012595,
-          "Position": [-499.38205, -154.95538, -608.69763],
           "InteractionType": "Snipe",
           "Comment": "Shoot the targets in the scene",
           "DialogueChoices": [

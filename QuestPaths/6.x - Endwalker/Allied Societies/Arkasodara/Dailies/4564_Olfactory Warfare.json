@@ -17,21 +17,18 @@
       "Steps": [
         {
           "DataId": 2012887,
-          "Position": [90.71484, 38.70359, 377.7981],
           "InteractionType": "Action",
           "Action": "Yellow Gulal",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2012888,
-          "Position": [-74.2962, 50.095337, 160.41797],
           "InteractionType": "Action",
           "Action": "Yellow Gulal",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 2012889,
-          "Position": [-197.9859, 36.209595, 94.102295],
           "InteractionType": "Action",
           "Action": "Yellow Gulal",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]

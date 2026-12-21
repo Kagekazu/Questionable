@@ -43,7 +43,6 @@
         },
         {
           "DataId": 1026932,
-          "Position": [-105.9129, 1.5723714, 750.0571],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -55,7 +54,6 @@
         {
           "Comment": "Open Blue Mage Spellbook, select Water Cannon to enable it",
           "DataId": 1026934,
-          "Position": [-108.04913, 1.5026048, 749.1415],
           "InteractionType": "Action",
           "Action": "Water Cannon"
         }

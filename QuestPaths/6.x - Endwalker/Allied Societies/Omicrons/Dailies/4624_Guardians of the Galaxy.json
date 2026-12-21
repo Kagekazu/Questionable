@@ -17,13 +17,11 @@
       "Steps": [
         {
           "DataId": 1044068,
-          "Position": [638.5748, 438.6276, 260.3341],
           "InteractionType": "Action",
           "Action": "Electric Flux"
         },
         {
           "DataId": 1044069,
-          "Position": [668.0552, 440.4633, 360.79956],
           "InteractionType": "Action",
           "Action": "Electric Flux"
         }

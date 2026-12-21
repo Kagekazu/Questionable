@@ -23,35 +23,30 @@
         {
           "$": "Qeshi-Rae",
           "DataId": 1027236,
-          "Position": [-3.1586914, 20.186, -148.91284],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "$": "Thiuna",
           "DataId": 1027234,
-          "Position": [10.2387085, 20.185999, -138.2315],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "$": "Iola",
           "DataId": 1027233,
-          "Position": [9.292725, 20.186, -124.55945],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "$": "Frithrik",
           "DataId": 1027237,
-          "Position": [-8.957031, 20.186, -119.18823],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
         },
         {
           "$": "Bethric",
           "DataId": 1027235,
-          "Position": [-19.516357, 20.186, -130.1748],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         }

@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1058828,
-          "Position": [0, 0, -7.1871],
           "InteractionType": "Interact",
           "$": "auto: lua ACTOR2 -> 1058828 (Tataru)"
         }

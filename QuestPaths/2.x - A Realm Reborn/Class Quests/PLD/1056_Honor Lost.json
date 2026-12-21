@@ -18,7 +18,6 @@
         },
         {
           "DataId": 1006747,
-          "Position": [-20.828613, 29.999964, -2.4262085],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -29,7 +28,6 @@
       "Steps": [
         {
           "DataId": 2002346,
-          "Position": [-312.27594, 32.547485, -444.9989],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [

@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2012212,
-          "Position": [126.35986, -17.532654, -77.073364],
           "InteractionType": "Snipe",
           "Comment": "Find Points of Interest"
         }

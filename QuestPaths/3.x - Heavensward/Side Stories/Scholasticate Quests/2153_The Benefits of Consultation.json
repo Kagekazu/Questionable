@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1016234,
-          "Position": [-145.37274, 14.80313, -129.25922],
           "InteractionType": "Interact",
           "TargetTerritoryId": 427
         }

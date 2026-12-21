@@ -20,7 +20,6 @@
       "Steps": [
         {
           "DataId": 2012620,
-          "Position": [64.68298, -14.358765, 395.22388],
           "InteractionType": "Interact",
           "$": "multi option, this one is correct so we can skip the rest"
         }

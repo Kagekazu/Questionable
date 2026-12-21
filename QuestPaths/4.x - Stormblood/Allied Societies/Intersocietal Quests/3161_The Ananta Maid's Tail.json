@@ -44,7 +44,6 @@
       "Steps": [
         {
           "DataId": 1026389,
-          "Position": [-84.763916, -2.9999986, 62.91284],
           "InteractionType": "CompleteQuest",
           "ItemId": 2002488,
           "GroundTarget": true,

@@ -18,7 +18,6 @@
       "Steps": [
         {
           "DataId": 2011078,
-          "Position": [754.45166, 15.8845825, 273.88416],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2003001,
@@ -31,7 +30,6 @@
         },
         {
           "DataId": 2011076,
-          "Position": [495.4756, 10.299805, 290.547],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2003001,
@@ -43,7 +41,6 @@
         },
         {
           "DataId": 2011079,
-          "Position": [685.5725, 6.881775, 497.12354],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2003001,

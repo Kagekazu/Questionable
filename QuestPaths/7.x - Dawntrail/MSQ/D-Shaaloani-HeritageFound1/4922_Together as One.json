@@ -13,19 +13,16 @@
       "Steps": [
         {
           "DataId": 1047050,
-          "Position": [-218.9823, 39.999985, 9.414734],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1047048,
-          "Position": [-244.77002, 14.99999, 75.12012],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1047049,
-          "Position": [-262.89777, 2.096911E-05, 71.06128],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
@@ -37,19 +34,16 @@
       "Steps": [
         {
           "DataId": 1047047,
-          "Position": [-62.424683, -10.00001, 105.97388],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1047046,
-          "Position": [-10.727112, -10.00001, 88.27344],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1047051,
-          "Position": [53.45227, -14, 90.562256],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         }

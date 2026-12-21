@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1024052,
-          "Position": [-238.54431, 0.9244179, 196.55139],
           "InteractionType": "Snipe",
           "Comment": "Aim at jaw"
         }
@@ -37,7 +36,6 @@
       "Steps": [
         {
           "DataId": 1024053,
-          "Position": [8.590759, 5.3881354, 282.7954],
           "InteractionType": "Snipe",
           "Comment": "Aim at nearest eye"
         }

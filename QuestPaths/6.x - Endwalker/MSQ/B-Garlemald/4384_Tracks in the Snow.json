@@ -29,7 +29,6 @@
       "Steps": [
         {
           "DataId": 2012078,
-          "Position": [117.81482, -16.922302, 390.46313],
           "InteractionType": "Interact",
           "Comment": "Follow Girl in Green"
         }
@@ -41,7 +40,6 @@
       "Steps": [
         {
           "DataId": 2012078,
-          "Position": [117.81482, -16.922302, 390.46313],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {

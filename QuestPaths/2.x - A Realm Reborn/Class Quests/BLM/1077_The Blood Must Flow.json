@@ -14,7 +14,6 @@
       "Steps": [
         {
           "DataId": 2002434,
-          "Position": [-101.27417, 28.213867, 117.234985],
           "TerritoryId": 146,
           "InteractionType": "UseItem",
           "ItemId": 2000812,
@@ -22,7 +21,6 @@
         },
         {
           "DataId": 2002435,
-          "Position": [-1.8158569, -11.703674, -37.79669],
           "TerritoryId": 154,
           "InteractionType": "UseItem",
           "ItemId": 2000955,
@@ -30,7 +28,6 @@
         },
         {
           "DataId": 2002436,
-          "Position": [68.680786, 55.832764, -503.95975],
           "InteractionType": "UseItem",
           "ItemId": 2000956,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
@@ -51,7 +48,6 @@
       "Steps": [
         {
           "DataId": 2002437,
-          "Position": [220.87427, 5.5999756, -269.9779],
           "InteractionType": "UseItem",
           "ItemId": 2000957
         }

@@ -14,7 +14,6 @@
       "Steps": [
         {
           "DataId": 2004928,
-          "Position": [-10.605103, 41.397705, 267.87207],
           "InteractionType": "Action",
           "Action": "Raiton"
         }
@@ -30,7 +29,6 @@
       "Steps": [
         {
           "DataId": 2004929,
-          "Position": [-10.605103, 41.397705, 267.87207],
           "InteractionType": "Action",
           "Action": "Katon"
         }

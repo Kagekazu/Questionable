@@ -24,7 +24,6 @@
       "Steps": [
         {
           "DataId": 2011156,
-          "Position": [-694.05664, 339.1621, -370.2602],
           "TerritoryId": 896,
           "InteractionType": "Say",
           "ChatMessage": {

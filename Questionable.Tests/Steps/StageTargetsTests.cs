@@ -180,6 +180,20 @@ public sealed class StageTargetsTests
         Assert.Equal(all, StageTargets.Counted(all, _ => needed, _ => null));
     }
 
+    [Theory]
+    [InlineData(128, 64, 0, 2, new[] { 100u, 101u, 103u })]
+    [InlineData(128, 64, 0, 0, new[] { 100u, 101u, 103u })]
+    [InlineData(128, 64, 0, 1, new uint[0])]
+    [InlineData(0, 0, 0, 1, new uint[0])]
+    [InlineData(128, 64, 32, 3, new uint[0])]
+    public void Companions_LeftOutBeforePlacing(byte first, byte second, byte third, int needed, uint[] kept)
+    {
+        StageTargets.Listener[] all = [new(1, 0, 1_000_100, 1), new(1, 0, 1_000_101, 1), new(1, 0, 1_000_102, 1), new(255, 0, 1_000_103, 1)];
+        byte[] masks = [first, second, third];
+
+        Assert.Equal(kept, StageTargets.WithoutCompanions(1, all, x => new(5, masks[x - 1_000_100]), _ => needed).Select(x => x.Id - 1_000_000));
+    }
+
     [Fact]
     public void Takers_DropOthersOfTheirTodo()
     {

@@ -29,7 +29,6 @@
         },
         {
           "DataId": 1000768,
-          "Position": [172.35059, 15.5, -89.951965],
           "InteractionType": "Interact",
           "$": "If done after aetheryte: 33 1 0 0 0 128"
         },
@@ -51,7 +50,6 @@
         },
         {
           "DataId": 1000251,
-          "Position": [147.08167, 15.5, -267.99426],
           "InteractionType": "Interact",
           "Comment": "Lancer Receptionist"
         }
@@ -63,7 +61,6 @@
       "Steps": [
         {
           "DataId": 1000251,
-          "Position": [147.08167, 15.5, -267.99426],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 23
         },

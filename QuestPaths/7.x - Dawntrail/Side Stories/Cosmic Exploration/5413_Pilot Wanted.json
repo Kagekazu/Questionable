@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1053337,
-          "Position": [234.97363, 59.500084, -448.78314],
           "InteractionType": "Interact",
           "Comment": "Go get some water and a snack, it'll be a minute or two."
         }

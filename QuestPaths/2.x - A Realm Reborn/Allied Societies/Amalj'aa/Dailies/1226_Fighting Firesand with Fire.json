@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2003127,
-          "Position": [-75.51697, -2.1820679, -73.47223],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 128],
@@ -32,7 +31,6 @@
         },
         {
           "DataId": 2003133,
-          "Position": [-69.0166, -2.7924194, -17.776794],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 2],
@@ -47,7 +45,6 @@
         },
         {
           "DataId": 2003128,
-          "Position": [-201.5564, 2.9754639, -223.37689],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 64],
@@ -62,7 +59,6 @@
         },
         {
           "DataId": 2003132,
-          "Position": [-153.30743, -0.25946045, 55.313843],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 4],
@@ -77,7 +73,6 @@
         },
         {
           "DataId": 2003129,
-          "Position": [-192.6452, 6.6071167, 48.386353],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 32],
@@ -92,7 +87,6 @@
         },
         {
           "DataId": 2003130,
-          "Position": [-237.995, 6.94281, 168.10852],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 16],
@@ -107,7 +101,6 @@
         },
         {
           "DataId": 2003131,
-          "Position": [-230.09082, 7.675232, 229.14465],
           "InteractionType": "Action",
           "Action": "Fiery Breath",
           "CompletionQuestVariablesFlags": [null, null, null, null, null, 8],

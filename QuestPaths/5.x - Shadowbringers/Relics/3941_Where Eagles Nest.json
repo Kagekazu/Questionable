@@ -25,7 +25,6 @@
         },
         {
           "DataId": 1034001,
-          "Position": [-216.449, 4.98969, 830.869],
           "InteractionType": "Interact"
         }
       ]
@@ -45,7 +44,6 @@
         },
         {
           "DataId": 1034207,
-          "Position": [-159.005, 22.0981, 813.103],
           "InteractionType": "Interact"
         }
       ]
@@ -65,7 +63,6 @@
         },
         {
           "DataId": 1034461,
-          "Position": [-207.263, 5, 816.434],
           "InteractionType": "Interact"
         }
       ]
@@ -85,7 +82,6 @@
         },
         {
           "DataId": 1034004,
-          "Position": [-207.263, 4.98969, 816.495],
           "InteractionType": "CompleteQuest"
         }
       ]

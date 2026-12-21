@@ -29,7 +29,6 @@
         },
         {
           "DataId": 1000768,
-          "Position": [172.35059, 15.5, -89.951965],
           "InteractionType": "Interact",
           "$": "If done after aetheryte: 33 1 0 0 0 128"
         },
@@ -55,7 +54,6 @@
         },
         {
           "DataId": 1000323,
-          "Position": [-234.02765, -4.0000043, -11.093384],
           "InteractionType": "Interact",
           "Comment": "Conjurer Receptionist"
         }
@@ -67,7 +65,6 @@
       "Steps": [
         {
           "DataId": 1000323,
-          "Position": [-234.02765, -4.0000043, -11.093384],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 22
         },

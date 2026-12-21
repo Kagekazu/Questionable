@@ -22,12 +22,10 @@
         },
         {
           "DataId": 1000139,
-          "Position": [33.73767, -8, 118.54736],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1000384,
-          "Position": [30.807983, -8, 112.2301],
           "InteractionType": "Interact"
         }
       ]

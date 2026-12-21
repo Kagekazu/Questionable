@@ -23,7 +23,6 @@
         },
         {
           "DataId": 1006240,
-          "Position": [14.389221, -44.86571, 262.65344],
           "InteractionType": "Interact"
         }
       ]
@@ -34,7 +33,6 @@
       "Steps": [
         {
           "DataId": 1006240,
-          "Position": [14.389221, -44.86571, 262.65344],
           "InteractionType": "CompleteQuest",
           "Emote": "soothe"
         }

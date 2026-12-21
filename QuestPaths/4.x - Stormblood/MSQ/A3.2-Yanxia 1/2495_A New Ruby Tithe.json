@@ -21,19 +21,16 @@
       "Steps": [
         {
           "DataId": 1019316,
-          "Position": [434.89734, 68.02076, -125.01721],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2733
         },
         {
           "DataId": 1019313,
-          "Position": [465.26282, 58.52148, -171.09949],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2730
         },
         {
           "DataId": 1020024,
-          "Position": [534.2335, 84.80294, 111.13135],
           "InteractionType": "Interact"
         }
       ]
@@ -44,7 +41,6 @@
       "Steps": [
         {
           "DataId": 1020282,
-          "Position": [498.83264, 78.04988, 147.23425],
           "InteractionType": "Snipe",
           "Comment": "Snipe soldiers"
         }
@@ -56,7 +52,6 @@
       "Steps": [
         {
           "DataId": 2007835,
-          "Position": [535.2406, 54.48987, 237.04883],
           "InteractionType": "Snipe",
           "Comment": "Snipe soldiers"
         }
@@ -72,7 +67,6 @@
       "Steps": [
         {
           "DataId": 2007915,
-          "Position": [329.67102, 32.97461, 603.2959],
           "InteractionType": "Snipe",
           "Comment": "Snipe soldiers"
         }

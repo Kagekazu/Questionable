@@ -12,7 +12,6 @@
       "Steps": [
         {
           "DataId": 1041521,
-          "Position": [345.11328, -9.357962, -41.21466],
           "InteractionType": "Interact"
         },
         {
@@ -29,19 +28,16 @@
       "Steps": [
         {
           "DataId": 2011718,
-          "Position": [380.9414, -9.414856, -39.44464],
           "InteractionType": "Action",
           "Action": "Big Sneeze"
         },
         {
           "DataId": 2012635,
-          "Position": [382.10107, -8.255188, -26.81018],
           "InteractionType": "Action",
           "Action": "Big Sneeze"
         },
         {
           "DataId": 2012634,
-          "Position": [406.42407, -10.269409, -14.908142],
           "InteractionType": "Action",
           "Action": "Big Sneeze"
         }
@@ -53,7 +49,6 @@
       "Steps": [
         {
           "DataId": 1041521,
-          "Position": [345.11328, -9.357962, -41.21466],
           "DelaySecondsAtStart": 1,
           "InteractionType": "Interact"
         }

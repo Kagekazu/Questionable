@@ -29,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1009268,
-          "Position": [-319.9054, 4.416262, -571.40466],
           "InteractionType": "UseItem",
           "ItemId": 2001334,
           "$": "Delay is needed; without it the step seems to have trouble using items consecutively",
@@ -43,7 +42,6 @@
       "Steps": [
         {
           "DataId": 1009268,
-          "Position": [-319.9054, 4.416262, -571.40466],
           "InteractionType": "UseItem",
           "ItemId": 2001334,
           "$": "Delay is needed; without it the step seems to have trouble using items consecutively",

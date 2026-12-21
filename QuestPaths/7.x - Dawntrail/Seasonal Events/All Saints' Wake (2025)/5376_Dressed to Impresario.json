@@ -12,7 +12,6 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
           "SkipConditions": {
@@ -25,7 +24,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "TerritoryId": 1305,
           "InteractionType": "Interact"
         }
@@ -37,7 +35,6 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
           "SkipConditions": {
@@ -50,7 +47,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "TerritoryId": 1305,
           "InteractionType": "Interact"
         }
@@ -62,7 +58,6 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
@@ -76,7 +71,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -88,7 +82,6 @@
         },
         {
           "DataId": 1054489,
-          "Position": [14.785889, 17, 105.85181],
           "InteractionType": "Action",
           "Action": "Trickster's Treat",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -98,7 +91,6 @@
         },
         {
           "DataId": 1054486,
-          "Position": [4.2266846, 17, 11.947815],
           "InteractionType": "Action",
           "Action": "Treater's Trick",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -114,7 +106,6 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
@@ -128,7 +119,6 @@
         },
         {
           "DataId": 1054485,
-          "Position": [68.436646, 0, -0.045776367],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -140,7 +130,6 @@
         },
         {
           "DataId": 1054488,
-          "Position": [9.109558, 0, 100.02283],
           "InteractionType": "Action",
           "Action": "Treater's Trick",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -150,7 +139,6 @@
         },
         {
           "DataId": 1054487,
-          "Position": [-43.86969, 0, -5.8442383],
           "InteractionType": "Action",
           "Action": "Treater's Trick",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -160,7 +148,6 @@
         },
         {
           "DataId": 1054490,
-          "Position": [-54.795166, 0, -29.58728],
           "InteractionType": "Action",
           "Action": "Trickster's Treat",
           "CompletionQuestVariablesFlags": [null,null,null,null,
@@ -176,7 +163,6 @@
       "Steps": [
         {
           "DataId": 1054484,
-          "Position": [-55.680176, 6.2813034, -106.004456],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1305,
           "SkipConditions": {
@@ -189,7 +175,6 @@
         },
         {
           "DataId": 1054794,
-          "Position": [72.129395, 0, -0.5340576],
           "Mount": false,
           "TerritoryId": 1305,
           "InteractionType": "Interact"
@@ -202,7 +187,6 @@
       "Steps": [
         {
           "DataId": 1054496,
-          "Position": [-49.485046, 6.4999943, -90.836975],
           "TerritoryId": 133,
           "InteractionType": "CompleteQuest"
         }

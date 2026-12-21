@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1038923,
-          "Position": [-376.27222, -151.67168, -267.90265],
           "InteractionType": "Interact",
           "Comment": "Fetches the outfit again when it's gone",
           "SkipConditions": {
@@ -39,7 +38,6 @@
         },
         {
           "DataId": 1038924,
-          "Position": [-329.97632, -151.67169, -333.76062],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -57,7 +55,6 @@
       "Steps": [
         {
           "DataId": 1038924,
-          "Position": [-329.97632, -151.67169, -333.76062],
           "InteractionType": "Interact",
           "Comment": "Fetches the outfit again when it's gone",
           "SkipConditions": {
@@ -68,7 +65,6 @@
         },
         {
           "DataId": 1038919,
-          "Position": [-518.36426, -161.84549, -281.94098],
           "InteractionType": "Interact"
         }
       ]

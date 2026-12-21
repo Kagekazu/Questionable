@@ -18,19 +18,16 @@
       "Steps": [
         {
           "DataId": 1002301,
-          "Position": [-178.2102, 18, 61.41748],
           "InteractionType": "Emote",
           "Emote": "cry"
         },
         {
           "DataId": 1002300,
-          "Position": [-176.9284, 18, 62.363525],
           "InteractionType": "Emote",
           "Emote": "cry"
         },
         {
           "DataId": 1002302,
-          "Position": [-176.71478, 18, 64.34729],
           "InteractionType": "Emote",
           "Emote": "cry"
         }

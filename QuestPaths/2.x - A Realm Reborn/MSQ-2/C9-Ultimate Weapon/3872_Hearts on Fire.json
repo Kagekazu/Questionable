@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1006646,
-          "Position": [-29.953552, 46.99734, 32.547485],
           "InteractionType": "CompleteQuest",
           "Emote": "psych"
         }

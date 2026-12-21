@@ -17,14 +17,12 @@
       "Steps": [
         {
           "DataId": 2001691,
-          "Position": [-5.294922, 29.984009, 20.675903],
           "InteractionType": "Interact",
           "$.0": "QuestVariables if done first: 16 1 0 64 0 0",
           "CompletionQuestVariablesFlags": [null, null, null, 64, null, null]
         },
         {
           "DataId": 1001029,
-          "Position": [9.170593, 20.999403, -15.213318],
           "TerritoryId": 129,
           "InteractionType": "Interact",
           "$.0": "QuestVariables if done after Ul'dah: 33 1 0 96 0 0",
@@ -32,7 +30,6 @@
         },
         {
           "DataId": 2001690,
-          "Position": [-49.759705, 7.003784, -114.82416],
           "TerritoryId": 133,
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null, null, null, 128, null, null]

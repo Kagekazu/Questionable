@@ -21,7 +21,6 @@
         },
         {
           "DataId": 1009638,
-          "Position": [4.7455444, 0.22503541, -87.174866],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -42,7 +41,6 @@
         },
         {
           "DataId": 1009694,
-          "Position": [49.02722, 6.807378, -48.81372],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -63,7 +61,6 @@
         },
         {
           "DataId": 1009695,
-          "Position": [122.78931, 6.688572, -71.58008],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [
@@ -84,7 +81,6 @@
         },
         {
           "DataId": 1009696,
-          "Position": [139.23853, 6.6299157, -50.034424],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [

@@ -26,25 +26,21 @@
         },
         {
           "DataId": 1027902,
-          "Position": [-492.69858, 45.12982, -284.96228],
           "InteractionType": "UnlockTaxiStand",
           "TaxiStandId": 1179719
         },
         {
           "DataId": 2009906,
-          "Position": [-0.7172241, 48.722046, -529.80853],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2009904,
-          "Position": [19.821411, 46.189087, -575.0973],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2009905,
-          "Position": [13.443176, 47.89807, -618.12775],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }

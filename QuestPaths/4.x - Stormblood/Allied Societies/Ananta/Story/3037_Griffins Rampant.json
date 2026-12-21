@@ -41,7 +41,6 @@
       "Steps": [
         {
           "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
           "Mount": false,
           "InteractionType": "CompleteQuest"
         }

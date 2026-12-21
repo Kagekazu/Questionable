@@ -25,7 +25,6 @@
       "Steps": [
         {
           "DataId": 2010090,
-          "Position": [-416.28143, 354.3297, 22.47644],
           "InteractionType": "Snipe",
           "Comment": "Click on the guy left of the the rock"
         }

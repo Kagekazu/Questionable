@@ -23,7 +23,6 @@
       "Steps": [
         {
           "DataId": 1043892,
-          "Position": [48.325317, -0.0003188569, -12.802368],
           "InteractionType": "PurchaseItem",
           "PurchaseMenu": {
             "ExcelSheet": "SpecialShop",
@@ -34,7 +33,6 @@
         },
         {
           "DataId": 1043890,
-          "Position": [38.0238, -24.6934, -205.499],
           "InteractionType": "CompleteQuest"
         }
       ]

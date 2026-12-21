@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2009169,
-          "Position": [145.922, 26.352295, 456.9314],
           "InteractionType": "Snipe",
           "Comment": "Snipe Namazu"
         }
@@ -29,7 +28,6 @@
       "Steps": [
         {
           "DataId": 2009170,
-          "Position": [205.31006, 14.297607, 712.76404],
           "InteractionType": "Snipe",
           "Comment": "Snipe Namazu"
         }

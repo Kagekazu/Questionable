@@ -12,25 +12,21 @@
       "Steps": [
         {
           "DataId": 2005636,
-          "Position": [-247.21143, -77.62268, 819.4857],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 2005635,
-          "Position": [-187.24353, -84.85547, 733.51636],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 2005633,
-          "Position": [-273.518, -82.47504, 644.6478],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2005634,
-          "Position": [-307.3015, -80.1557, 665.6748],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }

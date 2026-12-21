@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1013316,
-          "Position": [398.97766, 8.611752, 46.28064],
           "InteractionType": "Emote",
           "Emote": "slap"
         }

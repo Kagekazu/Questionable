@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2003067,
-          "Position": [354.57385, -4.623535, -11.39856],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 2},{"Low": 3},{"Low": 4},{"Low": 5}
@@ -24,7 +23,6 @@
         },
         {
           "DataId": 2003068,
-          "Position": [323.81165, -5.783203, -17.898865],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 3},{"Low": 4}
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 2003069,
-          "Position": [327.65686, -6.088379, -7.9194946],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1},{"Low": 2},{"Low": 4}
@@ -46,7 +43,6 @@
         },
         {
           "DataId": 2003070,
-          "Position": [328.08423, -4.867676, -31.296265],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1},{"Low": 2},{"Low": 4},{"Low": 5}
@@ -57,7 +53,6 @@
         },
         {
           "DataId": 2003071,
-          "Position": [182.66565, -1.9379272, 23.086853],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1},{"Low": 2},{"Low": 3},{"Low": 5}
@@ -68,7 +63,6 @@
         },
         {
           "DataId": 2003072,
-          "Position": [187.0603, -0.6867676, 76.09668],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 3},{"Low": 5}
@@ -79,7 +73,6 @@
         },
         {
           "DataId": 2003073,
-          "Position": [180.98718, -0.38153076, 68.03992],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,
             {"Low": 2}
@@ -87,7 +80,6 @@
         },
         {
           "DataId": 2003074,
-          "Position": [206.28674, -2.395752, 69.41321],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"Low": 1}

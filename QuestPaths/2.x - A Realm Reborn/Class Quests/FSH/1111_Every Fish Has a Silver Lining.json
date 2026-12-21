@@ -14,7 +14,6 @@
         {
           "Comment": "Speak with Chuchuroon",
           "DataId": 1003516,
-          "Position": [-185.837, 4, 169.625],
           "InteractionType": "Interact"
         }
       ]
@@ -26,7 +25,6 @@
         {
           "Comment": "Speak with Sisipu",
           "DataId": 1000857,
-          "Position": [-165.27, 5.23383, 164.294],
           "InteractionType": "Interact"
         }
       ]

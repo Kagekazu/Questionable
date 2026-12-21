@@ -31,7 +31,6 @@
         },
         {
           "DataId": 1002830,
-          "Position": [36.63684, -18.800003, 89.64673],
           "InteractionType": "Interact"
         }
       ]
@@ -73,7 +72,6 @@
         },
         {
           "DataId": 1000460,
-          "Position": [-159.41101, 4.054107, -4.1047363],
           "InteractionType": "Interact"
         }
       ]
@@ -92,13 +90,11 @@
       "Steps": [
         {
           "DataId": 1004434,
-          "Position": [-27.17633, 83.19998, 2.304016],
           "InteractionType": "Interact",
           "Comment": "Ul'dah Arrivals Attendant"
         },
         {
           "DataId": 1004336,
-          "Position": [-12.619263, 82.99987, 4.562378],
           "InteractionType": "Interact"
         }
       ]
@@ -113,7 +109,6 @@
         },
         {
           "DataId": 1001821,
-          "Position": [-24.124573, 38.000004, 85.31323],
           "InteractionType": "CompleteQuest"
         }
       ]

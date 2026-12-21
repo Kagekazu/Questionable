@@ -1,4 +1,5 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
+using Questionable.AutoGen;
 using static Questionable.Controller.Steps.ITaskExecutor;
 using Route = System.Threading.Tasks.Task;
 
@@ -65,7 +66,7 @@ internal static class Travel
     }
 
     internal sealed class Executor(MappingTheRealmIpc mappingTheRealm, IClientState clientState,
-        ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions,
+        ICondition condition, IObjectTable objectTable, GameFunctions gameFunctions, QuestGameData gameData,
         ILogger<Executor> logger)
         : TaskExecutor<Task>, IStoppable
     {
@@ -158,9 +159,7 @@ internal static class Travel
         internal string Call => mappingTheRealm.LastCall;
 
         // By id MappingTheRealm goes to the first spot it knows, not where the NPC or object stands during the quest (4358).
-        private bool UseId => ById(Task.DataId, Task.Position);
-
-        internal static bool ById(uint? dataId, Vector3? position) => dataId != null && position == null;
+        private bool UseId => Task.DataId is { } id && (Task.Position is not { } spot || gameData.IsOnlySpot(id, Task.TerritoryId, spot));
 
         private bool OnQuestMount => gameFunctions.IsQuestMount(GameFunctions.GetMountId());
 

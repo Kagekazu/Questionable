@@ -458,6 +458,8 @@ internal sealed class QuestRegistry : IDisposable
 
     private void AddQuest(ElementId questId, QuestRoot root, IQuestInfo info, Quest.ESource source)
     {
+        if (!ImplicitSteps.Place(root, _stageTargets.SpotOf))
+            _logger.LogWarning("Quest {QuestId} has a step without a position the game data doesn't know either", questId);
         if (!ImplicitSteps.Fill(root, stage => questId is QuestId quest ? _stageTargets.For(quest.Value, stage) : []))
             _logger.LogWarning("Quest {QuestId} has an empty sequence the game data can't fill", questId);
 

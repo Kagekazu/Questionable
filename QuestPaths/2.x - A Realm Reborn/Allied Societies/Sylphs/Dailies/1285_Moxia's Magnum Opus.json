@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2003295,
-          "Position": [155.74878, -24.399231, -462.51624],
           "InteractionType": "UseItem",
           "ItemId": 2001187,
           "GroundTarget": true,
@@ -27,7 +26,6 @@
         },
         {
           "DataId": 2003294,
-          "Position": [180.10217, -23.758362, -494.89587],
           "InteractionType": "UseItem",
           "ItemId": 2001187,
           "GroundTarget": true,
@@ -41,7 +39,6 @@
         },
         {
           "DataId": 2003296,
-          "Position": [131.73108, -22.751282, -560.50964],
           "InteractionType": "UseItem",
           "ItemId": 2001187,
           "GroundTarget": true,
@@ -55,7 +52,6 @@
         },
         {
           "DataId": 2003297,
-          "Position": [255.87854, -23.941406, -546.6544],
           "InteractionType": "UseItem",
           "ItemId": 2001187,
           "GroundTarget": true,

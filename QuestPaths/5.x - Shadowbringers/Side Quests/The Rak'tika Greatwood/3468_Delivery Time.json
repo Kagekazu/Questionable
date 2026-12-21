@@ -20,24 +20,20 @@
       "Steps": [
         {
           "DataId": 1031379,
-          "Position": [329.154, 20.5108, -221.772],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1031379,
-          "Position": [329.154, 20.5108, -221.772],
           "InteractionType": "UseItem",
           "ItemId": 2002862
         },
         {
           "DataId": 1031379,
-          "Position": [329.154, 20.5108, -221.772],
           "InteractionType": "UseItem",
           "ItemId": 2002863
         },
         {
           "DataId": 1031379,
-          "Position": [329.154, 20.5108, -221.772],
           "InteractionType": "CompleteQuest"
         }
       ]

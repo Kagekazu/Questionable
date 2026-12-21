@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2010891,
-          "Position": [-852.0485, 37.67456, 298.11548],
           "InteractionType": "Action",
           "Action": "Siphon Snout",
           "RequiredQuestVariables": [null,null,[
@@ -26,7 +25,6 @@
         },
         {
           "DataId": 2010892,
-          "Position": [-774.44116, 54.520386, 102.61682],
           "InteractionType": "Action",
           "Action": "Siphon Snout",
           "RequiredQuestVariables": [null,null,[
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 2010893,
-          "Position": [-802.30414, 27.115234, -108.44586],
           "InteractionType": "Action",
           "Action": "Siphon Snout",
           "RequiredQuestVariables": [null,null,[

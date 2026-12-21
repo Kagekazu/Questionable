@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1012141,
-          "Position": [35.7081, 38.4297, 13.0011],
           "InteractionType": "Emote",
           "Emote": "cheer",
           "$": "auto: todo location -> 1012141 (Saro Roggo)"

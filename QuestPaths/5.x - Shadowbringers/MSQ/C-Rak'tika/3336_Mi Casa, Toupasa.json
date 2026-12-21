@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 2010218,
-          "Position": [220.17236, 12.436096, -711.9707],
           "InteractionType": "Interact",
           "Comment": "Retry point",
           "SkipConditions": {
@@ -32,7 +31,6 @@
         },
         {
           "DataId": 2010217,
-          "Position": [115.43445, -7.400635, -895.4757],
           "InteractionType": "Interact"
         }
       ]

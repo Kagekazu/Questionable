@@ -13,31 +13,26 @@
       "Steps": [
         {
           "DataId": 1022987,
-          "Position": [-662.13477, 49.999794, -48.874695],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2881
         },
         {
           "DataId": 1022992,
-          "Position": [-506.6148, 8.7, -40.299072],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2877
         },
         {
           "DataId": 1022990,
-          "Position": [-524.58997, 8.688546, -19.424805],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2880
         },
         {
           "DataId": 1022991,
-          "Position": [-539.6353, 7.6119823, 52.140015],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2883
         },
         {
           "DataId": 1021722,
-          "Position": [336.04932, 78.00011, 44.022217],
           "InteractionType": "Interact"
         }
       ]

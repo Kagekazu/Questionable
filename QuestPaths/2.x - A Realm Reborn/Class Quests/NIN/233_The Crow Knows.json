@@ -27,7 +27,6 @@
       "Steps": [
         {
           "DataId": 1010139,
-          "Position": [-33.218933, -24.674446, 257.98413],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 234
         }

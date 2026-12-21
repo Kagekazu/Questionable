@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1041912,
-          "Position": [404.653, 5.61108, -289.451],
           "Mount": false,
           "InteractionType": "Interact"
         }

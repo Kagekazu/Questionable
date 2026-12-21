@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1052328,
-          "Position": [171.6792, 16.762953, -112.44379],
           "InteractionType": "Action",
           "Action": "Bosom Brook",
           "RequiredQuestVariables": [null,null,[
@@ -26,7 +25,6 @@
         },
         {
           "DataId": 1052329,
-          "Position": [216.7544, 16.31888, -99.687195],
           "InteractionType": "Action",
           "Action": "Bosom Brook",
           "RequiredQuestVariables": [null,null,[
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 1052327,
-          "Position": [186.38892, 21.742897, -74.47931],
           "InteractionType": "Action",
           "Action": "Bosom Brook",
           "RequiredQuestVariables": [null,null,[

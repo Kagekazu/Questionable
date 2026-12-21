@@ -18,35 +18,30 @@
       "Steps": [
         {
           "DataId": 1007843,
-          "Position": [388.08264, 7.8583374, 40.512573],
           "InteractionType": "Action",
           "Action": "Esuna",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1007844,
-          "Position": [417.16638, 3.6468506, 59.64746],
           "InteractionType": "Action",
           "Action": "Esuna",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1007840,
-          "Position": [427.2068, 7.6130996, 141.34424],
           "InteractionType": "Action",
           "Action": "Esuna",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
         },
         {
           "DataId": 1007842,
-          "Position": [477.25635, 8.499207, 108.07959],
           "InteractionType": "Action",
           "Action": "Esuna",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1007841,
-          "Position": [503.04407, 16.468494, 72.46509],
           "InteractionType": "Action",
           "Action": "Esuna",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]

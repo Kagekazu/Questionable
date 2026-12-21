@@ -63,7 +63,6 @@
       "Steps": [
         {
           "DataId": 2011274,
-          "Position": [-277.69897, 69.90149, 274.00623],
           "TerritoryId": 928,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 5
@@ -84,7 +83,6 @@
         },
         {
           "DataId": 2011109,
-          "Position": [-254.20007, 29.984009, 178.02698],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -102,7 +100,6 @@
         },
         {
           "DataId": 2011110,
-          "Position": [-203.41809, -150.53027, -187.39612],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -112,7 +109,6 @@
         },
         {
           "DataId": 2011111,
-          "Position": [-227.34424, -149.06543, -320.75995],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -131,7 +127,6 @@
         },
         {
           "DataId": 2011118,
-          "Position": [-295.9182, -203.99792, -320.9735],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -149,7 +144,6 @@
         },
         {
           "DataId": 2011115,
-          "Position": [-386.25165, -241.32147, -314.99207],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -159,7 +153,6 @@
         },
         {
           "DataId": 2011113,
-          "Position": [-372.85425, -244.77002, -303.18152],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -169,7 +162,6 @@
         },
         {
           "DataId": 2011114,
-          "Position": [-345.17438, -244.77002, -321.43134],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -179,7 +171,6 @@
         },
         {
           "DataId": 2011275,
-          "Position": [-366.50647, -241.32147, -311.57397],
           "InteractionType": "Interact"
         }
       ]
@@ -190,7 +181,6 @@
       "Steps": [
         {
           "DataId": 2011112,
-          "Position": [-366.47595, -249.80548, -318.89832],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -200,7 +190,6 @@
         },
         {
           "DataId": 2011116,
-          "Position": [193.89636, -500.0229, -89.7384],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -210,7 +199,6 @@
         },
         {
           "DataId": 2011117,
-          "Position": [253.13184, -500.0229, -484.39764],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -220,7 +208,6 @@
         },
         {
           "DataId": 2011276,
-          "Position": [200, -478.47717, -558.8312],
           "InteractionType": "Interact"
         }
       ]

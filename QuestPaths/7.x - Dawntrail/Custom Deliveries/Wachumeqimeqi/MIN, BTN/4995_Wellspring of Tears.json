@@ -17,25 +17,21 @@
       "Steps": [
         {
           "DataId": 1048981,
-          "Position": [686.51855, -137.174, 534.8745],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 1048973,
-          "Position": [661.86, -135.17876, 582.11633],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 1047156,
-          "Position": [632.5017, -137.17401, 590.8445],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1048974,
-          "Position": [621.51514, -135.12726, 531.1207],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }
@@ -47,13 +43,11 @@
       "Steps": [
         {
           "DataId": 1047158,
-          "Position": [539.69617, -142.49185, 481.65088],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1047157,
-          "Position": [586.26685, -142.4984, 462.97388],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         }
@@ -91,7 +85,6 @@
         },
         {
           "DataId": 1047160,
-          "Position": [664.6067, 1.554378, -477.22595],
           "InteractionType": "Interact"
         }
       ]

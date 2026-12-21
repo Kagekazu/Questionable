@@ -21,7 +21,6 @@
         },
         {
           "DataId": 1004412,
-          "Position": [-176.2265, 26.903078, -411.64264],
           "InteractionType": "UnlockTaxiStand",
           "TaxiStandId": 1179664
         },
@@ -31,13 +30,11 @@
         },
         {
           "DataId": 1004413,
-          "Position": [-309.22406, 7.3784404, 417.83777],
           "InteractionType": "UnlockTaxiStand",
           "TaxiStandId": 1179665
         },
         {
           "DataId": 1003929,
-          "Position": [-378.65265, -55.75492, 106.79785],
           "TerritoryId": 145,
           "InteractionType": "CompleteQuest"
         }

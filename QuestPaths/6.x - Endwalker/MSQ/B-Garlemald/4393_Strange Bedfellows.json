@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1041753,
-          "Position": [-321.49237, 22.009079, 424.00232],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4498
         },
         {
           "DataId": 1039917,
-          "Position": [495.50623, 10.800001, -425.2232],
           "InteractionType": "Interact"
         }
       ]
@@ -46,13 +44,11 @@
       "Steps": [
         {
           "DataId": 1040633,
-          "Position": [496.94043, 10.887661, -418.57025],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4232
         },
         {
           "DataId": 2012111,
-          "Position": [507.042, 8.8654175, 64.68298],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -64,7 +60,6 @@
         },
         {
           "DataId": 2012109,
-          "Position": [338.49072, 2.304016, 94.77368],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -80,7 +75,6 @@
         },
         {
           "DataId": 2012108,
-          "Position": [79.42322, 0.62561035, 153.24634],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
           "$.0": "[3]",
@@ -88,7 +82,6 @@
         },
         {
           "DataId": 2012110,
-          "Position": [-25.558899, -12.954956, 396.96338],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [

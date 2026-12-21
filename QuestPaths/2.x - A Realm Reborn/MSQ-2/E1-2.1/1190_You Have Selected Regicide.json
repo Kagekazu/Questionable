@@ -25,7 +25,6 @@
       "Steps": [
         {
           "DataId": 1008276,
-          "Position": [-542.9313, 11.20175, 62.241577],
           "InteractionType": "Interact"
         }
       ]
@@ -36,7 +35,6 @@
       "Steps": [
         {
           "DataId": 1008276,
-          "Position": [-542.9313, 11.20175, 62.241577],
           "InteractionType": "Interact",
           "Comment": "Starts the escort again after it was lost or you logged out; without it the first enemy never appears",
           "SkipConditions": {
@@ -69,7 +67,6 @@
         },
         {
           "DataId": 2003347,
-          "Position": [-318.62366, 12.25293, -35.05005],
           "InteractionType": "Interact"
         }
       ]
@@ -80,7 +77,6 @@
       "Steps": [
         {
           "DataId": 1008277,
-          "Position": [-317.6776, 12.293127, -37.30841],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
@@ -92,7 +88,6 @@
       "Steps": [
         {
           "DataId": 2003046,
-          "Position": [-318.62366, 12.25293, -35.080566],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 3
         }

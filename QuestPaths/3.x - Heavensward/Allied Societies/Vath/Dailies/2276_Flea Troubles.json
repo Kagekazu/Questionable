@@ -14,30 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006938,
-          "Position": [-178.88159, 179.88855, 4.257263],
-          "InteractionType": "Action",
-          "Action": "Fumigate",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 2006940,
-          "Position": [-311.8181, -29.495728, 143.63306],
-          "InteractionType": "Action",
-          "Action": "Fumigate",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2006939,
-          "Position": [-313.80182, -29.495728, 102.098145],
-          "InteractionType": "Action",
-          "Action": "Fumigate",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

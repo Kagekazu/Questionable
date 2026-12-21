@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1020281,
-          "Position": [571.58765, -19.505655, 313.71008],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_STMBDA401_02500_SAYTODO_000_000"

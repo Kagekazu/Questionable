@@ -17,14 +17,12 @@
       "Steps": [
         {
           "DataId": 1044063,
-          "Position": [-193.53015, 269.23087, -315.63293],
           "InteractionType": "Action",
           "Action": "Electric Flux",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1044062,
-          "Position": [-213.42798, 268.01166, -299.5194],
           "InteractionType": "Action",
           "Action": "Electric Flux",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]

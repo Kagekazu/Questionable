@@ -17,22 +17,18 @@
       "Steps": [
         {
           "DataId": 2003330,
-          "Position": [197.31433, 8.377136, 176.59265],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2003331,
-          "Position": [235.76709, -1.6022339, 104.600464],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2003333,
-          "Position": [261.92102, -7.0649414, 3.4332886],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1005571,
-          "Position": [247.832, -5.22096, -54.2283],
           "InteractionType": "Interact",
           "$": "auto: lua ACTOR2 -> 1005571 (sluggish sylph)"
         }
@@ -48,22 +44,18 @@
       "Steps": [
         {
           "DataId": 2003334,
-          "Position": [240.55835, -5.294922, -47.80658],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2003459,
-          "Position": [205.46265, -1.5411987, 90.836914],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2003461,
-          "Position": [68.61975, 4.8981323, 183.79492],
           "InteractionType": "Interact"
         },
         {
           "DataId": 2003035,
-          "Position": [21.3656, -6.2328, 251.566],
           "InteractionType": "Interact",
           "$": "auto: todo location -> 2003035 (destination)"
         }

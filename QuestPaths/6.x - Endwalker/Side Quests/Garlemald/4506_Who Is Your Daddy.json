@@ -35,7 +35,6 @@
       "Steps": [
         {
           "DataId": 2012746,
-          "Position": [-580.6211, 10.482849, -721.18713],
           "InteractionType": "Interact",
           "$": "other destination is a decoy, can skip"
         }

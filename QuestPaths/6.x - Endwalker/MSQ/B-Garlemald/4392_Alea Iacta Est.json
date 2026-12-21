@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1038790,
-          "Position": [495.41467, -36.06746, -205.12708],
           "InteractionType": "Interact",
           "Comment": "Marcellinus",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
@@ -21,7 +20,6 @@
         },
         {
           "DataId": 1038791,
-          "Position": [512.62683, -36.65, -160.3266],
           "InteractionType": "Interact",
           "Comment": "Octavia",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]

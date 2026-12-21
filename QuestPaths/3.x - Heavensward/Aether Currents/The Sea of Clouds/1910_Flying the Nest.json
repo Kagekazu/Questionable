@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1014171,
-          "Position": [-373.43408, -55.21164, -630.0908],
           "InteractionType": "CompleteQuest",
           "ChatMessage": {
             "Key": "TEXT_HEAVNZ706_01910_SAY_000_000"

@@ -31,7 +31,6 @@
       "Steps": [
         {
           "DataId": 2014879,
-          "Position": [-31.18711, 1.386986, 14.38922],
           "InteractionType": "UseItem",
           "ItemId": 2003767
         }
@@ -43,7 +42,6 @@
       "Steps": [
         {
           "DataId": 2014880,
-          "Position": [5.563949, 1.29885, -7.714191],
           "InteractionType": "UseItem",
           "ItemId": 2003789
         }
@@ -60,7 +58,6 @@
         {
           "Comment": "Code: 11509",
           "DataId": 2014883,
-          "Position": [6.94281, 1.480042, -53.72705],
           "InteractionType": "Interact",
           "PointMenuChoices": [
             0,
@@ -80,7 +77,6 @@
       "Steps": [
         {
           "DataId": 2014881,
-          "Position": [7.765003, 1.296952, 5.581435],
           "InteractionType": "UseItem",
           "ItemId": 2003768
         }
@@ -102,7 +98,6 @@
       "Steps": [
         {
           "DataId": 2014884,
-          "Position": [44.99468, 0.7551205, 18.96421],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -116,7 +111,6 @@
         },
         {
           "DataId": 2014885,
-          "Position": [50.98755, 0.7551, 19.03446],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -130,7 +124,6 @@
         },
         {
           "DataId": 2014887,
-          "Position": [51.00287, 0.7551, 24.9874],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -144,7 +137,6 @@
         },
         {
           "DataId": 2014886,
-          "Position": [44.9988, 0.7551, 25.03204],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {

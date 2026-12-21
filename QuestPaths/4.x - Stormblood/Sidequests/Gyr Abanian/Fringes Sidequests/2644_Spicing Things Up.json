@@ -33,7 +33,6 @@
         },
         {
           "DataId": 2008080,
-          "Position": [-580.419, 112.235, -284.635],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
         },

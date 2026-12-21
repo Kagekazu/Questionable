@@ -19,7 +19,6 @@
         {
           "$": "Speak with Seseroga",
           "DataId": 1003908,
-          "Position": [137.95679, 4.041112, -41.09259],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
@@ -71,7 +70,6 @@
         {
           "$": "Class guild",
           "DataId": 1001286,
-          "Position": [-88.9754, 2.55, -51.163513],
           "TerritoryId": 130,
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
@@ -85,14 +83,12 @@
         {
           "$": "Collect class quest; diverts to complete that quest",
           "DataId": 1001286,
-          "Position": [-88.9754, 2.55, -51.163513],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 533
         },
         {
           "$": "On completing lv1 class quest, resume MSQ",
           "DataId": 1001353,
-          "Position": [21.072632, 7.45, -78.78235],
           "InteractionType": "CompleteQuest"
         }
       ]

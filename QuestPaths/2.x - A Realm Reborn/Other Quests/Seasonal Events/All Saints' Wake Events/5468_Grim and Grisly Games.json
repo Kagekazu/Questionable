@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1058689,
-          "Position": [-45.5734, 6.1771, -104.066],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1369,
           "$": "auto: todo location -> 1058689 (grave guide)"
@@ -115,7 +114,6 @@
       "Steps": [
         {
           "DataId": 1058689,
-          "Position": [-45.5734, 6.1771, -104.066],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -130,7 +128,6 @@
         },
         {
           "DataId": 1058704,
-          "Position": [-55.5887, 44.3783, -84.8555],
           "TerritoryId": 1369,
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1058704 (Dodd)"

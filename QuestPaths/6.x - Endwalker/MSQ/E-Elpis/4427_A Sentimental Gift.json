@@ -17,14 +17,12 @@
       "Steps": [
         {
           "DataId": 2012135,
-          "Position": [-621.2711, -19.241638, 546.50183],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
           "$.1": "QuestVariables if done first: 1 0 0 0 0 128"
         },
         {
           "DataId": 2012136,
-          "Position": [-583.85596, -20.035156, 543.572],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }

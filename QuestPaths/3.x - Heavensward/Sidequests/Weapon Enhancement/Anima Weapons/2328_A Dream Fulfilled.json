@@ -23,7 +23,6 @@
       "Steps": [
         {
           "DataId": 1017108,
-          "Position": [14.2366, 213.001, -70.6121],
           "InteractionType": "WaitForManualProgress",
           "Comment": "Talk to Ulan and choose \"Foster the anima's growth\" until the quest moves on"
         }

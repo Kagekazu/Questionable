@@ -15,7 +15,6 @@
         {
           "$": "Unlock Central Thanalan Taxi Stand",
           "DataId": 1001607,
-          "Position": [-2.7314453, -2.055717, -158.52606],
           "InteractionType": "UnlockTaxiStand",
           "TaxiStandId": 1179662,
           "SkipConditions": {
@@ -32,7 +31,6 @@
         {
           "$": "All preceding steps should be skipped if you have Black Brush and Camp Drybone aetherytes unlocked",
           "DataId": 1004224,
-          "Position": [-220.93542, -38.407475, 63.91992],
           "TerritoryId": 145,
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",

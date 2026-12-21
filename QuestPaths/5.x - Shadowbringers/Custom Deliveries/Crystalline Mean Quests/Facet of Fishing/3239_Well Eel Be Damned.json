@@ -14,7 +14,6 @@
         },
         {
           "DataId": 1027237,
-          "Position": [-8.957031, 20.186, -119.18823],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -34,7 +33,6 @@
       "Steps": [
         {
           "DataId": 1027237,
-          "Position": [-8.957031, 20.186, -119.18823],
           "InteractionType": "CompleteQuest",
           "$": "No next quest, since that requires turn-ins before being available"
         }

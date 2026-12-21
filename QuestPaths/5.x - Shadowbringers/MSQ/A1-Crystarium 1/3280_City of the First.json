@@ -32,7 +32,6 @@
         },
         {
           "DataId": 1027232,
-          "Position": [-9.323303, 20.1973, -136.52252],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
@@ -42,12 +41,10 @@
         },
         {
           "DataId": 1027226,
-          "Position": [-61.84485, -17.72202, -266.2547],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1027224,
-          "Position": [-57.358704, -7.4820004, 118.08948],
           "InteractionType": "Interact"
         }
       ]
@@ -66,7 +63,6 @@
         },
         {
           "DataId": 1028925,
-          "Position": [60.105225, -3.047831E-07, 1.6021729],
           "InteractionType": "CompleteQuest"
         }
       ]

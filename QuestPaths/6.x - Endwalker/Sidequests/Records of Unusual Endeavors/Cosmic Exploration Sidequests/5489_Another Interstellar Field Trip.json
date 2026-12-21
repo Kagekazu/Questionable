@@ -26,7 +26,6 @@
         },
         {
           "DataId": 1056866,
-          "Position": [303.303, 205.771, 327.169],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1056866 (Theorizingway)"
         }

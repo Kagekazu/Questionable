@@ -26,7 +26,6 @@
         },
         {
           "DataId": 2003022,
-          "Position": [-170.85535, 39.993896, 135.45422],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,1],
           "RequiredQuestVariables": [null,[
@@ -36,7 +35,6 @@
         },
         {
           "DataId": 2003019,
-          "Position": [-88.48972, 43.50149, 149.47585],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,8],
           "RequiredQuestVariables": [null,[
@@ -56,7 +54,6 @@
         },
         {
           "DataId": 2003017,
-          "Position": [-97.48993, 45.792236, 197.28381],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32],
           "RequiredQuestVariables": [null,[
@@ -66,7 +63,6 @@
         },
         {
           "DataId": 2003018,
-          "Position": [-100.572266, 45.76172, 211.04749],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16],
           "RequiredQuestVariables": [null,[
@@ -76,7 +72,6 @@
         },
         {
           "DataId": 2003015,
-          "Position": [133.62317, 13.961914, 152.26978],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
           "RequiredQuestVariables": [null,[

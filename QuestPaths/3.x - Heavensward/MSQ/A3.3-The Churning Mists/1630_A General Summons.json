@@ -35,19 +35,16 @@
         },
         {
           "DataId": 1002030,
-          "Position": [-296.315, 16.964134, 334.15735],
           "InteractionType": "Interact",
           "$": "0 0 0 0 0 0 -> 1 0 0 0 0 64"
         },
         {
           "DataId": 1002014,
-          "Position": [-253.43713, 33.23899, 404.04358],
           "InteractionType": "Interact",
           "$": "1 0 0 0 0 64 -> 2 0 0 0 0 192"
         },
         {
           "DataId": 1002047,
-          "Position": [-223.80408, 32.90774, 401.9989],
           "InteractionType": "Interact"
         }
       ]

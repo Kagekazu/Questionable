@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1035148,
-          "Position": [2.39563, -3.2740335E-11, -54.61206],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -41,7 +40,6 @@
         },
         {
           "DataId": 1035144,
-          "Position": [3.9520264, -3.2538423E-11, -54.24591],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -54,7 +52,6 @@
         },
         {
           "DataId": 1035145,
-          "Position": [4.8981323, -3.0844622E-11, -51.407654],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -67,7 +64,6 @@
         },
         {
           "DataId": 1035146,
-          "Position": [4.3182373, -3.024035E-11, -50.400574],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -80,7 +76,6 @@
         },
         {
           "DataId": 1035147,
-          "Position": [0.62561035, -3.0313623E-11, -50.522705],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {

@@ -24,7 +24,6 @@
         },
         {
           "DataId": 1030272,
-          "Position": [-247.33356, 54.021065, -508.9342],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,[
             {"High": 0}

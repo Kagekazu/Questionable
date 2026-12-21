@@ -27,6 +27,5 @@
   {"Quest": 4455, "Check": "marker", "Seq": 255, "Reason": "The wind confluence sits on the unnamed marker object; interacting with it is intended"},
   {"Quest": 4670, "Check": "sequence", "Seq": 2, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 5320, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
-  {"Quest": 5425, "Check": "marker", "Seq": 7, "Reason": "The event's egg usher stands next to Nonotta and takes the player in"},
   {"Quest": 5469, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"}
 ]

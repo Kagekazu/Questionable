@@ -15,7 +15,6 @@
         {
           "Comment": "Speak with Sybell",
           "DataId": 1003629,
-          "Position": [-171.89, 4, 175.33],
           "InteractionType": "Interact"
         }
       ]

@@ -18,7 +18,6 @@
       "Steps": [
         {
           "DataId": 2006104,
-          "Position": [-408.898, 150.862, -174.006],
           "InteractionType": "UseItem",
           "ItemId": 2001773
         }
@@ -42,7 +41,6 @@
       "Steps": [
         {
           "DataId": 1012134,
-          "Position": [6.14935, 206.073, 98.5583],
           "InteractionType": "UseItem",
           "ItemId": 2001776,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}],
@@ -50,7 +48,6 @@
         },
         {
           "DataId": 1012136,
-          "Position": [6.30194, 206.165, 97.2155],
           "InteractionType": "UseItem",
           "ItemId": 2001776,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}],

@@ -38,7 +38,6 @@
       "Steps": [
         {
           "DataId": 2003993,
-          "Position": [532.5856, 350.60657, -710.99414],
           "InteractionType": "Interact",
           "SkipConditions": { "StepIf": { "DutiesUnlocked": [74] } }
         },
@@ -68,7 +67,6 @@
       "Steps": [
         {
           "DataId": 1005021,
-          "Position": [-472.49567, 23.008797, -355.00116],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1014,
           "SkipConditions": {
@@ -89,7 +87,6 @@
         },
         {
           "DataId": 1005021,
-          "Position": [-472.49567, 23.008797, -355.00116],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1135,
           "SkipConditions": {
@@ -187,7 +184,6 @@
         },
         {
           "DataId": 2003994,
-          "Position": [-336.8429, -22.38501, 435.59924],
           "TerritoryId": 145,
           "InteractionType": "Interact",
           "SkipConditions": { "StepIf": { "DutiesUnlocked": [75] } }

@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2011969,
-          "Position": [-371.26727, 24.979004, 151.20166],
           "InteractionType": "UseItem",
           "ItemId": 2003195,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
@@ -21,7 +20,6 @@
         },
         {
           "DataId": 2011968,
-          "Position": [-313.92395, 21.805054, 147.87512],
           "InteractionType": "UseItem",
           "ItemId": 2003195,
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
@@ -29,7 +27,6 @@
         },
         {
           "DataId": 2011970,
-          "Position": [-375.29565, 21.164185, 99.47351],
           "InteractionType": "Combat",
           "ItemId": 2003195,
           "EnemySpawnType": "AfterItemUse",

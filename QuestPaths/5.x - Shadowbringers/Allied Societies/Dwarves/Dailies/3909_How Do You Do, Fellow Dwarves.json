@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1033770,
-          "Position": [-410.11676, 91.978714, -426.71857],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANDWA108_03909_SAYTODO_000_030"
@@ -24,7 +23,6 @@
         },
         {
           "DataId": 1033771,
-          "Position": [-396.07843, 93.51564, -419.11957],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANDWA108_03909_SAYTODO_000_030"
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 1033772,
-          "Position": [-399.80164, 91.33075, -441.42828],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANDWA108_03909_SAYTODO_000_030"

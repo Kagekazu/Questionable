@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2003963,
-          "Position": [91.203125, 55.74109, -483.299],
           "InteractionType": "Interact",
           "Comment": "Spawns enemy that we ignore"
         }

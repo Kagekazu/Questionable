@@ -16,19 +16,16 @@
       "Steps": [
         {
           "DataId": 2002949,
-          "Position": [-70.17627, 11.36792, 97.0625],
           "InteractionType": "Action",
           "Action": "Fiery Breath"
         },
         {
           "DataId": 2002956,
-          "Position": [-199.96954, 5.661072, 101.823364],
           "InteractionType": "Action",
           "Action": "Fiery Breath"
         },
         {
           "DataId": 2002950,
-          "Position": [-118.0896, 27.695068, 126.97034],
           "InteractionType": "Action",
           "Action": "Fiery Breath"
         }

@@ -93,11 +93,6 @@
       "Steps": [
         {
           "DataId": 1046056,
-          "Position": {
-            "X": 461.156,
-            "Y": -4.92405,
-            "Z": 275.812
-          },
           "TerritoryId": 145,
           "InteractionType": "CompleteQuest",
           "Mount": false

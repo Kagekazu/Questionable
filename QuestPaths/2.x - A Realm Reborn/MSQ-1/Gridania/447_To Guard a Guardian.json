@@ -13,12 +13,10 @@
       "Steps": [
         {
           "DataId": 1000423,
-          "Position": [232.04382, 1.999974, 45.578613],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1003061,
-          "Position": [-0.015319824, 0.500025, -4.3793945],
           "TerritoryId": 204,
           "InteractionType": "Interact"
         }
@@ -40,12 +38,10 @@
       "Steps": [
         {
           "DataId": 1000423,
-          "Position": [232.04382, 1.999974, 45.578613],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1003061,
-          "Position": [-0.015319824, 0.500025, -4.3793945],
           "TerritoryId": 204,
           "InteractionType": "CompleteQuest"
         }

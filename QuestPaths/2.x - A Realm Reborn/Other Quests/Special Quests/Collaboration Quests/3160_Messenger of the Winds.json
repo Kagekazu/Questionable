@@ -26,7 +26,6 @@
       "Steps": [
         {
           "DataId": 1026869,
-          "Position": [67.3685, -8.06071, 110.918],
           "InteractionType": "Interact",
           "$": "auto: lua ACTOR3 -> 1026869 (Kipih Jakkya)"
         }

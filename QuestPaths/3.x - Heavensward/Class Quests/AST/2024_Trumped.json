@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1015185,
-          "Position": [666.77344, 172.64151, -57.938538],
           "InteractionType": "Interact",
           "SkipConditions": { "StepIf": { "Flying": "Unlocked" } }
         },
         {
           "DataId": 1015181,
-          "Position": [707.94226, 204.32489, -252.49103],
           "InteractionType": "Interact"
         }
       ]

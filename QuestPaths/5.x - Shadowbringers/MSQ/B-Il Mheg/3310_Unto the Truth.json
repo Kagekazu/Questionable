@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2009827,
-          "Position": [-408.6214, 57.99951, 408.1941],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_060"
@@ -32,7 +31,6 @@
       "Steps": [
         {
           "DataId": 2009827,
-          "Position": [-408.6214, 57.99951, 408.1941],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKMB109_03310_SYSTEM_000_070"

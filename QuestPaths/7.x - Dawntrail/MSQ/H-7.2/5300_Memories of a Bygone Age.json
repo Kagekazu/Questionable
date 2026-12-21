@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1053820,
-          "Position": [0.59503174, -6.0500035, 226.6117],
           "TerritoryId": 1186,
           "InteractionType": "Interact",
           "PointMenuChoices": [0, 1, 2, 3]

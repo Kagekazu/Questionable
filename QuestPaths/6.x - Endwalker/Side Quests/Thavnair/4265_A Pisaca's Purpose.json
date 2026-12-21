@@ -38,7 +38,6 @@
       "Steps": [
         {
           "DataId": 2012064,
-          "Position": [59.4675, 16.0202, -253.664],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "ComplexCombatData": [

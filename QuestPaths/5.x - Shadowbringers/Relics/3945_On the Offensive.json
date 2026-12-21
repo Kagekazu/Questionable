@@ -17,7 +17,6 @@
         },
         {
           "DataId": 1034006,
-          "Position": [-182.727, 5, 813.229],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -37,7 +36,6 @@
         },
         {
           "DataId": 1034008,
-          "Position": [495.812, 34.8973, 566.114],
           "InteractionType": "CompleteQuest"
         }
       ]

@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 1041288,
-          "Position": [-169.51251, 21.975235, -152.26978],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -40,7 +39,6 @@
         },
         {
           "DataId": 1041288,
-          "Position": [-169.51251, 21.975235, -152.26978],
           "DelaySecondsAtStart": 3,
           "InteractionType": "Interact",
           "DialogueChoices": [

@@ -28,7 +28,6 @@
       "Steps": [
         {
           "DataId": 2015512,
-          "Position": [-52.6455, 3.855, 6.4392],
           "InteractionType": "Interact",
           "$": "auto: lua EOBJECT4 -> 2015512 (path to the unmoored isle)"
         }

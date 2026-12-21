@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2013741,
-          "Position": [107.28613, 11.9782715, -76.676636],
           "InteractionType": "UseItem",
           "ItemId": 2003500
         }

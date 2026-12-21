@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 2004276,
-          "Position": [70.2677, 1.2054443, 250.53784],
           "InteractionType": "UseItem",
           "ItemId": 2001329
         }
@@ -33,7 +32,6 @@
       "Steps": [
         {
           "DataId": 2004277,
-          "Position": [70.2677, 1.2054443, 250.53784],
           "InteractionType": "UseItem",
           "ItemId": 2001328,
           "DelaySecondsAtStart": 3
@@ -53,7 +51,6 @@
         },
         {
           "DataId": 1009187,
-          "Position": [70.573, 1.5015054, 251.39233],
           "InteractionType": "Interact"
         }
       ]

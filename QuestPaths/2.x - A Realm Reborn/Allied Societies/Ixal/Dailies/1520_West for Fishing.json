@@ -53,7 +53,6 @@
         },
         {
           "DataId": 1009645,
-          "Position": [238.33057, 302, -254.1391],
           "InteractionType": "Interact"
         }
       ]
@@ -77,7 +76,6 @@
         },
         {
           "DataId": 1009216,
-          "Position": [164.35486, -22.797548, 114.64099],
           "TerritoryId": 154,
           "InteractionType": "CompleteQuest"
         }

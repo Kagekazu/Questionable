@@ -18,7 +18,6 @@
         },
         {
           "DataId": 2003729,
-          "Position": [142.62598, 23.910828, -536.15625],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
@@ -27,7 +26,6 @@
         },
         {
           "DataId": 2003730,
-          "Position": [157.03052, 27.084717, -583.67285],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
@@ -36,7 +34,6 @@
         },
         {
           "DataId": 2003733,
-          "Position": [217.48682, 27.66455, -534.6304],
           "InteractionType": "Interact"
         }
       ]

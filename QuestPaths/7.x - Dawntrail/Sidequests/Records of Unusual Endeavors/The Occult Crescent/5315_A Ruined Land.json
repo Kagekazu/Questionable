@@ -17,7 +17,6 @@
         },
         {
           "DataId": 2014648,
-          "Position": [888.13, 108.103, -150.551],
           "InteractionType": "Interact",
           "$": "auto: lua EOBJECT0 -> 2014648 (aether-imbued stone)"
         }

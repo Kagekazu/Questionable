@@ -33,7 +33,6 @@
         },
         {
           "DataId": 1000973,
-          "Position": [-91.233765, 40.999992, -154.77228],
           "InteractionType": "Interact"
         }
       ]
@@ -44,7 +43,6 @@
       "Steps": [
         {
           "DataId": 1000973,
-          "Position": [-91.233765, 40.999992, -154.77228],
           "InteractionType": "Interact",
           "AllowHighQuality": true
         }

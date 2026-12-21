@@ -1,3 +1,5 @@
+using Questionable.Controller.Steps.Movement;
+
 namespace Questionable.Domain;
 
 internal static class ImplicitSteps
@@ -7,6 +9,22 @@ internal static class ImplicitSteps
 
     internal static QuestRoot EmptyRoot(IReadOnlyList<byte> stages) =>
         new() { QuestSequence = [.. stages.Select(x => new QuestSequence { Sequence = x, Steps = [] })] };
+
+    // Without a position a step doesn't walk at all.
+    internal static bool Place(QuestRoot root, Func<uint, uint, Vector3?> spotOf)
+    {
+        bool placed = true;
+        foreach (QuestStep step in root.QuestSequence.SelectMany(x => x.Steps))
+        {
+            if (step.Position != null || step.DataId is not { } id || Travel.InteractTarget(step) != id)
+                continue;
+
+            step.Position = spotOf(id, step.TerritoryId);
+            placed &= step.Position != null;
+        }
+
+        return placed;
+    }
 
     // An empty sequence means "do what the game says"; a missing one stays missing.
     internal static bool Fill(QuestRoot root, Func<byte, IReadOnlyList<StageTarget>> targetsOf)

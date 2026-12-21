@@ -21,21 +21,18 @@
       "Steps": [
         {
           "DataId": 1050684,
-          "Position": [391.37854, -156.07434, -388.50995],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 5039,
           "Comment": "Traveler to the Rescue"
         },
         {
           "DataId": 1051195,
-          "Position": [383.29138, -154.50243, -420.49292],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 5051,
           "Comment": "Crisis of Corruption"
         },
         {
           "DataId": 1046537,
-          "Position": [-32.822205, -10.00001, 142.93127],
           "TerritoryId": 1185,
           "InteractionType": "CompleteQuest"
         }

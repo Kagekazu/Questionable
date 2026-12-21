@@ -10,7 +10,6 @@
       "Steps": [
         {
           "DataId": 1006752,
-          "Position": [87.5105, 18, 113.725464],
           "InteractionType": "EquipItem",
           "ItemId": 4548
         },
@@ -19,7 +18,6 @@
         },
         {
           "DataId": 1006752,
-          "Position": [87.5105, 18, 113.725464],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -38,7 +36,6 @@
       "Steps": [
         {
           "DataId": 1002279,
-          "Position": [-196.8872, 18.459997, 59.952637],
           "InteractionType": "Interact"
         }
       ]

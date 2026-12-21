@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2012040,
-          "Position": [-229.14478, 20.035034, 319.417],
           "InteractionType": "Snipe",
           "Comment": "Zoom in between the buildings and wait a few seconds."
         }

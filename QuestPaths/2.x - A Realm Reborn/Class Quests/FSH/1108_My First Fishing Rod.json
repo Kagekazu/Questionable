@@ -32,7 +32,6 @@
         },
         {
           "DataId": 1000857,
-          "Position": [-165.27051, 5.2500057, 164.29382],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -48,7 +47,6 @@
         },
         {
           "DataId": 1000857,
-          "Position": [-165.27051, 5.2500057, 164.29382],
           "TerritoryId": 129,
           "InteractionType": "CompleteQuest",
           "NextQuestId": 3843,

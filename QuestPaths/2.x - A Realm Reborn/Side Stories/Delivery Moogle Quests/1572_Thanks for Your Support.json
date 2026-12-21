@@ -34,7 +34,6 @@
         },
         {
           "DataId": 1009735,
-          "Position": [-84.21454, 1.802455, 826.5963],
           "TerritoryId": 135,
           "InteractionType": "CompleteQuest",
           "NextQuestId": 1575

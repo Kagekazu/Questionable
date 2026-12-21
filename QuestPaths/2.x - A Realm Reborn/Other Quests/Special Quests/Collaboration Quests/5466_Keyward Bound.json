@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1058754,
-          "Position": [0.804425, 3.98254, 61.2062],
           "InteractionType": "Interact",
           "TargetTerritoryId": 1360,
           "$": "auto: todo location -> 1058754 (W'zazanh)"

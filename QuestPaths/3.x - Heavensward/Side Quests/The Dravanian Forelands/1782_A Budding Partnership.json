@@ -22,14 +22,12 @@
         {
           "$": "Remaclon",
           "DataId": 1011919,
-          "Position": [497.82556, -49.790283, 11.825684],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "$": "Marcechamp",
           "DataId": 1011916,
-          "Position": [470.02356, -49.89133, 20.370789],
           "Mount": false,
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
@@ -37,7 +35,6 @@
         {
           "$": "Loupard",
           "DataId": 1011917,
-          "Position": [535.30164, -51.340645, 65.293335],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         }

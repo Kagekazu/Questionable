@@ -30,13 +30,11 @@
       "Steps": [
         {
           "DataId": 2009981,
-          "Position": [-14.66394, -2.609314, 23.819275],
           "InteractionType": "Interact",
           "TargetTerritoryId": 857
         },
         {
           "DataId": 1030104,
-          "Position": [101.57922, -2.8675152E-14, 94.346436],
           "TerritoryId": 857,
           "InteractionType": "CompleteQuest",
           "NextQuestId": 3257

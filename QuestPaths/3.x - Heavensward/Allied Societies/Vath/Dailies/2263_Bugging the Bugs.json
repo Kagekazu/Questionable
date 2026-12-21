@@ -26,13 +26,11 @@
       "Steps": [
         {
           "DataId": 2006889,
-          "Position": [689.7229, -52.262207, 62.088867],
           "InteractionType": "Action",
           "Action": "Fumigate"
         },
         {
           "DataId": 2006888,
-          "Position": [586.1753, -37.979797, 257.3739],
           "InteractionType": "Action",
           "Action": "Fumigate"
         }

@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1039565,
-          "Position": [609.4606, 440.4633, 398.42822],
           "InteractionType": "Snipe",
           "Comment": "Identify Anomaly (Head, Elbow or Knee)"
         }

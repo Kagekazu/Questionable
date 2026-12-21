@@ -13,19 +13,16 @@
       "Steps": [
         {
           "DataId": 2002253,
-          "Position": [-60.013794, 2.9144287, 353.99402],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
         },
         {
           "DataId": 2002255,
-          "Position": [-12.436096, 14.572327, 302.72363],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
         },
         {
           "DataId": 2002254,
-          "Position": [-77.195435, -2.7924194, 299.58032],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [188]

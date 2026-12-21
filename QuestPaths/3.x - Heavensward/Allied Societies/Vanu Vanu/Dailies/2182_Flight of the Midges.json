@@ -21,21 +21,18 @@
       "Steps": [
         {
           "DataId": 1016222,
-          "Position": [-853.8186, 7.7667847, -223.92621],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
         },
         {
           "DataId": 1016221,
-          "Position": [-576.40955, -51.59082, -543.8773],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1016220,
-          "Position": [-455.7718, -20.828613, -610.8644],
           "InteractionType": "Action",
           "Action": "Buffet (Sanuwa)"
         }

@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 1030231,
-          "Position": [-443.7171, 417.16812, -616.47974],
           "InteractionType": "Snipe",
           "Comment": "Click red hat dwarf (always shows up in the same location)"
         }
@@ -33,7 +32,6 @@
       "Steps": [
         {
           "DataId": 1030231,
-          "Position": [-443.7171, 417.16812, -616.47974],
           "InteractionType": "Snipe",
           "Comment": "Click red hat dwarf"
         }

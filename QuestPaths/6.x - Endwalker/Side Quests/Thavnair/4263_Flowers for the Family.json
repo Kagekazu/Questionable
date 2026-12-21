@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1041513,
-          "Position": [533.745, 12.259, -91.8746],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -48,7 +47,6 @@
       "Steps": [
         {
           "DataId": 1040859,
-          "Position": [580.835, 15.152, 240.436],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }
@@ -60,7 +58,6 @@
       "Steps": [
         {
           "DataId": 2012612,
-          "Position": [583.21497, 15.42688, 239.30713],
           "Mount": false,
           "InteractionType": "Interact"
         }

@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1020821,
-          "Position": [276.7223, 76.853935, -23.51416],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 2816
         },
         {
           "DataId": 1020589,
-          "Position": [510.79578, 122.30697, -239.643],
           "InteractionType": "Interact"
         }
       ]

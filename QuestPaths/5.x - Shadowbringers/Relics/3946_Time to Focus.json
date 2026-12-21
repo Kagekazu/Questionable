@@ -17,7 +17,6 @@
         },
         {
           "DataId": 1034461,
-          "Position": [-207.263, 5, 816.434],
           "InteractionType": "AcceptQuest"
         }
       ]
@@ -37,7 +36,6 @@
         },
         {
           "DataId": 2011143,
-          "Position": [-118.666, 42.0017, 356.607],
           "InteractionType": "Interact"
         }
       ]
@@ -57,7 +55,6 @@
         },
         {
           "DataId": 2011144,
-          "Position": [-137.194, 30.8449, 233.753],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [12157, 12158, 12159]
@@ -79,7 +76,6 @@
         },
         {
           "DataId": 2010479,
-          "Position": [-137.163, 30.845, 233.753],
           "InteractionType": "Interact"
         }
       ]
@@ -99,7 +95,6 @@
         },
         {
           "DataId": 1034462,
-          "Position": [-211.069, 5, 816.343],
           "InteractionType": "Interact"
         }
       ]
@@ -119,7 +114,6 @@
         },
         {
           "DataId": 1034004,
-          "Position": [-207.263, 4.98969, 816.495],
           "InteractionType": "CompleteQuest"
         }
       ]

@@ -30,13 +30,11 @@
         },
         {
           "DataId": 1016239,
-          "Position": [-64.683044, 212.9267, 101.33508],
           "InteractionType": "Emote",
           "Emote": "sundropdance"
         },
         {
           "DataId": 1016240,
-          "Position": [233.23413, 240.42369, 118.30322],
           "InteractionType": "Emote",
           "Emote": "sundropdance"
         }

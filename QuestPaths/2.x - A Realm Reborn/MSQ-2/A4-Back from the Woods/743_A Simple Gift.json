@@ -13,14 +13,12 @@
       "Steps": [
         {
           "DataId": 1002754,
-          "Position": [-219.22644, 20.923328, 338.4298],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 1162,
           "SkipConditions": {"StepIf": {"QuestsCompleted": [1162]}}
         },
         {
           "DataId": 1000576,
-          "Position": [21.469421, -4.575074, 221.75928],
           "TerritoryId": 152,
           "InteractionType": "CompleteQuest"
         }

@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1039353,
-          "Position": [-308.00336, 22, 413.80933],
           "InteractionType": "Interact",
           "$": "nosprint + nomount isn't really necessary here, but it looks a little unnatural to zip forward so far and wait, methinks."
         },
@@ -50,7 +49,6 @@
         },
         {
           "DataId": 1039355,
-          "Position": [-319.4171, 8.981749, -9.475891],
           "Mount": false,
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2

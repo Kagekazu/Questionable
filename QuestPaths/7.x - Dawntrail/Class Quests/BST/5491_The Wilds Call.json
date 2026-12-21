@@ -41,7 +41,6 @@
         },
         {
           "DataId": 1059767,
-          "Position": [-302.822, 63.4842, -257.193],
           "TerritoryId": 148,
           "InteractionType": "AcceptQuest",
           "$": "auto: issuer 1059767 (J'yhuh Tia)"
@@ -71,7 +70,6 @@
         },
         {
           "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
           "InteractionType": "Interact"
         }
       ]
@@ -202,7 +200,6 @@
         {
           "Comment": "The captures above level Beastmaster to 8 for the next quest; on a non-preferred world you may still be short and need to fight a little more.",
           "DataId": 1059323,
-          "Position": [119.923, -7.00342, -87.4736],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 5492,
           "$": "auto: todo turn-in -> 1059323 (J'yhuh Tia)"

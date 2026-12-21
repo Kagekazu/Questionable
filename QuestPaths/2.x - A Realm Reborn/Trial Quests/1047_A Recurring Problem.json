@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1007478,
-          "Position": [-2.822998, -3.0000014, -56.229553],
           "InteractionType": "CompleteQuest",
           "Comment": "Next quest is picked up as part of 'Moving On'"
         }

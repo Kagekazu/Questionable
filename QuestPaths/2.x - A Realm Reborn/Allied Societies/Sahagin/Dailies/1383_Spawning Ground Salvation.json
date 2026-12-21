@@ -31,7 +31,6 @@
         },
         {
           "DataId": 1008820,
-          "Position": [-153.9412, -35.335495, -73.209656],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [

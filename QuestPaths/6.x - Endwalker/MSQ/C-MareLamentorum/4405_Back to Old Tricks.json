@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2012185,
-          "Position": [-5.416992, -49.05786, -269.24548],
           "InteractionType": "Interact",
           "Comment": "Follow Urianger"
         }
@@ -29,7 +28,6 @@
       "Steps": [
         {
           "DataId": 2012185,
-          "Position": [-5.416992, -49.05786, -269.24548],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {

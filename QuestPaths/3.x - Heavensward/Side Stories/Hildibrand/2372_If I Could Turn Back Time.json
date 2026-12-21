@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 1018468,
-          "Position": [-559.7162, 48, 304.5243],
           "InteractionType": "UseItem",
           "ItemId": 2002034
         }
@@ -33,7 +32,6 @@
       "Steps": [
         {
           "DataId": 1018468,
-          "Position": [-559.7162, 48, 304.5243],
           "InteractionType": "UseItem",
           "ItemId": 2002047
         }

@@ -42,7 +42,6 @@
       "Steps": [
         {
           "DataId": 2008451,
-          "Position": [46.555176, 117.997925, -784.2374],
           "InteractionType": "Action",
           "Action": "Dragon Kick"
         }
@@ -54,7 +53,6 @@
       "Steps": [
         {
           "DataId": 2008451,
-          "Position": [46.555176, 117.997925, -784.2374],
           "InteractionType": "Action",
           "Action": "Demolish"
         }

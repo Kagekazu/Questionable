@@ -19,7 +19,6 @@
         },
         {
           "DataId": 1032899,
-          "Position": [-165.308, 16.9796, -30.5179],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 3892,
           "$": "auto: todo turn-in -> 1032899 (Nimie)"

@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1046614,
-          "Position": [-473.5943, 121.63345, 343.7704],
           "InteractionType": "Snipe",
           "Comment": "Click (from left to right) worn tools, Kaahe, crafting materials, untouched meal"
         }
@@ -33,7 +32,6 @@
       "Steps": [
         {
           "DataId": 2013599,
-          "Position": [-293.20215, 109.57495, 691.432],
           "InteractionType": "Interact"
         }
       ]

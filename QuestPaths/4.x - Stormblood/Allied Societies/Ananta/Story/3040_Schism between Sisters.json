@@ -25,12 +25,10 @@
       "Steps": [
         {
           "DataId": 1024934,
-          "Position": [274.95227, 38.278767, 343.00745],
           "InteractionType": "Interact"
         },
         {
           "DataId": 1024934,
-          "Position": [274.95227, 38.278767, 343.00745],
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {
             "Enabled": false

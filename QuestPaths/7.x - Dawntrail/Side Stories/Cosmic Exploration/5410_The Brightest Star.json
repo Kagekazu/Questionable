@@ -53,7 +53,6 @@
       "Steps": [
         {
           "DataId": 2014920,
-          "Position": [-46.72509, 22.42642, 417.836],
           "InteractionType": "Interact",
           "PointMenuChoices": [
             0,
@@ -76,7 +75,6 @@
         },
         {
           "DataId": 1053328,
-          "Position": [287.49524, 52.00211, -382.9862],
           "InteractionType": "CompleteQuest",
           "NextQuestId": 5448
         }

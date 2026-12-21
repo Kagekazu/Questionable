@@ -17,13 +17,11 @@
       "Steps": [
         {
           "DataId": 2010463,
-          "Position": [340.93237, 342.67188, -310.47534],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
           "DataId": 2010464,
-          "Position": [341.5426, 342.76343, -308.70532],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         }

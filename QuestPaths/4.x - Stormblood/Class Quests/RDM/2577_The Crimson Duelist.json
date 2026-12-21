@@ -24,7 +24,6 @@
         },
         {
           "DataId": 1021438,
-          "Position": [-96.84906, -11.350002, -47.3183],
           "InteractionType": "UseItem",
           "ItemId": 20621,
           "SkipConditions": {
@@ -45,7 +44,6 @@
         },
         {
           "DataId": 1021438,
-          "Position": [-96.84906, -11.350002, -47.3183],
           "InteractionType": "AcceptQuest"
         }
       ]

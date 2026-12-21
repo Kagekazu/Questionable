@@ -21,7 +21,6 @@
       "Steps": [
         {
           "DataId": 2010095,
-          "Position": [-168.9021, 396.8108, -468.31464],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterInteraction",
           "KillEnemyDataIds": [
@@ -45,13 +44,11 @@
         },
         {
           "DataId": 1027470,
-          "Position": [-412.253, 417.13983, -599.4812],
           "InteractionType": "UnlockTaxiStand",
           "TaxiStandId": 1179710
         },
         {
           "DataId": 1030216,
-          "Position": [-445.48718, 334.0526, -55.40558],
           "InteractionType": "CompleteQuest"
         }
       ]

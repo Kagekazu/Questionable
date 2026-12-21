@@ -26,7 +26,6 @@
         },
         {
           "DataId": 1047135,
-          "Position": [180.407, -13.9926, 1.98725],
           "TerritoryId": 1185,
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1047135 (Rral Soj); npc trade"

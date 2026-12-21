@@ -26,7 +26,6 @@
         },
         {
           "DataId": 1039220,
-          "Position": [-287.15, 21.846, -150.752],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1039220 (Debroye)"
         }

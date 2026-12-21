@@ -29,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1040109,
-          "Position": [-491.11166, 140.39177, -113.81708],
           "InteractionType": "CompleteQuest",
           "DialogueChoices": [
             {

@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2006676,
-          "Position": [-717.0062, -13.901062, -101.487854],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,[
               16
@@ -25,7 +24,6 @@
         },
         {
           "DataId": 2006762,
-          "Position": [-781.52136, -13.931519, -114.30542],
           "InteractionType": "Interact",
           "RequiredQuestVariables": [null,null,[
               32
@@ -39,7 +37,6 @@
       "Steps": [
         {
           "DataId": 2006675,
-          "Position": [-642.298, -207.29382, 211.10852],
           "InteractionType": "Combat",
           "EnemySpawnType": "AfterItemUse",
           "ItemId": 2001912,

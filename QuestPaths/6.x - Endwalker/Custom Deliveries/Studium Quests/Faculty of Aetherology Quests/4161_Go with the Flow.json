@@ -37,7 +37,6 @@
         },
         {
           "DataId": 1038551,
-          "Position": [-348.539, 21.846, -79.9565],
           "InteractionType": "CompleteQuest",
           "$": "auto: todo turn-in -> 1038551 (T'laqa Tia)"
         }

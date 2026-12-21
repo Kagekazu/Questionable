@@ -59,7 +59,6 @@
       "Steps": [
         {
           "DataId": 2015406,
-          "Position": [-324.0713, 164.5286, -160.31],
           "InteractionType": "Interact",
           "PointMenuChoices": [0, 1, 2, 3, 4, 5, 7]
         }

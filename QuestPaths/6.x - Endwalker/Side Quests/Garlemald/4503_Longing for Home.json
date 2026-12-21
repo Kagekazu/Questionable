@@ -17,7 +17,6 @@
       "Steps": [
         {
           "DataId": 2012623,
-          "Position": [168.26111, 11.36792, -102.92212],
           "InteractionType": "Interact",
           "$": "can skip other interactables"
         }

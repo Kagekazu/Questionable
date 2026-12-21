@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2009325,
-          "Position": [-606.1647, 53.238647, 233.26453],
           "InteractionType": "UseItem",
           "ItemId": 2002433,
           "RequiredQuestVariables": [null,[
@@ -24,7 +23,6 @@
         },
         {
           "DataId": 2009326,
-          "Position": [-619.31793, 45.181885, 267.81104],
           "InteractionType": "UseItem",
           "ItemId": 2002433,
           "RequiredQuestVariables": [null,[
@@ -35,7 +33,6 @@
         },
         {
           "DataId": 2009324,
-          "Position": [-631.70825, 44.785156, 306.14172],
           "InteractionType": "UseItem",
           "ItemId": 2002433,
           "RequiredQuestVariables": [null,[

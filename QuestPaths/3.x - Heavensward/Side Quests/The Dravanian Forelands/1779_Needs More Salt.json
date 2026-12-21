@@ -10,7 +10,6 @@
         {
           "$": "Marcechamp",
           "DataId": 1011916,
-          "Position": [470.02356, -49.89133, 20.370789],
           "Mount": false,
           "InteractionType": "AcceptQuest"
         }
@@ -27,7 +26,6 @@
         {
           "$": "Marcechamp",
           "DataId": 1011916,
-          "Position": [470.02356, -49.89133, 20.370789],
           "Mount": false,
           "InteractionType": "CompleteQuest",
           "NextQuestId": 1780

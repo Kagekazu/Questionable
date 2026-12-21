@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1028922,
-          "Position": [-320.685, 15.2436, 193.48],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKZE007_03441_SYSTEM_100_011"
@@ -30,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1029141,
-          "Position": [-469.273, 4.36047, 260.421],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_LUCKZE007_03441_SYSTEM_100_021"

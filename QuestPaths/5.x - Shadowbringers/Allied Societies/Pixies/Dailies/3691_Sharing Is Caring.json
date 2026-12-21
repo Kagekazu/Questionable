@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1032140,
-          "Position": [-459.89166, 42.65948, -305.71454],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANPIX103_03691_SAYTODO_000_030"
@@ -26,7 +25,6 @@
         },
         {
           "DataId": 1032141,
-          "Position": [-473.47223, 45.390854, -311.6656],
           "InteractionType": "Say",
           "ChatMessage": {
             "Key": "TEXT_BANPIX103_03691_SAYTODO_000_030"
@@ -39,7 +37,6 @@
         },
         {
           "DataId": 1032142,
-          "Position": [-472.7398, 50.10258, -328.26733],
           "$": "QW: 0 0 0 2 0 0",
           "InteractionType": "Say",
           "ChatMessage": {

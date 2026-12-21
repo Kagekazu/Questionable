@@ -28,7 +28,6 @@
         },
         {
           "DataId": 2002349,
-          "Position": [-97.39838, 14.846985, -188.2201],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
@@ -48,7 +47,6 @@
         },
         {
           "DataId": 2002348,
-          "Position": [-99.4126, -14.4198, -179.46143],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
@@ -68,13 +66,11 @@
         },
         {
           "DataId": 2002351,
-          "Position": [137.74304, 10.60498, -420.5539],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,16]
         },
         {
           "DataId": 2002350,
-          "Position": [115.983765, 11.184814, -482.7802],
           "InteractionType": "Interact"
         }
       ]
@@ -91,7 +87,6 @@
         },
         {
           "DataId": 1006747,
-          "Position": [-20.828613, 29.999964, -2.4262085],
           "TerritoryId": 131,
           "InteractionType": "CompleteQuest",
           "NextQuestId": 1059

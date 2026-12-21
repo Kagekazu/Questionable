@@ -28,7 +28,6 @@
         },
         {
           "DataId": 1009199,
-          "Position": [149.43152, -18.140299, 99.22937],
           "InteractionType": "Interact"
         }
       ]
@@ -91,7 +90,6 @@
         },
         {
           "DataId": 1009707,
-          "Position": [160.35706, -22.797548, 116.44153],
           "InteractionType": "Interact"
         }
       ]

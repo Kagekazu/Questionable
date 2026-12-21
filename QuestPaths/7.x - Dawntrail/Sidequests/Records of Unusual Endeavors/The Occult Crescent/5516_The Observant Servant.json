@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1059629,
-          "Position": [0.62561, 1.02011, -37.2778],
           "InteractionType": "Interact",
           "Comment": "Leave instance via Duty Finder shortcut",
           "$": "auto: todo location -> 1059629 (Iris)"

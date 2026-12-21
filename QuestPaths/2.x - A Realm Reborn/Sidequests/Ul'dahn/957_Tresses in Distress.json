@@ -22,7 +22,6 @@
       "Steps": [
         {
           "DataId": 1006209,
-          "Position": [-67.08886, -20.296291, -3.9321687],
           "InteractionType": "CompleteQuest",
           "ItemId": 2000976,
           "$": "auto: todo turn-in -> 1006209 (Helmhart)"

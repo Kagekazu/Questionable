@@ -69,6 +69,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             symbols.Any(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal) && handIns.All(y => y.ItemId != x.Value));
     }
 
+    internal Vector3? SpotOf(uint dataId, uint territoryId) => gameData.LevelSpot(dataId, territoryId);
+
     internal IReadOnlyList<StageTarget> For(ushort questId, byte stage)
     {
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
@@ -135,6 +137,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         Func<uint, Use> useOf = id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
         IReadOnlyList<StageTarget> found = Read(stage, quest.TargetEnd.RowId, listeners, markers, placements, useOf,
             () => uses.Enemies(questId, stage));
+        // One companion without a clear spot would leave the whole stage unread (111).
+        if (found.Count == 0 && WithoutCompanions(stage, listeners, id => BitsOf(questId, quest)?.Of(stage, id),
+                todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0) is { Count: > 0 } counted)
+            found = Read(stage, quest.TargetEnd.RowId, counted, markers, placements, useOf, () => uses.Enemies(questId, stage));
 
         // For some stages the sheet lists no target, but the quest's script names one.
         return found.Count == 0 && ScriptTarget(questId, quest, stage) is { } target
@@ -182,6 +188,16 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     internal static IReadOnlyList<StageTarget> Receivers(IReadOnlyList<StageTarget> targets, IReadOnlyList<StageItem> items) =>
         items.Count == 0 || targets.Where(x => items.Any(y => y.NpcId == x.DataId)).ToList() is not { Count: > 0 } takers ? targets
             : [.. targets.Where(x => takers.Contains(x) || takers.TrueForAll(y => y.Todo != x.Todo))];
+
+    // Empty when the script doesn't tell companions and targets apart, or only some of the targets are needed (5468).
+    internal static IReadOnlyList<Listener> WithoutCompanions(byte stage, IReadOnlyList<Listener> listeners,
+        Func<uint, ProgressBits.Tick?> tickOf, Func<byte, int> neededIn)
+    {
+        Listener[] wanted = [.. listeners.Where(x => x.Stage == stage && x.Todo != Bystander && x.Id is >= FirstNpc and < FirstLevel)];
+        Listener[] companions = [.. wanted.Where(x => tickOf(x.Id) is { Mask: 0 })];
+        bool choice = wanted.Except(companions).GroupBy(x => x.Todo).Any(x => neededIn(x.Key) > 0 && x.DistinctBy(y => y.Id).Count() > neededIn(x.Key));
+        return choice || companions.Length == 0 || companions.Length == wanted.Length ? [] : [.. listeners.Except(companions)];
+    }
 
     internal static IReadOnlyList<Listener> Takers(byte stage, IReadOnlyList<StageItem> items, IReadOnlyList<Listener> listeners)
     {

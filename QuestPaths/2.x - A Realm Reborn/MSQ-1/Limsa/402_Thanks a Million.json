@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 2001255,
-          "Position": [-320.57678, 25.833496, -527.5502],
           "InteractionType": "Interact",
           "Comment": "Technically triggers combat, but can be ignored",
           "PickUpItemId": 2000342

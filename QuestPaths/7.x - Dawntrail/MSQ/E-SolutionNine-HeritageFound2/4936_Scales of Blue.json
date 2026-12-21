@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1048172,
-          "Position": [250.59888, 59.699997, 9.201172],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 2
         }

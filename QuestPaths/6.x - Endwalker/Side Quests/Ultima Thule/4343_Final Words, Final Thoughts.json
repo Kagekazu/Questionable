@@ -17,7 +17,6 @@
         {
           "$": "4343 → 2 - QW: 0 0    0 0    0 0",
           "DataId": 2012318,
-          "Position": [179.33923, 271.0459, -660.029],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
@@ -27,7 +26,6 @@
         {
           "$": "4343 → 2 - QW: 1(1) 0    0 0    0 128",
           "DataId": 2012320,
-          "Position": [200.12195, 270.98486, -677.4243],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
@@ -37,7 +35,6 @@
         {
           "$": "4343 → 2 - QW: 1(1) 0    0 0    0 128",
           "DataId": 2012319,
-          "Position": [209.94885, 270.74072, -656.73303],
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,
             null,
@@ -64,7 +61,6 @@
         },
         {
           "DataId": 1038026,
-          "Position": [161.39453, 269.02884, -664.7898],
           "InteractionType": "CompleteQuest"
         }
       ]

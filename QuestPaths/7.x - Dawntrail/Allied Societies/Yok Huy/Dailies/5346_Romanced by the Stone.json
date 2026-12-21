@@ -16,7 +16,6 @@
       "Steps": [
         {
           "DataId": 1055796,
-          "Position": [-486.8086, 60.107265, 138.56714],
           "InteractionType": "Emote",
           "Emote": "poke",
           "RequiredQuestVariables": [null,[
@@ -26,7 +25,6 @@
         },
         {
           "DataId": 1055797,
-          "Position": [-195.02557, 40.181572, 15.518433],
           "InteractionType": "Emote",
           "Emote": "poke",
           "RequiredQuestVariables": [null,[
@@ -36,7 +34,6 @@
         },
         {
           "DataId": 1055798,
-          "Position": [-434.40912, 118.59887, 553.8567],
           "InteractionType": "Emote",
           "Emote": "poke",
           "RequiredQuestVariables": [null,[
@@ -46,7 +43,6 @@
         },
         {
           "DataId": 1055789,
-          "Position": [509.69702, 111.134995, 693.78186],
           "InteractionType": "Emote",
           "Emote": "poke",
           "RequiredQuestVariables": [null,[

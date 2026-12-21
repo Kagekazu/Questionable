@@ -13,13 +13,11 @@
       "Steps": [
         {
           "DataId": 1041656,
-          "Position": [510.3075, 436.9997, 307.17932],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4355
         },
         {
           "DataId": 1038043,
-          "Position": [470.4203, 437.00183, 315.81592],
           "InteractionType": "AcceptQuest",
           "PickUpQuestId": 4354,
           "DialogueChoices": [
@@ -33,7 +31,6 @@
         },
         {
           "DataId": 1040343,
-          "Position": [624.3839, 441.9763, 437.33875],
           "InteractionType": "Interact"
         }
       ]
@@ -52,7 +49,6 @@
       "Steps": [
         {
           "DataId": 2012360,
-          "Position": [525.13916, 441.03137, 375.50916],
           "InteractionType": "Snipe",
           "Comment": "Find Errant Omicron"
         }
@@ -68,7 +64,6 @@
       "Steps": [
         {
           "DataId": 2012796,
-          "Position": [639.27673, 439.78027, 241.77905],
           "InteractionType": "Interact",
           "DialogueChoices": [
             {
@@ -80,7 +75,6 @@
         },
         {
           "DataId": 1041157,
-          "Position": [801.63257, 478.9742, 196.79553],
           "InteractionType": "CompleteQuest"
         }
       ]

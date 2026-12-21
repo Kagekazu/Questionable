@@ -846,8 +846,11 @@
                 "type": "number"
               }
             },
+            "anyOf": [
+              {"required": ["Position"]},
+              {"required": ["DataId"]}
+            ],
             "required": [
-              "Position",
               "EnemySpawnType"
             ],
             "oneOf": [
@@ -876,8 +879,9 @@
             }
           },
           "then": {
-            "required": [
-              "Position"
+            "anyOf": [
+              {"required": ["Position"]},
+              {"required": ["DataId"]}
             ]
           }
         },
@@ -1303,8 +1307,11 @@
             }
           },
           "then": {
+            "anyOf": [
+              {"required": ["Position"]},
+              {"required": ["DataId"]}
+            ],
             "required": [
-              "Position",
               "Emote"
             ]
           }
@@ -1746,7 +1753,6 @@
             },
             "required": [
               "DataId",
-              "Position",
               "TaxiStandId"
             ]
           }

@@ -13,7 +13,6 @@
       "Steps": [
         {
           "DataId": 1025066,
-          "Position": [-155.90149, 66.2623, -366.93372],
           "InteractionType": "Emote",
           "Emote": "rally",
           "RequiredQuestVariables": [null,null,[
@@ -22,7 +21,6 @@
         },
         {
           "DataId": 1025064,
-          "Position": [185.62585, 68.93902, -372.15234],
           "InteractionType": "Emote",
           "RequiredQuestVariables": [null,[
             {"Low": 1}
@@ -32,7 +30,6 @@
         },
         {
           "DataId": 1025063,
-          "Position": [291.73718, 73.622604, -496.87955],
           "InteractionType": "Emote",
           "RequiredQuestVariables": [null,[
             {"Low": 2}
@@ -42,7 +39,6 @@
         },
         {
           "DataId": 1025065,
-          "Position": [-73.04492, 62.044453, -878.78235],
           "InteractionType": "Emote",
           "RequiredQuestVariables": [null,null,[
             {"High": 2}

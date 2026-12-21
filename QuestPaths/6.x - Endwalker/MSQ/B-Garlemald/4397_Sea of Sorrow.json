@@ -29,7 +29,6 @@
       "Steps": [
         {
           "DataId": 1039985,
-          "Position": [-189.92908, 58.229942, 419.7605],
           "InteractionType": "Interact",
           "NpcWaitDistance": 5
         },
@@ -78,7 +77,6 @@
       "Steps": [
         {
           "DataId": 1039986,
-          "Position": [43.9917, 59.052986, 523.5217],
           "InteractionType": "Interact"
         },
         {
@@ -101,7 +99,6 @@
         },
         {
           "DataId": 1039987,
-          "Position": [189.25769, 63.36112, 467.46008],
           "InteractionType": "Interact"
         }
       ]

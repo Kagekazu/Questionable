@@ -46,7 +46,6 @@
         },
         {
           "DataId": 1039233,
-          "Position": [-9.61604, 3.03, -214.05],
           "TerritoryId": 963,
           "InteractionType": "Interact",
           "$": "auto: todo location -> 1039233 (Debroye); npc trade"

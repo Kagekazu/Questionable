@@ -25,7 +25,6 @@
         },
         {
           "DataId": 1048090,
-          "Position": [362.87476, 50.75, 223.46838],
           "InteractionType": "Interact"
         }
       ]
@@ -55,7 +54,6 @@
         },
         {
           "DataId": 1048189,
-          "Position": [13.290527, -1.7329884E-07, 6.088318],
           "TerritoryId": 1207,
           "InteractionType": "Interact"
         }

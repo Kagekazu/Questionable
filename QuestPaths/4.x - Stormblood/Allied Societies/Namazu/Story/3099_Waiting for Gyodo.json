@@ -32,14 +32,12 @@
       "Steps": [
         {
           "DataId": 1026018,
-          "Position": [-728.2368, 127.378174, 110.7041],
           "InteractionType": "Action",
           "Action": "Wasshoi",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
           "DataId": 1025709,
-          "Position": [-761.86774, 127.25556, 137.52954],
           "InteractionType": "Action",
           "Action": "Wasshoi",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
@@ -52,7 +50,6 @@
       "Steps": [
         {
           "DataId": 1025707,
-          "Position": [-747.8599, 127.457695, 91.203125],
           "Mount": false,
           "InteractionType": "CompleteQuest"
         }

@@ -63,7 +63,6 @@
         },
         {
           "DataId": 1002298,
-          "Position": [-18.997498, 6.2, 157.42725],
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
@@ -75,7 +74,6 @@
         },
         {
           "DataId": 1002298,
-          "Position": [-18.997498, 6.2, 157.42725],
           "InteractionType": "Interact"
         }
       ]

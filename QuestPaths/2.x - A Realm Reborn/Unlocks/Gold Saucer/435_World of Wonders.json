@@ -38,7 +38,6 @@
         },
         {
           "DataId": 1011080,
-          "Position": [21.530457, 3.9997296, 39.902344],
           "InteractionType": "Interact"
         }
       ]
@@ -54,7 +53,6 @@
         },
         {
           "DataId": 1011079,
-          "Position": [125.078125, 13.000635, -13.778931],
           "InteractionType": "Interact"
         }
       ]
@@ -65,7 +63,6 @@
       "Steps": [
         {
           "DataId": 1011084,
-          "Position": [-12.527649, 3.2546434, -73.16705],
           "InteractionType": "Interact",
           "DelaySecondsAtStart": 3
         }
@@ -77,7 +74,6 @@
       "Steps": [
         {
           "DataId": 1010448,
-          "Position": [-54.00177, 1.6000003, 30.685791],
           "InteractionType": "CompleteQuest",
           "DelaySecondsAtStart": 3
         }
