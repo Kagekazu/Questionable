@@ -20,23 +20,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 26757,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1028504,
-          "Position": [119.035645, 361.51562, -463.88953],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

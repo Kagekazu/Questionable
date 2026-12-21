@@ -20,66 +20,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 622,
-      "Steps": [
-        {
-          "DataId": 1025609,
-          "Position": [-770.4738, 127.42798, 85.28259],
-          "InteractionType": "Interact",
-          "RequiredQuestAcceptedJob": [
-            "DoH"
-          ]
-        },
-        {
-          "InteractionType": "Craft",
-          "ItemId": 22722,
-          "ItemCount": 2,
-          "RequiredQuestAcceptedJob": [
-            "DoH"
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 22618,
-              "ItemCount": 2
-            }
-          ],
-          "RequiredQuestAcceptedJob": [
-            "Miner"
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 22644,
-              "ItemCount": 2
-            }
-          ],
-          "RequiredQuestAcceptedJob": [
-            "Botanist"
-          ]
-        },
-        {
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 22670,
-              "ItemCount": 1
-            }
-          ],
-          "RequiredQuestAcceptedJob": [
-            "Fisher"
-          ]
-        },
-        {
-          "DataId": 1025708,
-          "Position": [-746.6392, 127.458954, 91.63037],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,

@@ -13,19 +13,23 @@
     },
     {
       "Sequence": 2,
-      "Steps": []
-    },
-    {
-      "Sequence": 3,
       "TerritoryId": 180,
       "Steps": [
         {
-          "DataId": 2003744,
-          "Position": [224.78064, 23.941406, -580.9568],
-          "InteractionType": "UseItem",
-          "ItemId": 2001244
+          "DataId": 1005960,
+          "Position": [97.3678, 56.809326, -502.06763],
+          "InteractionType": "Interact"
+        },
+        {
+          "DataId": 2003743,
+          "Position": [227.00842, 22.75116, -582.81836],
+          "InteractionType": "Interact"
         }
       ]
+    },
+    {
+      "Sequence": 3,
+      "Steps": []
     },
     {
       "Sequence": 4,

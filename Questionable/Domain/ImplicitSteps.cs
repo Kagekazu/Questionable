@@ -54,8 +54,10 @@ internal static class ImplicitSteps
             // The marker is inside the duty; the player queues from where the last step ended.
             if (next.Duty != null)
                 last.TerritoryId = zone;
-            if (targets.Count > 1)
-                last.CompletionQuestVariablesFlags = [null, null, null, null, null, new((byte)(128 >> targets.IndexOf(next)))];
+            // Waiting for a bit the target never sets would never end (4395).
+            var tick = next.Progress ?? new(5, (byte)(128 >> targets.IndexOf(next)));
+            if (targets.Count > 1 && tick.Mask > 0)
+                last.CompletionQuestVariablesFlags = [.. Enumerable.Range(0, 6).Select(x => x == tick.Variable ? new QuestWorkValue(tick.Mask) : null)];
             sequence.Steps.Add(last);
         }
 

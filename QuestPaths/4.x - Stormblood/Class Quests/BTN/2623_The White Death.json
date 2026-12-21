@@ -36,26 +36,7 @@
     },
     {
       "Sequence": 6,
-      "TerritoryId": 478,
-      "Steps": [
-        {
-          "InteractionType": "EquipRecommended"
-        },
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 17947,
-              "ItemCount": 20
-            }
-          ]
-        },
-        {
-          "DataId": 1017106,
-          "Position": [73.99097, 214.12, -92.57648],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

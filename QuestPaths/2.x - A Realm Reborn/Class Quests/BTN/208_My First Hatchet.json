@@ -38,26 +38,9 @@
       ]
     },
      {
-      "Sequence": 255,
-      "TerritoryId": 154,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "ItemsToGather": [
-            {
-              "ItemId": 5509,
-              "ItemCount": 10
-            }
-          ]
-        },
-        {
-          "DataId": 1000815,
-          "Position": [-233.9361, 6.668152, -171.03839],
-          "TerritoryId": 133,
-          "InteractionType": "CompleteQuest",
-          "NextQuestId": 4
-        }
-      ]
-    }
+       "Sequence": 255,
+       "NextQuestId": 4,
+       "Steps": []
+     }
   ]
 }

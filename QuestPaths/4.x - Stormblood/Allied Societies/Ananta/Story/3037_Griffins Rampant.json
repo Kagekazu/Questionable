@@ -25,39 +25,15 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 6,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 7,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1024901,
-          "Position": [-80.52191, 56.021286, 231.40308],
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

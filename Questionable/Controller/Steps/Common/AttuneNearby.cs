@@ -52,6 +52,11 @@ internal static class AttuneNearby
             .OrderBy(x => Vector3.Distance(x.Position, target))
             .DistinctBy(x => x.Kind);
 
+    // MappingTheRealm can find no way off a landing and teleport out of the zone instead (528).
+    internal static bool ComesFirst(Spot spot, Vector3 player, QuestStep step, uint zone, bool firstStepHere) =>
+        !firstStepHere || step.TerritoryId != zone ||
+        (step.Position is { } target && Vector3.Distance(player, spot.Position) < Vector3.Distance(player, target));
+
     internal static bool IsSkipped(uint dataId, DateTime now) => Failed.TryGetValue(dataId, out DateTime until) && now < until;
 
     private static unsafe int PlayerLevel() => PlayerState.Instance()->CurrentLevel;
@@ -67,35 +72,39 @@ internal static class AttuneNearby
         ILogger<Factory> logger) : ITaskFactory
     {
         private uint _lastZone;
+        private QuestStep? _firstStep;
+        private bool _arrived;
 
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
             uint zone = clientState.TerritoryType;
-            bool arrived = step.TerritoryId != 0 && step.TerritoryId != _lastZone;
-            if (step.TerritoryId != 0)
-                _lastZone = step.TerritoryId;
+            if (zone != _lastZone)
+                (_lastZone, _firstStep, _arrived) = (zone, step, true);
             if (!Allowed(sequence, step) || objectTable[0] is not { } player || condition[ConditionFlag.InCombat] ||
                 territoryData.IsDutyInstance(zone) || gameFunctions.IsQuestMount(GameFunctions.GetMountId()) ||
                 gameFunctions.IsMountOrSprintBlocked())
                 return [];
 
             bool withCurrents = !configuration.Advanced.SkipAetherCurrents, withPorters = PlayerLevel() >= PorterLevel;
-            List<Spot> MissingIn(uint territoryId) =>
-                Missing(mappingTheRealm.GetUnlocks(territoryId), withCurrents, withPorters, x => IsSkipped(x, DateTime.Now));
+            bool first = ReferenceEquals(step, _firstStep);
+            List<Spot> missing = Missing(mappingTheRealm.GetUnlocks(zone), withCurrents, withPorters, x => IsSkipped(x, DateTime.Now));
+            List<Spot> spots = Pick(missing, player.Position);
+            if (_arrived && step.TerritoryId == zone && step.Position is { } target)
+            {
+                spots.AddRange(OnArrival(missing, target).Where(x => spots.TrueForAll(y => y.DataId != x.DataId)));
+                _arrived = first;
+            }
 
-            List<(uint Zone, Spot Spot)> spots = [.. Pick(MissingIn(zone), player.Position).Select(x => (zone, x))];
-            if (arrived && step.Position is { } target)
-                spots.AddRange(OnArrival(MissingIn(step.TerritoryId), target).Where(x => spots.TrueForAll(y => y.Spot.DataId != x.DataId))
-                    .Select(x => (step.TerritoryId, x)));
+            spots.RemoveAll(x => !ComesFirst(x, player.Position, step, zone, first));
             if (spots.Count == 0)
                 return [];
 
-            logger.LogInformation("Attuning {Count} on the way: {Spots}", spots.Count, string.Join(", ", spots.Select(x => $"{x.Spot.Kind} {x.Spot.DataId}")));
+            logger.LogInformation("Attuning {Count} on the way: {Spots}", spots.Count, string.Join(", ", spots.Select(x => $"{x.Kind} {x.DataId}")));
             return
             [
-                .. spots.SelectMany(z => z.Spot is var x ? (ITask[])
+                .. spots.SelectMany(x => (ITask[])
                 [
-                    new Travel.Task(z.Zone, x.Position, x.DataId),
+                    new Travel.Task(zone, x.Position, x.DataId, StayInZone: true),
                     x.Kind switch
                     {
                         EKind.Aetheryte => new Aetheryte.Attune((EAetheryteLocation)x.DataId, null),
@@ -103,8 +112,8 @@ internal static class AttuneNearby
                         EKind.AetherCurrent => new AetherCurrent.Attune(x.DataId, x.UnlockId),
                         _ => new Interact.Task(x.DataId, null, EInteractionType.UnlockTaxiStand, SkipMarkerCheck: true, TaxiStandId: x.UnlockId),
                     },
-                ] : []),
-                new Done([.. spots.Select(x => x.Spot.DataId)]),
+                ]),
+                new Done([.. spots.Select(x => x.DataId)]),
             ];
         }
     }

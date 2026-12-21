@@ -179,6 +179,46 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void HandIns_ReadFromGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id, byte stage) => [.. stages.For(id, stage).Select(x => x.Setup ?? x.ToStep())
+            .Select(x => $"{x.InteractionType} {x.DataId ?? x.ItemId ?? x.ItemsToGather.FirstOrDefault()?.ItemId}{string.Concat(x.RequiredQuestAcceptedJob.Select(y => $" {y}"))}")];
+
+        Assert.Equal(["Gather 29517 Miner", "Gather 29543 Botanist", "Fish 29569 Fisher", "CompleteQuest 1032643"], Steps(3806, 255));
+        Assert.Equal(["Interact 1025770 DoH", "Craft 22725 DoH", "Gather 22621 Miner", "Gather 22647 Botanist", "Fish 22673 Fisher", "Interact 1025769"], Steps(3103, 2));
+        Assert.Equal(["Interact 1025642 DoH", "Craft 22726 DoH", "Gather 22622 Miner", "Gather 22648 Botanist", "Fish 22674 Fisher", "CompleteQuest 1025602"], Steps(3105, 255));
+        Assert.Equal("Interact 1044042", Steps(4607, 1)[^1]);
+        Assert.Equal(["CompleteQuest 1047097"], Steps(4997, 255));
+        Assert.Equal(["EquipRecommended ", "Gather 5124", "CompleteQuest 1002298"], Steps(602, 255));
+        Assert.True(stages.NeedsPath(4997));
+    }
+
+    [GameDataFact]
+    public void Companions_LeftOutInGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        IReadOnlyList<QuestStep> Steps(ushort id, byte stage)
+        {
+            QuestRoot root = Root($"{{\"Sequence\":{stage},\"Steps\":[]}}");
+            Assert.True(ImplicitSteps.Fill(root, x => stages.For(id, x)));
+            return [.. root.QuestSequence[0].Steps];
+        }
+
+        Assert.Equal([1037078u, 1037079u], Steps(4360, 2).Select(x => x.DataId!.Value).Order());
+        Assert.Equal([1023570u], Steps(2951, 6).Select(x => x.DataId!.Value));
+        // A quest with more than eight bits keeps the first ones in another byte.
+        Assert.Equal([(4, 128), (4, 64), (4, 32), (5, 16)], Steps(852, 2).OrderBy(x => x.DataId)
+            .Select(x => x.CompletionQuestVariablesFlags).Select(x => (Byte: x.ToList().FindIndex(y => y != null), x))
+            .Select(x => (x.Byte, (x.x[x.Byte]!.High!.Value << 4) + x.x[x.Byte]!.Low!.Value)));
+        Assert.Empty(Steps(1004, 255)[0].CompletionQuestVariablesFlags);
+    }
+
+    [GameDataFact]
     public void ShippedEmptySequences_AreFillable()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(

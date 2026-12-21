@@ -62,50 +62,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 1189,
-      "Steps": [
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Miner"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48018,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Gather",
-          "RequiredQuestAcceptedJob": [
-            "Botanist"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48019,
-              "ItemCount": 3
-            }
-          ]
-        },
-        {
-          "InteractionType": "Fish",
-          "RequiredQuestAcceptedJob": [
-            "Fisher"
-          ],
-          "ItemsToGather": [
-            {
-              "ItemId": 48020,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "DataId": 1053775,
-          "Position": [552.9717, -150, 757.71716],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

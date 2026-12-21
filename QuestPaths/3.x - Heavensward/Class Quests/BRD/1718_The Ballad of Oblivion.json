@@ -17,39 +17,18 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014274,
-          "Position": [-449.9428, -4.031367, -716.4264],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014275,
-          "Position": [-181.42244, 19.449415, -855.1448],
-          "InteractionType": "SinglePlayerDuty",
-          "SinglePlayerDutyOptions": {
-            "Enabled": true
-          }
-        }
-      ]
+      "SinglePlayerDutyOptions": {
+        "Enabled": true
+      },
+      "Steps": []
     },
     {
       "Sequence": 5,
-      "TerritoryId": 401,
-      "Steps": [
-        {
-          "DataId": 1014276,
-          "Position": [-451.89594, -4.8975077, -713.80176],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

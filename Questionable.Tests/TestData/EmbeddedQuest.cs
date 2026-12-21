@@ -55,15 +55,23 @@ public sealed class EmbeddedQuest
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
             .Select(x => x.Type switch
             {
-                EInteractionType.Craft => StageTargets.Craft(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true, false), x.Territory),
+                EInteractionType.Craft or EInteractionType.Gather or EInteractionType.Fish =>
+                    StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true, false) { Job = x.Job }, x.Type, x.Territory),
                 EInteractionType.CreateGearset or EInteractionType.EquipRecommended or EInteractionType.UpdateGearset =>
                     StageTargets.Gear(x.Type, x.Territory),
-                _ => new StageTarget(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
-                {
-                    Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty,
-                },
+                _ => Target(x),
             })]);
         return root;
+    }
+
+    private static StageTarget Target(Filled x)
+    {
+        StageTarget target = new(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
+        {
+            Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty,
+            Progress = x.Progress is [var variable, var mask] ? new(variable, (byte)mask) : null,
+        };
+        return x.Job == null ? target : StageTargets.Supplier(target);
     }
 
     private static readonly Lazy<GameFacts> Facts = new(() =>
@@ -78,7 +86,7 @@ public sealed class EmbeddedQuest
 
     private readonly record struct Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
-        int? Count, bool? HQ);
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress);
 
     public override string ToString() => ShortName;
 }

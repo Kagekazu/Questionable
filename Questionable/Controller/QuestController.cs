@@ -1499,6 +1499,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             _taskQueue.CurrentTaskExecutor is not Repair.TakeExecutor)
             return;
 
+        if (_condition[ConditionFlag.BoundByDuty] && _taskCreator.EnteredEarly(_taskQueue.RemainingTasks))
+        {
+            CheckNextTasks("Already in the quest battle");
+            return;
+        }
+
         if (AttuneStopDue)
         {
             _movementController.Stop();

@@ -17,27 +17,11 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039231,
-          "Position": [131.548, 4.78412, -164.207],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039231 (apprentice alchemist)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,
-      "TerritoryId": 963,
-      "Steps": [
-        {
-          "DataId": 1039232,
-          "Position": [87.2466, -24.6933, -219.061],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039232 (amiable alchemist)"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 5,

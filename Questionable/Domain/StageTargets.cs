@@ -14,16 +14,27 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const byte Bystander = 255;
     private const byte EnterArea = 10;
     private const uint DutyCleared = 5_010_000;
+    private const uint JobItem = 100;
     private const int MaxFlags = 8;
 
     private readonly Dictionary<ushort, QuestScriptAnalysis> _scripts = [];
+    private readonly Dictionary<ushort, ProgressBits?> _bits = [];
     private readonly Dictionary<ushort, IReadOnlyList<StageItem>> _handIns = [];
     private readonly Lazy<HashSet<uint>> _craftable = new(() =>
         [.. gameData.GameData.GetExcelSheet<Recipe>()!.Select(x => x.ItemResult.RowId).Where(x => x != 0)]);
+    private readonly Lazy<HashSet<uint>> _fish = new(() =>
+        [.. gameData.GameData.GetExcelSheet<FishParameter>()!.Select(x => x.Item.RowId),
+            .. gameData.GameData.GetExcelSheet<SpearfishingItem>()!.Select(x => x.Item.RowId)]);
+    private readonly Lazy<HashSet<uint>> _gathered = new(() =>
+        [.. gameData.GameData.GetExcelSheet<GatheringItem>()!.Select(x => x.Item.RowId)]);
 
     internal readonly record struct Listener(byte Stage, byte Todo, uint Id, byte Use);
 
-    internal readonly record struct StageItem(byte Stage, uint NpcId, uint ItemId, int Count, bool HighQuality, bool Materia);
+    internal readonly record struct StageItem(byte Stage, uint NpcId, uint ItemId, int Count, bool HighQuality, bool Materia)
+    {
+        public EExtendedClassJob? Job { get; init; }
+        public bool Gather { get; init; }
+    }
 
     internal readonly record struct Marker(byte Stage, uint Id, uint TerritoryId, Vector3 Position);
 
@@ -43,7 +54,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return later.Length == 0 ? [0] : [0, .. later.Where(x => x != 255), 255];
     }
 
-    // Duties, battles and items to bring that can't be crafted need a path.
+    // Duties, battles and items to bring that QST can't get need a path.
     internal bool NeedsPath(ushort questId)
     {
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
@@ -54,7 +65,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return true;
 
         IReadOnlyList<StageItem> handIns = HandInsOf(questId, quest);
-        return handIns.Any(x => !CanCraft(x)) ||
+        return handIns.Any(x => SourceOf(x) == null) || SupplyOf(quest).Any(x => handIns.All(y => y.ItemId != x.Item.RowId)) ||
             symbols.Any(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal) && handIns.All(y => y.ItemId != x.Value));
     }
 
@@ -63,17 +74,25 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
             return [];
 
-        IReadOnlyList<StageTarget> found = Targets(questId, quest, stage);
+        IReadOnlyList<StageItem> items = ToGet(stage, HandInsOf(questId, quest), x => SourceOf(x) != null);
+        IReadOnlyList<StageTarget> found = Targets(questId, quest, stage, items);
         if (found.Count == 0)
             return found;
 
-        IReadOnlyList<StageItem> crafts = ToCraft(stage, HandInsOf(questId, quest), CanCraft);
-        found = Receivers(found, crafts);
+        found = Counted(Receivers(found, items), todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0,
+            target => BitsOf(questId, quest)?.Of(stage, target));
+        // Crafters get their materials from the stage's other NPC first (3103, 3105).
+        IEnumerable<StageTarget> suppliers = items.Any(x => x.Job == EExtendedClassJob.DoH)
+            ? Listed(questId, quest, stage, []).Where(x => found.All(y => y.DataId != x.DataId)).Select(Supplier) : [];
         uint zone = found[0].TerritoryId;
-        return [.. Setup(quest, stage, zone), .. crafts.Select(x => Craft(x, zone)), .. found];
+        return
+        [
+            .. Setup(quest, stage, zone), .. suppliers, .. GatheringGear(quest, items, zone),
+            .. items.Select(x => Get(x, SourceOf(x)!.Value, zone)), .. found,
+        ];
     }
 
-    private IReadOnlyList<StageTarget> Targets(ushort questId, ExcelQuest quest, byte stage)
+    private IReadOnlyList<StageTarget> Targets(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageItem> items)
     {
         if (stage == 0 || (stage == 255 && quest.TargetEnd.RowId == quest.IssuerStart.RowId))
         {
@@ -83,17 +102,28 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 : [];
         }
 
+        IReadOnlyList<StageTarget> found = Listed(questId, quest, stage, []);
+        // Someone listed next to the NPC who takes the items can stand in several places (4607).
+        return found.Count > 0 || items.Count == 0 ? found : Listed(questId, quest, stage, items);
+    }
+
+    private IReadOnlyList<StageTarget> Listed(ushort questId, ExcelQuest quest, byte stage, IReadOnlyList<StageItem> items)
+    {
         Marker[] markers =
         [
             .. quest.TodoParams.Where(x => x.ToDoCompleteSeq == stage).SelectMany(x => x.ToDoLocation).Select(x => x.ValueNullable)
                 .Where(x => x is { Territory.RowId: > 0 }).Select(x => ToMarker(stage, x!.Value)),
         ];
+        // The markers without an object show where to gather (4607).
+        if (markers.Any(x => items.Any(y => y.NpcId == x.Id)))
+            markers = [.. markers.Where(x => x.Id != 0)];
 
         // Lumina names these columns wrong: ActorSpawnSeq is the stage, ActorDespawnSeq the to-do, QuestUInt8A what to do.
         if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
             return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty }] : [];
 
-        Listener[] listeners = [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))];
+        IReadOnlyList<Listener> listeners = Takers(stage, items,
+            [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))]);
         uint[] zones = [.. markers.Select(x => x.TerritoryId).Distinct()];
         Func<uint, IReadOnlyList<Marker>> placements = id =>
         {
@@ -112,28 +142,58 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             : found;
     }
 
-    private bool CanCraft(StageItem item) => !item.Materia && _craftable.Value.Contains(item.ItemId);
-
-    internal static StageTarget Craft(StageItem item, uint territoryId) => new(EInteractionType.Craft, 0, territoryId, default)
+    private EInteractionType? SourceOf(StageItem item)
     {
-        Setup = new QuestStep(EInteractionType.Craft, null, null, territoryId)
+        if (item.Materia)
+            return null;
+        if (item.Job is null or EExtendedClassJob.DoH && _craftable.Value.Contains(item.ItemId))
+            return EInteractionType.Craft;
+        // The game data doesn't say how good a collectable has to be (4997).
+        if (!item.Gather || item.HighQuality || gameData.GameData.GetExcelSheet<Item>()!.GetRowOrDefault(item.ItemId) is not { IsCollectable: false })
+            return null;
+        return _fish.Value.Contains(item.ItemId) ? EInteractionType.Fish
+            : _gathered.Value.Contains(item.ItemId) ? EInteractionType.Gather : null;
+    }
+
+    internal static StageTarget Get(StageItem item, EInteractionType source, uint territoryId)
+    {
+        QuestStep step = new(source, null, null, territoryId);
+        if (item.Job is { } job)
+            step.RequiredQuestAcceptedJob = [job];
+        if (source == EInteractionType.Craft)
         {
-            ItemId = item.ItemId,
-            ItemCount = item.Count,
-            ItemQuality = item.HighQuality ? EItemQuality.HQ : EItemQuality.Any,
-        },
-    };
+            step.ItemId = item.ItemId;
+            step.ItemCount = item.Count;
+            step.ItemQuality = item.HighQuality ? EItemQuality.HQ : EItemQuality.Any;
+        }
+        else
+            step.ItemsToGather = [new GatheredItem { ItemId = item.ItemId, ItemCount = item.Count }];
+        return new(source, 0, territoryId, default) { Setup = step };
+    }
+
+    internal static StageTarget Supplier(StageTarget target)
+    {
+        QuestStep step = target.ToStep();
+        step.RequiredQuestAcceptedJob = [EExtendedClassJob.DoH];
+        return target with { Setup = step };
+    }
 
     // Others listed for the same to-do only comment on the item (1491).
     internal static IReadOnlyList<StageTarget> Receivers(IReadOnlyList<StageTarget> targets, IReadOnlyList<StageItem> items) =>
         items.Count == 0 || targets.Where(x => items.Any(y => y.NpcId == x.DataId)).ToList() is not { Count: > 0 } takers ? targets
             : [.. targets.Where(x => takers.Contains(x) || takers.TrueForAll(y => y.Todo != x.Todo))];
 
+    internal static IReadOnlyList<Listener> Takers(byte stage, IReadOnlyList<StageItem> items, IReadOnlyList<Listener> listeners)
+    {
+        Listener[] takers = [.. listeners.Where(x => x.Stage == stage && items.Any(y => y.NpcId == x.Id))];
+        return [.. listeners.Where(x => x.Stage != stage || takers.Contains(x) || takers.All(y => y.Todo != x.Todo))];
+    }
+
     // An item an earlier stage already asked for is still in the bags (1487).
-    internal static IReadOnlyList<StageItem> ToCraft(byte stage, IReadOnlyList<StageItem> handIns, Func<StageItem, bool> canCraft)
+    internal static IReadOnlyList<StageItem> ToGet(byte stage, IReadOnlyList<StageItem> handIns, Func<StageItem, bool> canGet)
     {
         StageItem[] here = [.. handIns.Where(x => x.Stage == stage && !handIns.Any(y => y.Stage < stage && y.ItemId == x.ItemId))];
-        return !here.All(canCraft) ? []
+        return !here.All(canGet) ? []
             : [.. here.GroupBy(x => x.ItemId).Select(x => x.First() with { Count = x.Sum(y => y.Count), HighQuality = x.Any(y => y.HighQuality) })];
     }
 
@@ -144,15 +204,37 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
         QuestSymbols symbols = QuestSymbols.From(quest);
         HashSet<uint> wanted = [.. symbols.All.Where(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal)).Select(x => x.Value)];
+        bool gatherer = quest.ClassJobCategory0.ValueNullable is { GLA: false, CRP: false } jobs && (jobs.MIN || jobs.BTN || jobs.FSH);
         return _handIns[questId] = wanted.Count == 0 || gameData.LoadScript(quest, out _) is not { } script ? []
             :
             [
                 .. HandIn.Read(script)
                     .Select(x => (HandIn: x, Stage: x.Sequence == null ? null : symbols.SequenceValue(x.Sequence), ItemId: symbols.Value(x.Item) ?? 0))
                     .Where(x => x.Stage != null && wanted.Contains(x.ItemId))
-                    .Select(x => new StageItem(x.Stage!.Value, x.HandIn.Npc == null ? 0 : symbols.DataId(x.HandIn.Npc) ?? 0, x.ItemId, x.HandIn.Count, x.HandIn.HighQuality, x.HandIn.NeedsMateria)),
+                    .Select(x => new StageItem(x.Stage!.Value, x.HandIn.Npc == null ? 0 : symbols.DataId(x.HandIn.Npc) ?? 0, x.ItemId, x.HandIn.Count, x.HandIn.HighQuality, x.HandIn.NeedsMateria) { Gather = gatherer })
+                    .SelectMany(x => x.ItemId == JobItem ? PerJob(x, quest) : [x]),
             ];
     }
+
+    private static IEnumerable<QuestClassJobSupply> SupplyOf(ExcelQuest quest) =>
+        quest.QuestClassJobSupply.RowId != 0 && quest.QuestClassJobSupply.ValueNullable is { } rows ? rows.Where(x => x.Item.RowId != 0) : [];
+
+    // The script only holds a stand-in item; the sheet lists the real one for each job (3806).
+    private static IEnumerable<StageItem> PerJob(StageItem item, ExcelQuest quest) => SupplyOf(quest).Select(x => item with
+    {
+        ItemId = x.Item.RowId,
+        Count = x.AmountRequired,
+        HighQuality = x.ItemHQ,
+        Gather = x.ClassJobCategory.RowId is 17 or 18 or 19, // Miner, Botanist, Fisher
+        Job = x.ClassJobCategory.RowId switch
+        {
+            17 => EExtendedClassJob.Miner,
+            18 => EExtendedClassJob.Botanist,
+            19 => EExtendedClassJob.Fisher,
+            33 => EExtendedClassJob.DoH,
+            _ => EExtendedClassJob.None,
+        },
+    });
 
     // A class unlock quest sets up the new class's gear right after it is accepted (345).
     private static StageTarget[] Setup(ExcelQuest quest, byte stage, uint territoryId) =>
@@ -161,6 +243,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 .Select(x => Gear(x, territoryId))]
             : [];
 
+    private static StageTarget[] GatheringGear(ExcelQuest quest, IReadOnlyList<StageItem> items, uint territoryId) =>
+        items.Any(x => x.Gather) && quest.ClassJobCategory0.RowId is 17 or 18 // Miner, Botanist
+            ? [Gear(EInteractionType.EquipRecommended, territoryId)] : [];
+
     internal static StageTarget Gear(EInteractionType type, uint territoryId) => new(type, 0, territoryId, default)
     {
         Setup = new QuestStep(type, null, null, territoryId)
@@ -168,6 +254,31 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             SkipConditions = new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } },
         },
     };
+
+    // Companions and lifts are listed like the targets that count (4360).
+    internal static IReadOnlyList<StageTarget> Counted(IReadOnlyList<StageTarget> targets, Func<byte, int> neededIn, Func<uint, ProgressBits.Tick?> tickOf)
+    {
+        if (targets.Count < 2)
+            return targets;
+
+        List<StageTarget> counted = [];
+        foreach (var todo in targets.GroupBy(x => x.Todo))
+        {
+            // Kills are counted without a bit.
+            StageTarget[] all = [.. todo.Select(x => x with { Progress = tickOf(x.DataId) is { } tick && (tick.Mask > 0 || x.Type != EInteractionType.Combat) ? tick : null })];
+            StageTarget[] ticked = [.. all.Where(x => x.Progress is { Mask: > 0 })];
+            counted.AddRange(ticked.Length > 0 && ticked.Length >= neededIn(todo.Key) && Array.TrueForAll(all, x => x.Progress != null) ? ticked : all);
+        }
+
+        return counted;
+    }
+
+    private ProgressBits? BitsOf(ushort questId, ExcelQuest quest)
+    {
+        if (!_bits.TryGetValue(questId, out ProgressBits? bits))
+            _bits[questId] = bits = gameData.LoadScript(quest, out _) is { } script ? ProgressBits.From(script, QuestSymbols.From(quest)) : null;
+        return bits;
+    }
 
     private uint? ScriptTarget(ushort questId, ExcelQuest quest, byte stage)
     {
@@ -298,6 +409,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public IReadOnlyList<uint>? Enemies { get; init; }
     public uint? Duty { get; init; }
     public QuestStep? Setup { get; init; }
+    public ProgressBits.Tick? Progress { get; init; }
 
     internal StageTarget With(Use use) => use.Kind switch
     {

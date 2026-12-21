@@ -119,17 +119,17 @@ public sealed class StageTargetsTests
             .Count(x => x.Type == EInteractionType.CompleteQuest));
 
     [Fact]
-    public void HandIns_CraftedOnceAndSummed()
+    public void HandIns_FetchedOnceAndSummed()
     {
         StageTargets.StageItem[] items =
         [
             new(2, 100, 10, 1, false, false), new(2, 100, 10, 2, true, false), new(3, 101, 10, 1, false, false), new(3, 101, 11, 1, false, false),
         ];
 
-        Assert.Equal([(10u, 3, true)], StageTargets.ToCraft(2, items, _ => true).Select(x => (x.ItemId, x.Count, x.HighQuality)));
-        Assert.Equal([11u], StageTargets.ToCraft(3, items, _ => true).Select(x => x.ItemId));
-        Assert.Empty(StageTargets.ToCraft(3, items, x => x.ItemId != 11));
-        Assert.Empty(StageTargets.ToCraft(1, items, _ => true));
+        Assert.Equal([(10u, 3, true)], StageTargets.ToGet(2, items, _ => true).Select(x => (x.ItemId, x.Count, x.HighQuality)));
+        Assert.Equal([11u], StageTargets.ToGet(3, items, _ => true).Select(x => x.ItemId));
+        Assert.Empty(StageTargets.ToGet(3, items, x => x.ItemId != 11));
+        Assert.Empty(StageTargets.ToGet(1, items, _ => true));
     }
 
     [Fact]
@@ -142,5 +142,52 @@ public sealed class StageTargetsTests
         Assert.Equal([taker, other], StageTargets.Receivers(all, [new(2, 100, 10, 1, false, false)]));
         Assert.Equal(all, StageTargets.Receivers(all, []));
         Assert.Equal(all, StageTargets.Receivers(all, [new(2, 999, 10, 1, false, false)]));
+    }
+
+    [Theory]
+    [InlineData(EInteractionType.Gather, EExtendedClassJob.Miner)]
+    [InlineData(EInteractionType.Fish, EExtendedClassJob.Fisher)]
+    [InlineData(EInteractionType.Gather, null)]
+    public void GatheredItem_AsksItsJob(EInteractionType source, EExtendedClassJob? job)
+    {
+        QuestStep step = StageTargets.Get(new(2, 100, 10, 3, false, false) { Job = job, Gather = true }, source, 140).Setup!;
+
+        Assert.Equal((source, null), (step.InteractionType, step.ItemId));
+        Assert.Equal([(10u, 3)], step.ItemsToGather.Select(x => (x.ItemId, x.ItemCount)));
+        Assert.Equal(job is { } only ? [only] : [], step.RequiredQuestAcceptedJob);
+    }
+
+    [Fact]
+    public void Supplier_OnlyForCrafters()
+    {
+        QuestStep step = StageTargets.Supplier(new(EInteractionType.Interact, 101, 140, default)).Setup!;
+
+        Assert.Equal((EInteractionType.Interact, 101u), (step.InteractionType, step.DataId));
+        Assert.Equal([EExtendedClassJob.DoH], step.RequiredQuestAcceptedJob);
+    }
+
+    [Theory]
+    [InlineData(1, 128, 0, new[] { 100u })]
+    [InlineData(2, 128, 0, new[] { 100u, 101u })]
+    [InlineData(1, 0, 0, new[] { 100u, 101u })]
+    [InlineData(1, 128, 64, new[] { 100u, 101u })]
+    public void Companions_LeftOut(int needed, byte first, byte second, uint[] kept)
+    {
+        StageTarget[] all = [new(EInteractionType.Interact, 100, 140, default), new(EInteractionType.Interact, 101, 140, default)];
+
+        IReadOnlyList<StageTarget> counted = StageTargets.Counted(all, _ => needed, x => new(5, x == 100 ? first : second));
+        Assert.Equal(kept, counted.Select(x => x.DataId));
+        Assert.Equal(all, StageTargets.Counted(all, _ => needed, _ => null));
+    }
+
+    [Fact]
+    public void Takers_DropOthersOfTheirTodo()
+    {
+        StageTargets.Listener taker = new(1, 0, 100, 1), bystander = new(1, 0, 101, 1), other = new(1, 1, 102, 1), later = new(255, 0, 101, 1);
+        StageTargets.Listener[] all = [taker, bystander, other, later];
+
+        Assert.Equal([taker, other, later], StageTargets.Takers(1, [new(1, 100, 10, 1, false, false)], all));
+        Assert.Equal(all, StageTargets.Takers(1, [], all));
+        Assert.Equal(all, StageTargets.Takers(1, [new(1, 999, 10, 1, false, false)], all));
     }
 }

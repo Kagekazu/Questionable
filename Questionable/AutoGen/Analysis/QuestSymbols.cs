@@ -9,7 +9,7 @@ internal sealed class QuestSymbols
 {
     private readonly Dictionary<string, uint> _values;
 
-    private QuestSymbols(Dictionary<string, uint> values) => _values = values;
+    internal QuestSymbols(Dictionary<string, uint> values) => _values = values;
 
     internal static QuestSymbols From(Quest quest)
     {

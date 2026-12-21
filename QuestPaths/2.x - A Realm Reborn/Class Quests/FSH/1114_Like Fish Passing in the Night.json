@@ -34,36 +34,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "InteractionType": "PurchaseItem",
-          "ItemId": 2596,
-          "ItemCount": 99
-        },
-        {
-          "Position": [567.9441, 17.553452, 409.69577],
-          "TerritoryId": 137,
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 10x Fullmoon Sardine\nTimed fish: Only available 18:00-06:00 ET",
-          "TerritoryId": 137,
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 4898,
-              "ItemCount": 10
-            }
-          ]
-        },
-        {
-          "Comment": "Deliver Fullmoon Sardines to Tocktix",
-          "DataId": 1003628,
-          "Position": [-184.75, 4, 169.295],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

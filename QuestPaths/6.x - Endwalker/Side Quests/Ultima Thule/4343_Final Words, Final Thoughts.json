@@ -52,15 +52,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "$": "4343 → 4 - QW: 0 0    0 0    0 0",
-          "DataId": 2012321,
-          "Position": [409.99463, 312.6726, -534.5083],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

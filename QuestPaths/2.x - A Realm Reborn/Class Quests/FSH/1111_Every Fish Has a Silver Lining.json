@@ -45,36 +45,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "InteractionType": "PurchaseItem",
-          "ItemId": 2591,
-          "ItemCount": 99
-        },
-        {
-          "Position": [172.00658, 14.095907, 683.26416],
-          "TerritoryId": 135,
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 5x Navigator's Dagger",
-          "TerritoryId": 135,
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 4882,
-              "ItemCount": 5
-            }
-          ]
-        },
-        {
-          "Comment": "Deliver Navigator's Daggers to Chuchuroon",
-          "DataId": 1003516,
-          "Position": [-185.837, 4, 169.625],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -27,7 +27,7 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
 
     private sealed record FilledFact(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
         uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
-        int? Count, bool? HQ);
+        int? Count, bool? HQ, EExtendedClassJob? Job, int[]? Progress);
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -102,8 +102,10 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
         return [.. quest.QuestListenerParams.Select(x => x.ActorSpawnSeq).Append((byte)0).Append((byte)255).Distinct().Order()
             .SelectMany(x => _stages.For(id, x), (stage, x) => new FilledFact(stage, x.Todo, x.Type, x.DataId, x.TerritoryId,
                 [MathF.Round(x.Position.X, 2), MathF.Round(x.Position.Y, 2), MathF.Round(x.Position.Z, 2)],
-                x.ItemId ?? x.Setup?.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty,
-                x.Setup?.ItemCount, x.Setup?.ItemQuality == EItemQuality.HQ ? true : null))];
+                x.ItemId ?? x.Setup?.ItemId ?? x.Setup?.ItemsToGather.FirstOrDefault()?.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty,
+                x.Setup?.ItemCount ?? x.Setup?.ItemsToGather.FirstOrDefault()?.ItemCount, x.Setup?.ItemQuality == EItemQuality.HQ ? true : null,
+                x.Setup?.RequiredQuestAcceptedJob.Select(y => (EExtendedClassJob?)y).FirstOrDefault(),
+                x.Progress is { } tick ? [tick.Variable, tick.Mask] : null))];
     }
 
     private Domain.StageTargets? _stages;

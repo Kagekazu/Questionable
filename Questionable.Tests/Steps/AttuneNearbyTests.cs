@@ -64,6 +64,19 @@ public sealed class AttuneNearbyTests
     public void UnknownAetheryte_Ignored() =>
         Assert.Empty(Missing(unlocks: Unlock(EKind.Aetheryte, 99999, 5)));
 
+    [Theory]
+    [InlineData(20f, 60f, true, false)]
+    [InlineData(20f, 10f, true, true)]
+    [InlineData(20f, 60f, false, true)]
+    public void FirstStepInZone_ComesBeforeFartherSpot(float target, float spot, bool first, bool attunesFirst) =>
+        Assert.Equal(attunesFirst, ComesFirst(new(EKind.Porter, 5, 1, new(spot, 0, 0)), Vector3.Zero,
+            new QuestStep(EInteractionType.Interact, 100, new(target, 0, 0), 132), 132, first));
+
+    [Fact]
+    public void TargetInOtherZone_NoReasonToWait() =>
+        Assert.True(ComesFirst(new(EKind.Porter, 5, 1, new(40, 0, 0)), Vector3.Zero,
+            new QuestStep(EInteractionType.Interact, 100, new(1, 0, 0), 133), 132, firstStepHere: true));
+
     [Fact]
     public void FailedSpot_Skipped() =>
         Assert.Empty(Missing(skipped: x => x == 4, unlocks: Unlock(EKind.AetherCurrent, 4, 5)));

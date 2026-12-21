@@ -33,15 +33,7 @@
     },
     {
       "Sequence": 7,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 2009281,
-          "Position": [-209.79633, 42.70996, -153.85675],
-          "InteractionType": "Action",
-          "Action": "Trample"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

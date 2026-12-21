@@ -54,7 +54,8 @@ internal static class Travel
             : 0;
 
     internal sealed record Task(uint TerritoryId, Vector3? Position, uint? DataId, float Range = 0, bool Walk = false,
-        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false) : ITask
+        uint? Leader = null, bool OnFoot = false, uint[]? AnyOf = null, float StopWithin = 0, bool Redo = false,
+        bool StayInZone = false) : ITask
     {
         public bool ShouldRedoOnInterrupt() => Redo;
 
@@ -261,6 +262,8 @@ internal static class Travel
             // Follow steps fail when you outrun the NPC.
             else if (WalksHere(Task.Walk, Task.OnFoot, here))
                 options = Task.Walk ? WalkOptions : OnFootOptions;
+            if (Task.StayInZone)
+                options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false };
             // With a position MappingTheRealm only looks for the id on the way.
             _route = _escort
                 ? mappingTheRealm.Travel(Task.TerritoryId, Task.Position, null, options: options, keepMount: questMount)

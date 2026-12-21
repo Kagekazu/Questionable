@@ -45,36 +45,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "InteractionType": "PurchaseItem",
-          "ItemId": 2587,
-          "ItemCount": 99
-        },
-        {
-          "Position": [559.52716, 15.584612, 102.16865],
-          "TerritoryId": 137,
-          "InteractionType": "WalkTo"
-        },
-        {
-          "Comment": "Fish for 1x Mazlaya Marlin",
-          "TerritoryId": 137,
-          "InteractionType": "Fish",
-          "ItemsToGather": [
-            {
-              "ItemId": 4917,
-              "ItemCount": 1
-            }
-          ]
-        },
-        {
-          "Comment": "Deliver a Mazlaya Marlin to Sisipu",
-          "DataId": 1000857,
-          "Position": [-165.27, 5.23383, 164.294],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,
