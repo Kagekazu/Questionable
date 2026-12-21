@@ -17,6 +17,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const uint DutyCleared = 5_010_000;
     private const uint JobItem = 100;
     private const int MaxFlags = 8;
+    private const uint RaidContent = 5;
 
     private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
     private readonly ConcurrentDictionary<ushort, ProgressBits?> _bits = [];
@@ -43,6 +44,14 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         .Where(x => x is { ContentLinkType: 1, Content.RowId: not 0 })
         .GroupBy(x => x.Content.RowId)
         .ToDictionary(x => x.Key, x => (x.First().RowId, x.First().TerritoryType.RowId)));
+
+    private readonly Lazy<HashSet<uint>> _dutySupport = new(() =>
+        [.. gameData.GameData.GetExcelSheet<DawnContent>()!.Where(x => x.RowId > 0 && x.Content.RowId != 0).Select(x => x.Content.RowId)]);
+
+    // Written paths leave higher duties to the player unless Duty Support can do them.
+    internal bool Automatic(uint duty) => _dutySupport.Value.Contains(duty) ||
+        gameData.GameData.GetExcelSheet<ContentFinderCondition>()!.GetRowOrDefault(duty) is { } row &&
+        row.ClassJobLevelRequired <= (row.ContentType.RowId == RaidContent ? 50 : 60);
 
     // A quest that is done on accept has no later stage.
     internal IReadOnlyList<byte> Stages(ushort questId)
@@ -123,7 +132,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
         // Lumina names these columns wrong: ActorSpawnSeq is the stage, ActorDespawnSeq the to-do, QuestUInt8A what to do.
         if (quest.QuestListenerParams.Any(x => x.ActorSpawnSeq == stage && x.ActorDespawnSeq != Bystander && x.Listener == DutyCleared))
-            return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty }] : [];
+            return DutyOf(quest, markers) is { } duty ? [new(EInteractionType.Duty, 0, 0, default) { Duty = duty, Manual = !Automatic(duty) }] : [];
 
         IReadOnlyList<Listener> listeners = Takers(stage, items,
             [.. quest.QuestListenerParams.Select(x => new Listener(x.ActorSpawnSeq, x.ActorDespawnSeq, x.Listener, x.QuestUInt8A))]);
@@ -438,6 +447,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public EEnemySpawnType? Spawn { get; init; }
     public IReadOnlyList<uint>? Enemies { get; init; }
     public uint? Duty { get; init; }
+    public bool Manual { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
 
@@ -472,6 +482,6 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         ChatMessage = SayKey == null ? null : new ChatMessage { Key = SayKey },
         EnemySpawnType = Spawn,
         KillEnemyDataIds = [.. Enemies ?? []],
-        DutyOptions = Duty is { } duty ? new DutyOptions { ContentFinderConditionId = duty, Enabled = true } : null,
+        DutyOptions = Duty is { } duty ? new DutyOptions { ContentFinderConditionId = duty, Enabled = !Manual } : null,
     };
 }

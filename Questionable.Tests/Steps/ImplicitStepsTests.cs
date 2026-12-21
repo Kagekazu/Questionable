@@ -233,6 +233,22 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void Duties_RunOnlyWhereSolo()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+
+        Assert.Equal([true, true, false, false],
+        [
+            stages.Automatic(4), // Sastasha
+            stages.Automatic(92), // the Labyrinth of the Ancients
+            stages.Automatic(220), // Dun Scaith
+            stages.Automatic(886), // Mount Ordeals
+        ]);
+    }
+
+    [GameDataFact]
     public void PickUp_AcceptsAtQuestGiver()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(

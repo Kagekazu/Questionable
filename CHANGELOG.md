@@ -9,6 +9,7 @@
 - Change: When Questionable runs dungeons to level you up, it now puts on better gear after each run. -Kage
 - Change: The Plugins page now lists Wrath Combo as optional. It only shows as required if you pick it as your combat plugin on the Basics page. -Kage
 - Change: Your characters on the Profiles page are now sorted by world, and questing on several in a row follows that order. -Kage
+- Change: For quests Questionable reads from the game, it now leaves raids above level 50 and dungeons and trials above level 60 to you unless they have Duty Support, the same as written paths do. Set a duty to Enabled on the Dungeons & trials page to let AutoDuty run it anyway. -Kage
 - Removed: Questionable's own detours around travel problems, such as walking the last bit straight and trying a failed route again. When MappingTheRealm can't reach something, Questionable now stops and tells you why. -Kage
 - Removed: Rotation Solver Reborn. If you used it, your combat plugin is now Boss Mod; you can also pick Wrath Combo on the Basics page. -Kage
 - Removed: Boss Mod Reborn. Questionable no longer starts while it's loaded: turn it off and use Boss Mod. -Kage
