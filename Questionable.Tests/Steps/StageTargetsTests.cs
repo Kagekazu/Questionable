@@ -117,4 +117,30 @@ public sealed class StageTargetsTests
     public void TurnIn_NeedsSameNpc(uint turnIn, int found) =>
         Assert.Equal(found, Find([new(255, 0, Npc, 1)], [new(255, Npc, 132, Here)], stage: 255, turnIn: turnIn)
             .Count(x => x.Type == EInteractionType.CompleteQuest));
+
+    [Fact]
+    public void HandIns_CraftedOnceAndSummed()
+    {
+        StageTargets.StageItem[] items =
+        [
+            new(2, 100, 10, 1, false, false), new(2, 100, 10, 2, true, false), new(3, 101, 10, 1, false, false), new(3, 101, 11, 1, false, false),
+        ];
+
+        Assert.Equal([(10u, 3, true)], StageTargets.ToCraft(2, items, _ => true).Select(x => (x.ItemId, x.Count, x.HighQuality)));
+        Assert.Equal([11u], StageTargets.ToCraft(3, items, _ => true).Select(x => x.ItemId));
+        Assert.Empty(StageTargets.ToCraft(3, items, x => x.ItemId != 11));
+        Assert.Empty(StageTargets.ToCraft(1, items, _ => true));
+    }
+
+    [Fact]
+    public void HandInNpc_WinsWithinItsTodo()
+    {
+        StageTarget taker = new(EInteractionType.Interact, 100, 140, default), bystander = new(EInteractionType.Interact, 101, 140, default),
+            other = new(EInteractionType.Interact, 102, 140, default) { Todo = 1 };
+        StageTarget[] all = [bystander, taker, other];
+
+        Assert.Equal([taker, other], StageTargets.Receivers(all, [new(2, 100, 10, 1, false, false)]));
+        Assert.Equal(all, StageTargets.Receivers(all, []));
+        Assert.Equal(all, StageTargets.Receivers(all, [new(2, 999, 10, 1, false, false)]));
+    }
 }

@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Questionable.Data;
 
-internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<ushort> NotInterruptible)
+internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<ushort> NotInterruptible, Dictionary<ushort, ushort> NextQuests)
 {
     internal const string FileName = "checked-quests.json";
 
@@ -23,6 +23,8 @@ internal sealed record CheckedQuests(Dictionary<ushort, string> Quests, HashSet<
     {
         QuestRoot root = ImplicitSteps.EmptyRoot(stages);
         root.Interruptible = !NotInterruptible.Contains(questId);
+        if (NextQuests.TryGetValue(questId, out ushort next))
+            root.QuestSequence[^1].NextQuestId = new QuestId(next);
         return root;
     }
 }

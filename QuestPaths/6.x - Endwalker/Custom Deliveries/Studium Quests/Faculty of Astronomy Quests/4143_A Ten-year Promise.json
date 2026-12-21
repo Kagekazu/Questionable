@@ -20,20 +20,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 35840,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1038534,
-          "Position": [201.794, 18.9069, -89.3902],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1038534 (cocksure student); npc trade"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

@@ -17,8 +17,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
     private const int MaxFlags = 8;
 
     private readonly Dictionary<ushort, QuestScriptAnalysis> _scripts = [];
+    private readonly Dictionary<ushort, IReadOnlyList<StageItem>> _handIns = [];
+    private readonly Lazy<HashSet<uint>> _craftable = new(() =>
+        [.. gameData.GameData.GetExcelSheet<Recipe>()!.Select(x => x.ItemResult.RowId).Where(x => x != 0)]);
 
     internal readonly record struct Listener(byte Stage, byte Todo, uint Id, byte Use);
+
+    internal readonly record struct StageItem(byte Stage, uint NpcId, uint ItemId, int Count, bool HighQuality, bool Materia);
 
     internal readonly record struct Marker(byte Stage, uint Id, uint TerritoryId, Vector3 Position);
 
@@ -38,17 +43,38 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return later.Length == 0 ? [0] : [0, .. later.Where(x => x != 255), 255];
     }
 
-    // Duties, battles and items to bring need a path.
-    internal bool NeedsPath(ushort questId) =>
-        gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest ||
-        QuestSymbols.From(quest).All.Keys.Any(x => x.StartsWith("QUESTBATTLE", StringComparison.Ordinal) ||
-            x.StartsWith("INSTANCEDUNGEON", StringComparison.Ordinal) || x.StartsWith("RITEM", StringComparison.Ordinal));
+    // Duties, battles and items to bring that can't be crafted need a path.
+    internal bool NeedsPath(ushort questId)
+    {
+        if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
+            return true;
+
+        IReadOnlyDictionary<string, uint> symbols = QuestSymbols.From(quest).All;
+        if (symbols.Keys.Any(x => x.StartsWith("QUESTBATTLE", StringComparison.Ordinal) || x.StartsWith("INSTANCEDUNGEON", StringComparison.Ordinal)))
+            return true;
+
+        IReadOnlyList<StageItem> handIns = HandInsOf(questId, quest);
+        return handIns.Any(x => !CanCraft(x)) ||
+            symbols.Any(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal) && handIns.All(y => y.ItemId != x.Value));
+    }
 
     internal IReadOnlyList<StageTarget> For(ushort questId, byte stage)
     {
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
             return [];
 
+        IReadOnlyList<StageTarget> found = Targets(questId, quest, stage);
+        if (found.Count == 0)
+            return found;
+
+        IReadOnlyList<StageItem> crafts = ToCraft(stage, HandInsOf(questId, quest), CanCraft);
+        found = Receivers(found, crafts);
+        uint zone = found[0].TerritoryId;
+        return [.. Setup(quest, stage, zone), .. crafts.Select(x => Craft(x, zone)), .. found];
+    }
+
+    private IReadOnlyList<StageTarget> Targets(ushort questId, ExcelQuest quest, byte stage)
+    {
         if (stage == 0 || (stage == 255 && quest.TargetEnd.RowId == quest.IssuerStart.RowId))
         {
             return quest.IssuerStart.RowId != 0 && quest.IssuerLocation.ValueNullable is { Territory.RowId: > 0 } start
@@ -81,23 +107,67 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             () => uses.Enemies(questId, stage));
 
         // For some stages the sheet lists no target, but the quest's script names one.
-        if (found.Count == 0 && ScriptTarget(questId, quest, stage) is { } target)
-            found = Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, () => []);
-        return found.Count > 0 ? [.. Setup(quest, stage, found[0].TerritoryId), .. found] : found;
+        return found.Count == 0 && ScriptTarget(questId, quest, stage) is { } target
+            ? Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, () => [])
+            : found;
+    }
+
+    private bool CanCraft(StageItem item) => !item.Materia && _craftable.Value.Contains(item.ItemId);
+
+    internal static StageTarget Craft(StageItem item, uint territoryId) => new(EInteractionType.Craft, 0, territoryId, default)
+    {
+        Setup = new QuestStep(EInteractionType.Craft, null, null, territoryId)
+        {
+            ItemId = item.ItemId,
+            ItemCount = item.Count,
+            ItemQuality = item.HighQuality ? EItemQuality.HQ : EItemQuality.Any,
+        },
+    };
+
+    // Others listed for the same to-do only comment on the item (1491).
+    internal static IReadOnlyList<StageTarget> Receivers(IReadOnlyList<StageTarget> targets, IReadOnlyList<StageItem> items) =>
+        items.Count == 0 || targets.Where(x => items.Any(y => y.NpcId == x.DataId)).ToList() is not { Count: > 0 } takers ? targets
+            : [.. targets.Where(x => takers.Contains(x) || takers.TrueForAll(y => y.Todo != x.Todo))];
+
+    // An item an earlier stage already asked for is still in the bags (1487).
+    internal static IReadOnlyList<StageItem> ToCraft(byte stage, IReadOnlyList<StageItem> handIns, Func<StageItem, bool> canCraft)
+    {
+        StageItem[] here = [.. handIns.Where(x => x.Stage == stage && !handIns.Any(y => y.Stage < stage && y.ItemId == x.ItemId))];
+        return !here.All(canCraft) ? []
+            : [.. here.GroupBy(x => x.ItemId).Select(x => x.First() with { Count = x.Sum(y => y.Count), HighQuality = x.Any(y => y.HighQuality) })];
+    }
+
+    private IReadOnlyList<StageItem> HandInsOf(ushort questId, ExcelQuest quest)
+    {
+        if (_handIns.TryGetValue(questId, out IReadOnlyList<StageItem>? handIns))
+            return handIns;
+
+        QuestSymbols symbols = QuestSymbols.From(quest);
+        HashSet<uint> wanted = [.. symbols.All.Where(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal)).Select(x => x.Value)];
+        return _handIns[questId] = wanted.Count == 0 || gameData.LoadScript(quest, out _) is not { } script ? []
+            :
+            [
+                .. HandIn.Read(script)
+                    .Select(x => (HandIn: x, Stage: x.Sequence == null ? null : symbols.SequenceValue(x.Sequence), ItemId: symbols.Value(x.Item) ?? 0))
+                    .Where(x => x.Stage != null && wanted.Contains(x.ItemId))
+                    .Select(x => new StageItem(x.Stage!.Value, x.HandIn.Npc == null ? 0 : symbols.DataId(x.HandIn.Npc) ?? 0, x.ItemId, x.HandIn.Count, x.HandIn.HighQuality, x.HandIn.NeedsMateria)),
+            ];
     }
 
     // A class unlock quest sets up the new class's gear right after it is accepted (345).
     private static StageTarget[] Setup(ExcelQuest quest, byte stage, uint territoryId) =>
         stage == 1 && quest.ClassJobUnlock.RowId != 0
             ? [.. new[] { EInteractionType.CreateGearset, EInteractionType.EquipRecommended, EInteractionType.UpdateGearset }
-                .Select(x => new StageTarget(x, 0, territoryId, default)
-                {
-                    Setup = new QuestStep(x, null, null, territoryId)
-                    {
-                        SkipConditions = new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } },
-                    },
-                })]
+                .Select(x => Gear(x, territoryId))]
             : [];
+
+    internal static StageTarget Gear(EInteractionType type, uint territoryId) => new(type, 0, territoryId, default)
+    {
+        Setup = new QuestStep(type, null, null, territoryId)
+        {
+            SkipConditions = new() { StepIf = new() { ExtraCondition = EExtraSkipCondition.NewGamePlus } },
+        },
+    };
 
     private uint? ScriptTarget(ushort questId, ExcelQuest quest, byte stage)
     {

@@ -159,6 +159,7 @@ public sealed class ImplicitStepsTests
         Assert.NotEmpty(listed.Quests);
         Assert.DoesNotContain(listed.Quests.Keys, x => files.Contains(x.ToString(CultureInfo.InvariantCulture)));
         Assert.All(listed.NotInterruptible, x => Assert.True(listed.Quests.ContainsKey(x)));
+        Assert.All(listed.NextQuests.Keys, x => Assert.True(listed.Quests.ContainsKey(x)));
     }
 
     [Fact]

@@ -53,9 +53,15 @@ public sealed class EmbeddedQuest
             return root;
 
         ImplicitSteps.Fill(root, stage => [.. quest.Filled.Where(x => x.Seq == stage)
-            .Select(x => new StageTarget(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
+            .Select(x => x.Type switch
             {
-                Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty,
+                EInteractionType.Craft => StageTargets.Craft(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true, false), x.Territory),
+                EInteractionType.CreateGearset or EInteractionType.EquipRecommended or EInteractionType.UpdateGearset =>
+                    StageTargets.Gear(x.Type, x.Territory),
+                _ => new StageTarget(x.Type, x.Object, x.Territory, new(x.Pos[0], x.Pos[1], x.Pos[2]))
+                {
+                    Todo = x.Todo, ItemId = x.Item, Ground = x.Ground, Emote = x.Emote, Action = x.Action, SayKey = x.Say, Spawn = x.Spawn, Enemies = x.Enemies, Duty = x.Duty,
+                },
             })]);
         return root;
     }
@@ -71,7 +77,8 @@ public sealed class EmbeddedQuest
     private readonly record struct Quest(Filled[] Filled);
 
     private readonly record struct Filled(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
-        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty);
+        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
+        int? Count, bool? HQ);
 
     public override string ToString() => ShortName;
 }

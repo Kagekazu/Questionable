@@ -22,19 +22,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 156,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 12622,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1012559,
-          "Position": [78.23291, 22.236717, -640.0397],
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

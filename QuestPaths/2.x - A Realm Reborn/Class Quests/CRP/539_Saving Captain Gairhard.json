@@ -14,20 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 132,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 5376,
-          "ItemCount": 1,
-          "ItemQuality": "HQ"
-        },
-        {
-          "DataId": 1000153,
-          "Position": [-44.87683, -1.2500024, 56.839844],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

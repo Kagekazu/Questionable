@@ -29,33 +29,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 128,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 12847,
-          "ItemCount": 1,
-          "ItemQuality": "HQ"
-        },
-        {
-          "InteractionType": "Craft",
-          "ItemId": 12854,
-          "ItemCount": 1,
-          "ItemQuality": "HQ"
-        },
-        {
-          "InteractionType": "Craft",
-          "ItemId": 12860,
-          "ItemCount": 1,
-          "ItemQuality": "HQ"
-        },
-        {
-          "DataId": 1012576,
-          "Position": [-80.91864, 40.99999, -139.3302],
-          "InteractionType": "Interact",
-          "AllowHighQuality": true
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

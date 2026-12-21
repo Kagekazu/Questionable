@@ -3,7 +3,8 @@
 ## Quests without a file
 
 `checked-quests.json` lists the quests that work without a path file: Questionable reads every stage from the game's data.
-`NotInterruptible` holds the ones that can't be paused for another quest. To write a path for a listed quest, add the file
+`NotInterruptible` holds the ones that can't be paused for another quest, and
+`NextQuests` the quest to carry on with afterwards. To write a path for a listed quest, add the file
 and take the quest off the list.
 
 ## Folder Structure

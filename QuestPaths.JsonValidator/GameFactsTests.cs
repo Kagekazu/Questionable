@@ -25,7 +25,7 @@ public sealed class GameFactsTests
 
     internal readonly record struct MarkerFact(uint Object, uint Territory, float[] Pos);
 
-    internal readonly record struct FilledFact(byte Seq);
+    internal readonly record struct FilledFact(byte Seq, string? Type, uint? Item);
 
     internal readonly record struct GameFacts(string Version, Dictionary<string, Facts> Quests);
 
@@ -100,7 +100,9 @@ public sealed class GameFactsTests
         {
             if (trade.Materia)
                 Add("materia", null, $"item {trade.Item} needs materia; add a manual step");
-            else if (trade.HQ && !steps.Exists(x => x.Step.InteractionType == EInteractionType.Craft && x.Step.ItemId == trade.Item))
+            else if (trade.HQ && !steps.Exists(x => x.Step.InteractionType == EInteractionType.Craft && x.Step.ItemId == trade.Item) &&
+                     !quest.Filled.Any(x => string.Equals(x.Type, nameof(EInteractionType.Craft), StringComparison.Ordinal) && x.Item == trade.Item &&
+                                            path.QuestSequence.Any(y => y.Sequence == x.Seq && y.Steps.Count == 0)))
                 Add("hq", null, $"item {trade.Item} x{trade.Count} must be HQ; craft it or add a manual step");
         }
 

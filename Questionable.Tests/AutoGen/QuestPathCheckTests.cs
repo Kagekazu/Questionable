@@ -27,8 +27,6 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
 
     internal sealed record Finding(string Category, ushort Quest, string Name, byte? Sequence, string Detail);
 
-    internal sealed record Trade(string Item, int Count, bool HighQuality, IReadOnlyList<uint> Materia, bool AnyMateria);
-
     internal sealed record ActionTarget(byte Sequence, uint? Object, uint Action);
 
 
@@ -99,7 +97,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
         bool hasManualStep = steps.Exists(x =>
             x.Step.InteractionType is EInteractionType.WaitForManualProgress or EInteractionType.Instruction);
 
-        foreach (Trade trade in Trades(script))
+        foreach (HandIn trade in HandIn.Read(script))
         {
             if (symbols.Value(trade.Item) is not { } itemId)
                 continue;
@@ -120,7 +118,7 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
                 Add("Requirements table disagrees with game", null,
                     $"item {itemId}: table {listed.Quality}, game {(trade.HighQuality ? "HQ" : "any")}");
 
-            if ((trade.AnyMateria || trade.Materia.Count > 0) && !hasManualStep)
+            if (trade.NeedsMateria && !hasManualStep)
                 Add("Hand-in wants materia, no manual step", null,
                     $"item {itemId}" + (trade.Materia.Count > 0 ? $", materia {string.Join("/", trade.Materia)}" : ", any materia"));
         }
@@ -199,36 +197,6 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
 
     private static string Format(Vector3 v) => string.Create(CultureInfo.InvariantCulture, $"<{v.X:0.##}, {v.Y:0.##}, {v.Z:0.##}>");
 
-    // Each hand-in entry is a 14-value table: item, count, HQ, 5 materia/grade pairs, any materia.
-    internal static IEnumerable<Trade> Trades(LuaProto proto)
-    {
-        if (string.Equals(proto.Name, "GetNpcTradeItemInfo", StringComparison.OrdinalIgnoreCase))
-        {
-            for (int i = 0; i < proto.Code.Count; i++)
-            {
-                if (LuaInstruction.Op(proto.Code[i]) != LuaOp.NewTable)
-                    continue;
-
-                List<object?> values = [];
-                for (int j = i + 1; j < proto.Code.Count && LuaInstruction.Op(proto.Code[j]) != LuaOp.SetList; j++)
-                    values.Add(Value(proto, proto.Code[j]));
-
-                if (values.Count == 14 && values[0] is string item)
-                {
-                    List<uint> materia = [];
-                    for (int m = 3; m < 13; m += 2)
-                        if (Number(values[m]) is > 0 and var id)
-                            materia.Add(id);
-                    yield return new(item, (int)Number(values[1]), values[2] is true, materia, Number(values[13]) > 0);
-                }
-            }
-        }
-
-        foreach (LuaProto child in proto.Protos)
-            foreach (Trade trade in Trades(child))
-                yield return trade;
-    }
-
     internal static List<ActionTarget> ActionTargets(LuaProto script, QuestSymbols symbols)
     {
         List<ActionTarget> result = [];
@@ -261,17 +229,6 @@ public sealed class QuestPathCheckTests(GameDataFixture fixture, ITestOutputHelp
 
     private static IEnumerable<LuaProto> Functions(LuaProto proto) =>
         proto.Protos.SelectMany(x => Functions(x).Prepend(x));
-
-    private static object? Value(LuaProto proto, uint instruction) => LuaInstruction.Op(instruction) switch
-    {
-        LuaOp.LoadK => proto.Constants[LuaInstruction.Bx(instruction)],
-        LuaOp.LoadBool => LuaInstruction.B(instruction) != 0,
-        LuaOp.GetTable when LuaInstruction.IsConstant(LuaInstruction.C(instruction)) =>
-            proto.ConstantString(LuaInstruction.ConstantIndex(LuaInstruction.C(instruction))),
-        _ => null,
-    };
-
-    private static uint Number(object? value) => value is double d && d > 0 ? (uint)d : 0;
 
     private static string Describe(IEnumerable<ActionTarget> targets) =>
         string.Join("; ", targets.Select(x => $"seq {x.Sequence} action {x.Action} on {x.Object?.ToString(CultureInfo.InvariantCulture) ?? "-"}"));

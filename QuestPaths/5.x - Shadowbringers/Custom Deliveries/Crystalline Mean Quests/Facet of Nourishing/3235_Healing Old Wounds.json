@@ -13,19 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 27255,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1030659,
-          "Position": [-131.15137, 0, -65.53754],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

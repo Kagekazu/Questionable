@@ -268,9 +268,10 @@ public sealed class CraftingBatchTests
 
     private static Craft.Task LoadTask(ushort questId, uint? itemId)
     {
-        string resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
-            .Single(x => x.Contains($"/{questId}_", StringComparison.Ordinal));
-        var quest = QuestTestData.LoadQuest(new QuestId(questId), new EmbeddedQuest(resource));
+        string? resource = typeof(EmbeddedQuest).Assembly.GetManifestResourceNames()
+            .SingleOrDefault(x => x.Contains($"/{questId}_", StringComparison.Ordinal));
+        QuestRoot root = resource != null ? new EmbeddedQuest(resource).ReadFilled() : EmbeddedQuest.ReadListed(questId);
+        var quest = QuestTestData.CreateQuest(new QuestId(questId), [.. root.QuestSequence]);
         var craft = quest.AllSteps().Single(x => x.Step.InteractionType == EInteractionType.Craft && x.Step.ItemId == itemId);
         return new Craft.Task(quest, craft.Sequence.Sequence, craft.Step);
     }

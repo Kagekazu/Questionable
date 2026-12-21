@@ -28,20 +28,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "InteractionType": "Craft",
-          "ItemId": 35846,
-          "ItemCount": 1
-        },
-        {
-          "DataId": 1039236,
-          "Position": [-39.6885, -14.1757, 107.896],
-          "InteractionType": "Interact",
-          "$": "auto: todo location -> 1039236 (Debroye); npc trade"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

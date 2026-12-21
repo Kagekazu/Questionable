@@ -26,7 +26,8 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
     private sealed record MarkerFact(uint Object, uint Territory, float[] Pos);
 
     private sealed record FilledFact(byte Seq, byte Todo, EInteractionType Type, uint Object, uint Territory, float[] Pos,
-        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty);
+        uint? Item, bool? Ground, EEmote? Emote, EAction? Action, string? Say, EEnemySpawnType? Spawn, IReadOnlyList<uint>? Enemies, uint? Duty,
+        int? Count, bool? HQ);
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -76,9 +77,9 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
             .. symbols.All.Keys.Select(symbols.DataId).OfType<uint>()];
         objects.Remove(0);
 
-        TradeFact[] trades = [.. QuestPathCheckTests.Trades(script)
+        TradeFact[] trades = [.. HandIn.Read(script)
             .Select(x => symbols.Value(x.Item) is { } item
-                ? new TradeFact(item, x.Count, x.HighQuality, x.AnyMateria || x.Materia.Count > 0)
+                ? new TradeFact(item, x.Count, x.HighQuality, x.NeedsMateria)
                 : null)
             .OfType<TradeFact>()
             .Distinct()];
@@ -101,7 +102,8 @@ public sealed class GameFactsTests(GameDataFixture fixture, ITestOutputHelper ou
         return [.. quest.QuestListenerParams.Select(x => x.ActorSpawnSeq).Append((byte)0).Append((byte)255).Distinct().Order()
             .SelectMany(x => _stages.For(id, x), (stage, x) => new FilledFact(stage, x.Todo, x.Type, x.DataId, x.TerritoryId,
                 [MathF.Round(x.Position.X, 2), MathF.Round(x.Position.Y, 2), MathF.Round(x.Position.Z, 2)],
-                x.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty))];
+                x.ItemId ?? x.Setup?.ItemId, x.Ground, x.Emote, x.Action, x.SayKey, x.Spawn, x.Enemies, x.Duty,
+                x.Setup?.ItemCount, x.Setup?.ItemQuality == EItemQuality.HQ ? true : null))];
     }
 
     private Domain.StageTargets? _stages;
