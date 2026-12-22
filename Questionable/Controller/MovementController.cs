@@ -110,7 +110,7 @@ internal sealed class MovementController
         // MappingTheRealm only changes zones for position and id routes.
         bool elsewhere = territory != clientState.TerritoryType;
         bool withHeight = Destination.VerticalStopDistance < float.MaxValue;
-        MappingTheRealmIpc.MovementOptions? travel = OptionsFor(type);
+        MappingTheRealmIpc.MovementOptions? travel = OptionsFor(type, options.MayRide);
         _route = null;
         _waitingRoute = dataId is { } id && (elsewhere || ById(gameFunctions.FindObjectByDataId(id)?.ObjectKind))
             ? () => mappingTheRealm.Travel(territory, to, id, range, travel)
@@ -132,9 +132,9 @@ internal sealed class MovementController
         _waitingRoute = null;
     }
 
-    // A mount left from a walk inside a fight keeps the combat plugin from attacking (1121).
-    internal static MappingTheRealmIpc.MovementOptions? OptionsFor(EMovementType type) =>
-        type == EMovementType.Combat ? new() { UseMount = false } : null;
+    // Combat plugins never attack from a mount (1121), and a flight to an enemy would stop in the air.
+    internal static MappingTheRealmIpc.MovementOptions? OptionsFor(EMovementType type, bool mayRide = false) =>
+        type != EMovementType.Combat ? null : mayRide ? new() { UseFlight = false } : new() { UseMount = false };
 
     internal static bool ById(ObjectKind? kind) => kind is ObjectKind.EventNpc or ObjectKind.EventObj or ObjectKind.Aetheryte;
 
@@ -234,6 +234,7 @@ internal sealed class MovementController
     {
         public float? StopDistance { get; init; }
         public float? VerticalStopDistance { get; init; }
+        public bool MayRide { get; init; }
     }
 
     public enum PathfindingFailureReason

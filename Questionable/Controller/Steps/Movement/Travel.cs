@@ -17,6 +17,10 @@ internal static class Travel
     internal static bool Escorts(QuestSequence sequence) =>
         sequence.Steps.Any(x => x.InteractionType == EInteractionType.WaitForNpcAtPosition);
 
+    // A teleport leaves the NPC behind, which fails the quest objective (4257).
+    internal static bool StaysWithNpc(QuestSequence sequence, QuestStep step) =>
+        step.Mount == false && Escorts(sequence) || Follows(step) && sequence.Steps.Count(Follows) > 1;
+
     internal static uint? InteractTarget(QuestStep step) => step.InteractionType switch
     {
         EInteractionType.AttuneAetheryte or EInteractionType.RegisterFreeOrFavoredAetheryte => (uint?)step.Aetheryte,
@@ -71,7 +75,6 @@ internal static class Travel
         : TaskExecutor<Task>, IStoppable
     {
         private static readonly TimeSpan BusyWait = TimeSpan.FromSeconds(15);
-        private static readonly MappingTheRealmIpc.MovementOptions OnFootOptions = new() { MinMountDistance = 30 };
         private static readonly MappingTheRealmIpc.MovementOptions WalkOptions = new() { UseMount = false, UseSprint = false };
         // A teleport takes away a society's quest mount (2178); carrying blocks teleports (5204).
         internal static readonly MappingTheRealmIpc.MovementOptions QuestMountOptions = new()
@@ -257,10 +260,10 @@ internal static class Travel
             else if (WalksCarrying(here, gameFunctions.IsMountOrSprintBlocked()))
                 options = CarryOptions;
             else if (KeepsGuise(here, gameFunctions.HasStatus(EStatus.Guise), Task.Walk))
-                options = Task.OnFoot ? GuiseOptions with { MinMountDistance = OnFootOptions.MinMountDistance } : GuiseOptions;
+                options = GuiseOptions;
             // Follow steps fail when you outrun the NPC.
-            else if (WalksHere(Task.Walk, Task.OnFoot, here))
-                options = Task.Walk ? WalkOptions : OnFootOptions;
+            else if (Task.Walk && here)
+                options = WalkOptions;
             if (Task.StayInZone)
                 options = (options ?? new()) with { UseAetherytes = false, UseWarps = false, UseChocoboPorter = false };
             // With a position MappingTheRealm only looks for the id on the way.
@@ -335,8 +338,6 @@ internal static class Travel
             objectTable[0] is { } player && gameFunctions.FindObjectByDataId(Task.Leader!.Value) is { } npc
                 ? Pace(Task.Position!.Value, player.Position, npc.Position)
                 : ETaskResult.StillRunning;
-
-        internal static bool WalksHere(bool walk, bool onFoot, bool inStepZone) => (walk || onFoot) && inStepZone;
 
         internal static bool UsesVesperTicket(uint targetZone, Vector3? target, uint currentZone) =>
             currentZone is not (140 or 212) && // Western Thanalan, The Waking Sands

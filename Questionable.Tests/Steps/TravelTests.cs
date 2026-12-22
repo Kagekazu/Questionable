@@ -114,6 +114,28 @@ public sealed class TravelTests
     }
 
     [Theory]
+    [InlineData(false, 1, EInteractionType.WaitForNpcAtPosition, true)]
+    [InlineData(false, 2, EInteractionType.WalkTo, true)]
+    [InlineData(false, 1, EInteractionType.WalkTo, false)]
+    [InlineData(null, 2, EInteractionType.WaitForNpcAtPosition, false)]
+    public void FollowStage_StaysWithNpc(bool? mount, int steps, EInteractionType type, bool expected)
+    {
+        QuestStep step = new() { InteractionType = type, Mount = mount };
+        QuestSequence sequence = new() { Steps = [.. Enumerable.Repeat(step, steps)] };
+
+        Assert.Equal(expected, Travel.StaysWithNpc(sequence, step));
+    }
+
+    [Fact]
+    public void TalkBetweenWalks_MayTeleport()
+    {
+        QuestStep walk = new() { InteractionType = EInteractionType.WalkTo, Mount = false };
+        QuestStep talk = new() { InteractionType = EInteractionType.Interact, Mount = false };
+
+        Assert.False(Travel.StaysWithNpc(new() { Steps = [talk, walk, walk] }, talk));
+    }
+
+    [Theory]
     [InlineData(false, false, true)]
     [InlineData(true, false, false)]
     [InlineData(false, true, false)]
@@ -176,14 +198,6 @@ public sealed class TravelTests
     [InlineData(EInteractionType.Interact, false, true)]
     public void JumpStep_ArrivesOnFoot(EInteractionType type, bool? mount, bool expected) =>
         Assert.Equal(expected, Travel.OnFoot(new QuestStep { InteractionType = type, Mount = mount }));
-
-    [Theory]
-    [InlineData(false, true, true, true)]
-    [InlineData(true, false, true, true)]
-    [InlineData(false, true, false, false)]
-    [InlineData(false, false, true, false)]
-    public void NoMountStep_WalksOnlyInItsZone(bool walk, bool onFoot, bool inStepZone, bool expected) =>
-        Assert.Equal(expected, Travel.Executor.WalksHere(walk, onFoot, inStepZone));
 
     [Theory]
     [InlineData(true, true, true, false, true)]

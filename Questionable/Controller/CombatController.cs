@@ -26,6 +26,7 @@ internal sealed class CombatController : IDisposable
     private static readonly TimeSpan NoTargetGrace = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan AmbushWait = TimeSpan.FromSeconds(15);
     private readonly ChatFunctions _chatFunctions;
+    private readonly GameFunctions _gameFunctions;
     private readonly IClientState _clientState;
 
     private readonly List<ICombatModule> _modules;
@@ -57,6 +58,7 @@ internal sealed class CombatController : IDisposable
         IClientState clientState,
         QuestFunctions questFunctions,
         ChatFunctions chatFunctions,
+        GameFunctions gameFunctions,
         IFramework framework,
         Configuration configuration,
         IDalamudPluginInterface pluginInterface,
@@ -72,6 +74,7 @@ internal sealed class CombatController : IDisposable
         _clientState = clientState;
         _questFunctions = questFunctions;
         _chatFunctions = chatFunctions;
+        _gameFunctions = gameFunctions;
         _framework = framework;
         _logger = logger;
 
@@ -195,6 +198,14 @@ internal sealed class CombatController : IDisposable
         if (_movementController.IsPathRunning ||
             _movementController.StartedAt > DateTime.Now.AddSeconds(-1))
             return EStatus.Moving;
+
+        // Combat plugins never attack from a mount (1121).
+        if (_currentFight.Rode && _condition[ConditionFlag.Mounted])
+        {
+            if (EzThrottler.Throttle("Combat.GetOff", 1000))
+                _gameFunctions.Unmount();
+            return EStatus.Moving;
+        }
 
         if (_currentFight.Data.SpawnType is EEnemySpawnType.OverworldEnemies)
         {
@@ -569,6 +580,9 @@ internal sealed class CombatController : IDisposable
 
     internal static bool ModuleWalks(bool movesPlayer, bool fate, float distance) => movesPlayer && distance <= ModuleRange(fate);
 
+    // Already mounted here means a quest's own mount, which must stay.
+    internal static bool MayRide(bool inCombat, bool mounted, bool mountBlocked) => !inCombat && !mounted && !mountBlocked;
+
     private void MoveToTarget(IGameObject gameObject)
     {
         IGameObject? player = _objectTable[0];
@@ -595,7 +609,10 @@ internal sealed class CombatController : IDisposable
             {
                 StopDistance = maxDistance + hitboxOffset - 0.25f,
                 VerticalStopDistance = float.MaxValue,
+                MayRide = MayRide(_condition[ConditionFlag.InCombat], _condition[ConditionFlag.Mounted], _gameFunctions.IsMountOrSprintBlocked()),
             };
+            if (_currentFight != null)
+                _currentFight.Rode |= options.MayRide;
             _logger.LogInformation("Moving to {TargetName} ({DataId}) to attack", gameObject.Name,
                 GameFunctions.GetBaseId(gameObject));
             _movementController.NavigateTo(EMovementType.Combat, dataId: null, gameObject.Position, options);
@@ -685,6 +702,7 @@ internal sealed class CombatController : IDisposable
         public required DateTime StartedAt { get; init; }
         public required DateTime LastDistanceCheck { get; set; }
         public ulong? LastTargetId { get; set; }
+        public bool Rode { get; set; }
         public HashSet<ulong> CountedKills { get; } = [];
         public Dictionary<int, int> KillCounts { get; } = [];
     }

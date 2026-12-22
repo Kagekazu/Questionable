@@ -42,20 +42,173 @@
     },
     {
       "Sequence": 2,
-      "Steps": []
+      "TerritoryId": 335,
+      "Steps": [
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224
+        },
+        {
+          "DataId": 1007537,
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "Comment": "Way back in after leaving the castrum"
+        },
+        {
+          "DataId": 1006567,
+          "InteractionType": "Emote",
+          "Emote": "imperialsalute",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
+        },
+        {
+          "DataId": 1006568,
+          "InteractionType": "Emote",
+          "Emote": "imperialsalute",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,8]
+        },
+        {
+          "DataId": 1006569,
+          "InteractionType": "Emote",
+          "Emote": "imperialsalute",
+          "CompletionQuestVariablesFlags": [null,null,null,null,null,4]
+        }
+      ]
     },
     {
       "Sequence": 3,
-      "Steps": []
+      "TerritoryId": 335,
+      "Steps": [
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224
+        },
+        {
+          "DataId": 1007537,
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "Comment": "Way back in after leaving the castrum"
+        },
+        {
+          "DataId": 1007611,
+          "InteractionType": "Emote",
+          "Emote": "imperialsalute"
+        }
+      ]
     },
     {
       "Sequence": 4,
-      "Steps": []
+      "TerritoryId": 335,
+      "Steps": [
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224
+        },
+        {
+          "DataId": 1007537,
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "Comment": "Way back in after leaving the castrum"
+        },
+        {
+          "DataId": 1006562,
+          "InteractionType": "Interact"
+        }
+      ]
     },
     {
       "Sequence": 5,
       "TerritoryId": 335,
       "Steps": [
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6223,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6223,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "InteractionType": "PurchaseItem",
+          "ItemId": 6224,
+          "ItemCount": 1,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "InteractionType": "EquipItem",
+          "ItemId": 6224,
+          "SkipConditions": {
+            "StepIf": {
+              "InTerritory": [335]
+            }
+          }
+        },
+        {
+          "DataId": 1007537,
+          "TerritoryId": 156,
+          "InteractionType": "Interact",
+          "TargetTerritoryId": 335,
+          "Comment": "Way back in after leaving the castrum"
+        },
         {
           "Position": [-427.75616, -0.77819824, -273.82324],
           "InteractionType": "EquipRecommended"
