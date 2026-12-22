@@ -34,8 +34,10 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     internal readonly record struct Listener(byte Stage, byte Todo, uint Id, byte Use);
 
-    internal readonly record struct StageItem(byte Stage, uint NpcId, uint ItemId, int Count, bool HighQuality, bool Materia)
+    internal readonly record struct StageItem(byte Stage, uint NpcId, uint ItemId, int Count, bool HighQuality)
     {
+        // Empty means any materia.
+        public IReadOnlyList<(uint Row, byte Grade)>? Materia { get; init; }
         public EExtendedClassJob? Job { get; init; }
         public bool Gather { get; init; }
     }
@@ -80,6 +82,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return handIns.Any(x => SourceOf(x) == null) || SupplyOf(quest).Any(x => handIns.All(y => y.ItemId != x.Item.RowId)) ||
             symbols.Any(x => x.Key.StartsWith("RITEM", StringComparison.Ordinal) && handIns.All(y => y.ItemId != x.Value));
     }
+
+    internal IEnumerable<StageItem> MeldsFor(ushort questId, byte stage) =>
+        gameData.Quests.GetRowOrDefault(0x10000u + questId) is { } quest ? HandInsOf(questId, quest).Where(x => x.Stage == stage && x.Materia != null) : [];
 
     internal Vector3? SpotOf(uint dataId, uint territoryId) => gameData.LevelSpot(dataId, territoryId);
 
@@ -162,8 +167,6 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     private EInteractionType? SourceOf(StageItem item)
     {
-        if (item.Materia)
-            return null;
         if (item.Job is null or EExtendedClassJob.DoH && _craftable.Value.Contains(item.ItemId))
             return EInteractionType.Craft;
         // The game data doesn't say how good a collectable has to be (4997).
@@ -252,7 +255,11 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 .. HandIn.Read(script)
                     .Select(x => (HandIn: x, Stage: x.Sequence == null ? null : symbols.SequenceValue(x.Sequence), ItemId: symbols.Value(x.Item) ?? 0))
                     .Where(x => x.Stage != null && wanted.Contains(x.ItemId))
-                    .Select(x => new StageItem(x.Stage!.Value, x.HandIn.Npc == null ? 0 : symbols.DataId(x.HandIn.Npc) ?? 0, x.ItemId, x.HandIn.Count, x.HandIn.HighQuality, x.HandIn.NeedsMateria) { Gather = gatherer })
+                    .Select(x => new StageItem(x.Stage!.Value, x.HandIn.Npc == null ? 0 : symbols.DataId(x.HandIn.Npc) ?? 0, x.ItemId, x.HandIn.Count, x.HandIn.HighQuality)
+                    {
+                        Gather = gatherer,
+                        Materia = x.HandIn.NeedsMateria ? x.HandIn.Materia : null,
+                    })
                     .SelectMany(x => x.ItemId == JobItem ? PerJob(x, quest) : [x]),
             ];
     }

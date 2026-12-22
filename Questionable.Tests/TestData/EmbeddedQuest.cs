@@ -59,7 +59,7 @@ public sealed class EmbeddedQuest
             .Select(x => x.Type switch
             {
                 EInteractionType.Craft or EInteractionType.Gather or EInteractionType.Fish =>
-                    StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true, false) { Job = x.Job }, x.Type, x.Territory),
+                    StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true) { Job = x.Job }, x.Type, x.Territory),
                 EInteractionType.CreateGearset or EInteractionType.EquipRecommended or EInteractionType.UpdateGearset =>
                     StageTargets.Gear(x.Type, x.Territory),
                 EInteractionType.EquipItem =>

@@ -1,7 +1,6 @@
 [
   {"Quest": 213, "Check": "sequence", "Seq": 4, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 432, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
-  {"Quest": 539, "Check": "sequence", "Seq": 4, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 697, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 699, "Check": "sequence", "Seq": 1, "Reason": "Leftover sequence the game's script doesn't have; never reached"},
   {"Quest": 825, "Check": "sequence", "Seq": 2, "Reason": "Leftover sequence the game's script doesn't have; never reached"},

@@ -2,7 +2,8 @@ using Questionable.AutoGen.Lua;
 
 namespace Questionable.AutoGen.Analysis;
 
-internal sealed record HandIn(string? Sequence, string? Npc, string Item, int Count, bool HighQuality, IReadOnlyList<uint> Materia, bool AnyMateria)
+internal sealed record HandIn(string? Sequence, string? Npc, string Item, int Count, bool HighQuality,
+    IReadOnlyList<(uint Row, byte Grade)> Materia, bool AnyMateria)
 {
     internal bool NeedsMateria => AnyMateria || Materia.Count > 0;
 
@@ -64,10 +65,10 @@ internal sealed record HandIn(string? Sequence, string? Npc, string Item, int Co
 
                 if (values.Count == 14 && values[0] is string item)
                 {
-                    List<uint> materia = [];
+                    List<(uint, byte)> materia = [];
                     for (int m = 3; m < 13; m += 2)
                         if (Number(values[m]) is > 0 and var id)
-                            materia.Add(id);
+                            materia.Add((id, (byte)Number(values[m + 1])));
                     yield return new(sequence, npc, item, (int)Number(values[1]), values[2] is true, materia, Number(values[13]) > 0);
                 }
             }

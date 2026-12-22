@@ -91,6 +91,7 @@ internal static class ServiceCollectionExtensions
         serviceCollection.AddTaskFactoryAndExecutor<Gather.Task, Gather.Factory, Gather.Executor>();
         serviceCollection
             .AddTaskFactoryAndExecutor<WaitAtStart.WaitDelay, WaitAtStart.Factory, WaitAtStart.WaitDelayExecutor>();
+        serviceCollection.AddTaskFactoryAndExecutor<Meld.Task, Meld.Factory, Meld.Executor>();
         serviceCollection.AddTaskFactory<AttuneNearby.Factory>();
         serviceCollection.AddTaskExecutor<AttuneNearby.Done, AttuneNearby.DoneExecutor>();
         serviceCollection.AddTaskFactoryAndExecutor<MoveTo.Task, MoveTo.Factory, MoveTo.Executor>();

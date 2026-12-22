@@ -21,21 +21,6 @@
         {
           "DataId": 1003075,
           "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Instruction",
-          "Comment": "Get a Champion's Lance melded with two Grade III Savage Aim Materia, then start Questionable again",
-          "ItemId": 1879,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
-        },
-        {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
           "InteractionType": "Interact"
         }
       ]
@@ -238,19 +223,15 @@
       "TerritoryId": 154,
       "Steps": [
         {
-          "DataId": 1003075,
-          "Position": [440.60822, -0.9374456, -63.35452],
-          "InteractionType": "Instruction",
-          "Comment": "Get a Radz-at-Han Quenching Oil, then start Questionable again",
+          "TerritoryId": 156,
+          "DataId": 1008119,
+          "InteractionType": "PurchaseItem",
+          "PurchaseMenu": {
+            "ExcelSheet": "SpecialShop",
+            "Key": 1769781
+          },
           "ItemId": 6267,
-          "ItemCount": 1,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": false
-              }
-            }
-          }
+          "ItemCount": 1
         },
         {
           "DataId": 1003075,

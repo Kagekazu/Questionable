@@ -141,7 +141,7 @@ public sealed class StageTargetsTests
     {
         StageTargets.StageItem[] items =
         [
-            new(2, 100, 10, 1, false, false), new(2, 100, 10, 2, true, false), new(3, 101, 10, 1, false, false), new(3, 101, 11, 1, false, false),
+            new(2, 100, 10, 1, false), new(2, 100, 10, 2, true), new(3, 101, 10, 1, false), new(3, 101, 11, 1, false),
         ];
 
         Assert.Equal([(10u, 3, true)], StageTargets.ToGet(2, items, _ => true).Select(x => (x.ItemId, x.Count, x.HighQuality)));
@@ -157,9 +157,9 @@ public sealed class StageTargetsTests
             other = new(EInteractionType.Interact, 102, 140, default) { Todo = 1 };
         StageTarget[] all = [bystander, taker, other];
 
-        Assert.Equal([taker, other], StageTargets.Receivers(all, [new(2, 100, 10, 1, false, false)]));
+        Assert.Equal([taker, other], StageTargets.Receivers(all, [new(2, 100, 10, 1, false)]));
         Assert.Equal(all, StageTargets.Receivers(all, []));
-        Assert.Equal(all, StageTargets.Receivers(all, [new(2, 999, 10, 1, false, false)]));
+        Assert.Equal(all, StageTargets.Receivers(all, [new(2, 999, 10, 1, false)]));
     }
 
     [Theory]
@@ -168,7 +168,7 @@ public sealed class StageTargetsTests
     [InlineData(EInteractionType.Gather, null)]
     public void GatheredItem_AsksItsJob(EInteractionType source, EExtendedClassJob? job)
     {
-        QuestStep step = StageTargets.Get(new(2, 100, 10, 3, false, false) { Job = job, Gather = true }, source, 140).Setup!;
+        QuestStep step = StageTargets.Get(new(2, 100, 10, 3, false) { Job = job, Gather = true }, source, 140).Setup!;
 
         Assert.Equal((source, null), (step.InteractionType, step.ItemId));
         Assert.Equal([(10u, 3)], step.ItemsToGather.Select(x => (x.ItemId, x.ItemCount)));
@@ -218,8 +218,8 @@ public sealed class StageTargetsTests
         StageTargets.Listener taker = new(1, 0, 100, 1), bystander = new(1, 0, 101, 1), other = new(1, 1, 102, 1), later = new(255, 0, 101, 1);
         StageTargets.Listener[] all = [taker, bystander, other, later];
 
-        Assert.Equal([taker, other, later], StageTargets.Takers(1, [new(1, 100, 10, 1, false, false)], all));
+        Assert.Equal([taker, other, later], StageTargets.Takers(1, [new(1, 100, 10, 1, false)], all));
         Assert.Equal(all, StageTargets.Takers(1, [], all));
-        Assert.Equal(all, StageTargets.Takers(1, [new(1, 999, 10, 1, false, false)], all));
+        Assert.Equal(all, StageTargets.Takers(1, [new(1, 999, 10, 1, false)], all));
     }
 }
