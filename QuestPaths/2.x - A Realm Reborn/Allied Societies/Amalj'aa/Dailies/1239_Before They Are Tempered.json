@@ -106,63 +106,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 146,
-      "Steps": [
-        {
-          "DataId": 2003121,
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 3},{"High": 4}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
-        },
-        {
-          "DataId": 2003122,
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 2},{"High": 4}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 1}]
-        },
-        {
-          "DataId": 2003119,
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 3}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-        },
-        {
-          "DataId": 2003123,
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 3},{"High": 5}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"Low": 8}]
-        },
-        {
-          "DataId": 2003120,
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 2},{"High": 4},{"High": 5}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
-        },
-        {
-          "DataId": 2003124,
-          "InteractionType": "UseItem",
-          "ItemId": 2001171,
-          "RequiredQuestVariables": [null,null,null,null,[
-            {"High": 1},{"High": 2},{"High": 5}
-            ],null],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"Low": 4}]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

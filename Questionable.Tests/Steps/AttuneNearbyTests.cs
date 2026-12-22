@@ -115,4 +115,11 @@ public sealed class AttuneNearbyTests
     [InlineData(EInteractionType.AttuneAetheryte, false)]
     public void Steps_ThatMayDetour(EInteractionType type, bool expected) =>
         Assert.Equal(expected, AttuneNearby.Allowed(new QuestSequence(), new QuestStep { InteractionType = type }));
+
+    [Theory]
+    [InlineData(EAction.StarlightBell, false)]
+    [InlineData(EAction.Cure, true)]
+    public void MountAction_NoDetour(EAction action, bool expected) =>
+        Assert.Equal(expected, AttuneNearby.Allowed(new QuestSequence(),
+            new QuestStep { InteractionType = EInteractionType.Action, Action = action }));
 }

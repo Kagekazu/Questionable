@@ -23,6 +23,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     private readonly ConcurrentDictionary<ushort, QuestScriptAnalysis> _scripts = [];
     private readonly ConcurrentDictionary<ushort, ProgressBits?> _bits = [];
+    private readonly ConcurrentDictionary<ushort, RandomTargets?> _random = [];
     private readonly ConcurrentDictionary<ushort, IReadOnlyList<StageItem>> _handIns = [];
     private readonly Lazy<HashSet<uint>> _craftable = new(() =>
         [.. gameData.GameData.GetExcelSheet<Recipe>()!.Select(x => x.ItemResult.RowId).Where(x => x != 0)]);
@@ -100,6 +101,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
         found = Counted(Receivers(found, items), todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0,
             target => BitsOf(questId, quest)?.Of(stage, target));
+        if (RandomOf(questId, quest) is { } random)
+            found = [.. found.Select(x => x with { Rolls = random.Of(stage, x.DataId) })];
         // Crafters get their materials from the stage's other NPC first (3103, 3105).
         IEnumerable<StageTarget> suppliers = items.Any(x => x.Job == EExtendedClassJob.DoH)
             ? Listed(questId, quest, stage, []).Where(x => found.All(y => y.DataId != x.DataId)).Select(Supplier) : [];
@@ -381,6 +384,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         return bits;
     }
 
+    private RandomTargets? RandomOf(ushort questId, ExcelQuest quest)
+    {
+        if (!_random.TryGetValue(questId, out RandomTargets? random))
+            _random[questId] = random = gameData.LoadScript(quest, out _) is { } script ? RandomTargets.From(script, QuestSymbols.From(quest)) : null;
+        return random;
+    }
+
     private uint? ScriptTarget(ushort questId, ExcelQuest quest, byte stage)
     {
         QuestSymbols symbols = QuestSymbols.From(quest);
@@ -526,6 +536,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
     public bool EntersZone { get; init; }
     public QuestStep? Setup { get; init; }
     public ProgressBits.Tick? Progress { get; init; }
+    public IList<IList<QuestWorkValue>?>? Rolls { get; init; }
 
     internal StageTarget With(Use use) => use.Kind switch
     {
@@ -558,6 +569,7 @@ internal readonly record struct StageTarget(EInteractionType Type, uint DataId, 
         ChatMessage = SayKey == null ? null : new ChatMessage { Key = SayKey },
         EnemySpawnType = Spawn,
         KillEnemyDataIds = [.. Enemies ?? []],
+        RequiredQuestVariables = Rolls ?? [],
         DutyOptions = Duty is { } duty ? new DutyOptions { ContentFinderConditionId = duty, Enabled = !Manual } : null,
     };
 }

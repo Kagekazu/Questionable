@@ -207,6 +207,20 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void RandomTargets_ReadFromGame()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        QuestRoot root = Root("""{"Sequence":1,"Steps":[]}""");
+        Assert.True(ImplicitSteps.Fill(root, x => stages.For(1234, x)));
+
+        QuestStep step = root.QuestSequence[0].Steps.Single(x => x.DataId == 2003022);
+        Assert.Equal(6, step.RequiredQuestVariables.Count);
+        Assert.Equal([(null, (byte?)2), (null, (byte?)3), (null, (byte?)5)], step.RequiredQuestVariables[1]!.Select(x => (x.High, x.Low)));
+    }
+
+    [GameDataFact]
     public void Companions_LeftOutInGame()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(

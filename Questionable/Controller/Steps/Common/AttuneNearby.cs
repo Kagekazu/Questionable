@@ -25,7 +25,8 @@ internal static class AttuneNearby
 
     // Steps that follow or wait for someone, or hand over control, must not walk off.
     internal static bool Allowed(QuestSequence sequence, QuestStep step) =>
-        !Travel.Follows(step) && !Travel.Escorts(sequence) && step.InteractionType is not (EInteractionType.WalkTo or
+        !Travel.Follows(step) && !Travel.Escorts(sequence) && step.Action?.RequiresMount() != true &&
+        step.InteractionType is not (EInteractionType.WalkTo or
             EInteractionType.Jump or EInteractionType.WaitForNpcAtPosition or EInteractionType.WaitForObjectAtPosition or
             EInteractionType.WaitForManualProgress or EInteractionType.Instruction or EInteractionType.Snipe or EInteractionType.Duty or
             EInteractionType.SinglePlayerDuty or EInteractionType.Dive or EInteractionType.AttuneAetheryte or
