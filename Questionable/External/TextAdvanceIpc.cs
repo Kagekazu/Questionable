@@ -1,3 +1,5 @@
+using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Questionable.Controller.GameUi;
 
@@ -26,6 +28,7 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
     private readonly ICondition _condition;
     private readonly GameGuiAdapter _gameGui;
     private DateTime? _sceneSince;
+    private DateTime? _handOverSince;
     private bool _warnedPaused;
     private DateTime? _pausedSince;
     private readonly EzIPCDisposalToken[] _disposalTokens;
@@ -108,9 +111,11 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
             }
 
             WarnIfPaused();
+            HandOverInCutscene();
         }
         else
         {
+            _handOverSince = null;
             _warnedPaused = false;
             _pausedSince = null;
             if (_hasControl)
@@ -137,6 +142,30 @@ internal sealed class TextAdvanceIpc : Ipc, IDisposable
 
     internal static bool HoldsSkip(TimeSpan? playing, bool fading) =>
         fading || playing is not { } time || time < TimeSpan.FromSeconds(3);
+
+    // TextAdvance never presses Hand Over while Dalamud hides plugin windows in a cutscene (2213).
+    private unsafe void HandOverInCutscene()
+    {
+        if (!_hasControl || _stopRequests.Count > 0 || !_pluginInterface.UiBuilder.CutsceneActive ||
+            !_gameGui.TryGetAddonByName("Request", out AddonRequest* request) ||
+            !AddonUtils.IsAddonReady(&request->AtkUnitBase) ||
+            request->HandOverButton == null || !request->HandOverButton->IsEnabled)
+        {
+            _handOverSince = null;
+            return;
+        }
+
+        _handOverSince ??= DateTime.Now;
+        if (!PressesHandOver(DateTime.Now - _handOverSince.Value))
+            return;
+
+        _handOverSince = null;
+        _logger.LogInformation("Pressing Hand Over in a cutscene");
+        new AddonMaster.Request((nint)request).HandOver();
+    }
+
+    // TextAdvance goes first: with windows shown in cutscenes it does press.
+    internal static bool PressesHandOver(TimeSpan enabled) => enabled >= TimeSpan.FromSeconds(1);
 
     // Another plugin can pause TextAdvance even while Questionable controls it.
     private void WarnIfPaused()

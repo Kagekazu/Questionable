@@ -14,31 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "$": "Northwest",
-          "DataId": 2006151,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            81
-          ],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "$": "East",
-          "DataId": 2006150,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "$": "Southwest",
-          "DataId": 2006149,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

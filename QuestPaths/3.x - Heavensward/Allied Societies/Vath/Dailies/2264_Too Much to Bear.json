@@ -10,28 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006872,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [5546],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 4}]
-        },
-        {
-          "DataId": 2006871,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 8}]
-        },
-        {
-          "DataId": 2006873,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [5546],
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,{"High": 2}]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

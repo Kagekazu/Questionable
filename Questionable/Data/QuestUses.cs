@@ -29,7 +29,7 @@ internal sealed class QuestUses(QuestGameData gameData)
         return _cache[questId] = quest is { } row ? Read(row) : [];
     }
 
-    internal IReadOnlyList<uint> Enemies(ushort questId, byte sequence)
+    internal IReadOnlyList<uint> Enemies(ushort questId, IEnumerable<uint> listeners)
     {
         if (gameData.Quests.GetRowOrDefault(0x10000u + questId) is not { } quest)
             return [];
@@ -41,7 +41,7 @@ internal sealed class QuestUses(QuestGameData gameData)
                 enemies[value] = gameData.FindLevel(value) is { Type: 9, Object.RowId: > 0 } level ? level.Object.RowId : value;
         }
 
-        return Enemies(quest.QuestListenerParams.Where(x => x.ActorSpawnSeq == sequence).Select(x => x.Listener), enemies);
+        return Enemies(listeners, enemies);
     }
 
     // The sheet lists an enemy by its Level row or by its own id, whichever the quest's symbol holds.

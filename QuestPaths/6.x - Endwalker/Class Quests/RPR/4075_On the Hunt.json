@@ -13,31 +13,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 2011694,
-          "InteractionType": "UseItem",
-          "ItemId": 2003077,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 2011693,
-          "InteractionType": "UseItem",
-          "ItemId": 2003077,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        },
-        {
-          "DataId": 2011546,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterItemUse",
-          "KillEnemyDataIds": [
-            14028
-          ],
-          "ItemId": 2003077,
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

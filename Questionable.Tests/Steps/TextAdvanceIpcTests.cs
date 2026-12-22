@@ -44,6 +44,12 @@ public sealed class TextAdvanceIpcTests
     public void AutoComplete_WithoutQuest() => Assert.True(TextAdvanceIpc.CompletesQuestHere(null, false));
 
     [Theory]
+    [InlineData(0.1, false)]
+    [InlineData(1.0, true)]
+    public void HandOver_LeavesTextAdvanceFirst(double enabled, bool expected) =>
+        Assert.Equal(expected, TextAdvanceIpc.PressesHandOver(TimeSpan.FromSeconds(enabled)));
+
+    [Theory]
     [InlineData(null, false, true)]
     [InlineData(1.5, false, true)]
     [InlineData(3.0, false, false)]

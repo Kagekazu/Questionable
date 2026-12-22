@@ -20,33 +20,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 959,
-      "Steps": [
-        {
-          "DataId": 2012338,
-          "Position": [700.19055, 135.21008, 229.48035],
-          "InteractionType": "Interact",
-          "$.1": "QuestVariables if done first: 17 0 0 0 0 32",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32]
-        },
-        {
-          "DataId": 1041125,
-          "Position": [735.5, 151.08012, 189.01343],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            14050
-          ],
-          "$.1": "QuestVariables if done after [1]: 33 1 0 0 0 160",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1041124,
-          "Position": [663.6301, 128.48961, 188.18945],
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

@@ -156,15 +156,15 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         };
         Func<uint, Use> useOf = id => uses.For(questId).FirstOrDefault(x => x.Sequence == stage && x.DataId == id);
         IReadOnlyList<StageTarget> found = Read(stage, quest.TargetEnd.RowId, listeners, markers, placements, useOf,
-            () => uses.Enemies(questId, stage));
+            x => uses.Enemies(questId, x));
         // One companion without a clear spot would leave the whole stage unread (111).
         if (found.Count == 0 && WithoutCompanions(stage, listeners, id => BitsOf(questId, quest)?.Of(stage, id),
                 todo => todo < quest.TodoParams.Count ? quest.TodoParams[todo].ToDoQty : 0) is { Count: > 0 } counted)
-            found = Read(stage, quest.TargetEnd.RowId, counted, markers, placements, useOf, () => uses.Enemies(questId, stage));
+            found = Read(stage, quest.TargetEnd.RowId, counted, markers, placements, useOf, x => uses.Enemies(questId, x));
 
         // For some stages the sheet lists no target, but the quest's script names one.
         return found.Count == 0 && ScriptTarget(questId, quest, stage) is { } target
-            ? Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, () => [])
+            ? Read(stage, quest.TargetEnd.RowId, ScriptListeners(stage, target, listeners, useOf(target)), markers, placements, useOf, _ => [])
             : found;
     }
 
@@ -440,11 +440,11 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
 
     internal static IReadOnlyList<StageTarget> Read(byte stage, uint turnIn, IReadOnlyList<Listener> listeners,
         IReadOnlyList<Marker> markers, Func<uint, IReadOnlyList<Marker>> placements, Func<uint, Use> useOf,
-        Func<IReadOnlyList<uint>> enemiesOf)
+        Func<IEnumerable<uint>, IReadOnlyList<uint>> enemiesOf)
     {
         Listener[] here = [.. listeners.Where(x => x.Stage == stage && x.Id != 0)];
         Marker[] stageMarkers = [.. markers.Where(x => x.Stage == stage).Distinct()];
-        IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) && !IsAmbush(here) ? enemiesOf() : [];
+        IReadOnlyList<uint> enemies = stage != 255 && here.Any(x => IsEnemy(x.Id)) && !IsAmbush(here) ? enemiesOf(here.Select(x => x.Id)) : [];
         Listener[] wanted = [.. here.Where(x => x.Todo != Bystander)];
         Listener[] objects = [.. wanted.Where(x => enemies.Count == 0 || !IsEnemy(x.Id))];
         if (objects.Any(x => x.Id == ZoneEntered))
@@ -464,6 +464,9 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             return Area(objects, stageMarkers, enemies) is { } area ? [area] : [];
 
         List<StageTarget> targets = [];
+        ILookup<uint, uint> spotEnemies = EnemiesBySpot(here);
+        bool sameForAll = enemies.Count == 0 || !objects.DistinctBy(x => x.Id).Skip(1).Any() ||
+            enemiesOf(objects.SelectMany(x => spotEnemies[x.Id])).Count < enemies.Count;
         foreach (var target in objects.GroupBy(x => x.Id))
         {
             if (target.Key is < FirstNpc or >= FirstLevel || PlaceOf(target.Key, stageMarkers, placements) is not { } place)
@@ -478,7 +481,8 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
                 found = found.With(use);
             }
 
-            targets.Add(enemies.Count > 0 ? found.Fight(enemies) : found);
+            IReadOnlyList<uint> own = sameForAll ? enemies : enemiesOf(spotEnemies[target.Key]);
+            targets.Add(own.Count > 0 ? found.Fight(own) : found);
         }
 
         if (targets.Count > MaxFlags || (stage == 255 && targets.TrueForAll(x => x.Type != EInteractionType.CompleteQuest)))
@@ -491,6 +495,22 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         here.Any(x => x.Id >= FirstTrigger) &&
         here.Where(x => IsEnemy(x.Id) || x.Id >= FirstTrigger).All(x => x.Todo == Bystander) &&
         here.Any(x => x is { Todo: not Bystander, Id: >= FirstNpc and < FirstLevel });
+
+    // Each enemy is listed after the target it guards (1709).
+    private static ILookup<uint, uint> EnemiesBySpot(Listener[] here)
+    {
+        List<(uint Spot, uint Enemy)> found = [];
+        uint spot = 0;
+        foreach (uint id in here.Select(x => x.Id))
+        {
+            if (IsEnemy(id))
+                found.Add((spot, id));
+            else
+                spot = id;
+        }
+
+        return found.ToLookup(x => x.Spot, x => x.Enemy);
+    }
 
     private static bool IsEnemy(uint id) => id is < FirstNpc or (>= FirstLevel and < FirstTrigger);
 

@@ -25,6 +25,7 @@
 - Bug fix: In the anima weapon quests, Questionable now keeps the relic weapon equipped where the quest needs it, such as in the dungeons of "Toughening Up", and puts your own weapon back on for the hand-in. -Kage
 - Bug fix: Questionable no longer goes off to collect free job gear when it was asked to do just one quest, for example by another plugin. -Kage
 - Bug fix: Questionable no longer gets held up at the chocobo porter in Gridania, Limsa Lominsa or Ul'dah when it also offers you a quest. -Kage
+- Bug fix: Questionable no longer stands still when someone asks for your items in the middle of a cutscene. It now presses Hand Over there too. -Kage
 - Bug fix: Questionable no longer stands still in a quest battle when you press Start while the game is already asking you to enter it. -Kage
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage
 - Bug fix: Questionable no longer stands still when an NPC first offers to complete another quest you finished. It now hands that quest in and carries on. -Kage

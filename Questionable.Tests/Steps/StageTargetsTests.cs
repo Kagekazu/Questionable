@@ -16,7 +16,8 @@ public sealed class StageTargetsTests
 
     private static IReadOnlyList<StageTarget> Find(Listener[] listeners, Marker[] markers, Marker[]? placements = null,
         Use use = default, byte stage = 2, uint turnIn = Npc, uint[]? enemies = null) =>
-        Read(stage, turnIn, listeners, markers, id => [.. (placements ?? []).Where(x => x.Id == id)], _ => use, () => enemies ?? []);
+        Read(stage, turnIn, listeners, markers, id => [.. (placements ?? []).Where(x => x.Id == id)], _ => use,
+            x => [.. x.Intersect(enemies ?? [])]);
 
     [Fact]
     public void OneTalkOneMarker_Found() =>
@@ -55,6 +56,21 @@ public sealed class StageTargetsTests
         Assert.Equal((EInteractionType.Combat, EEnemySpawnType.AfterInteraction, Npc), (target.Type, target.Spawn!.Value, target.DataId));
         Assert.Equal([300u], target.ToStep().KillEnemyDataIds);
     }
+
+    [Fact]
+    public void SeveralSpots_FightOwnEnemies()
+    {
+        IReadOnlyList<StageTarget> found = Find([new(2, 0, Npc, 1), new(2, 255, 300, 5), new(2, 0, Other, 1)],
+            [new(2, Npc, 132, Here), new(2, Other, 132, There)], enemies: [300]);
+
+        Assert.Equal([(Npc, 1), (Other, 0)], found.Select(x => (x.DataId, x.ToStep().KillEnemyDataIds.Count)));
+        Assert.Equal([EInteractionType.Combat, EInteractionType.Interact], found.Select(x => x.Type));
+    }
+
+    [Fact]
+    public void EnemyWithoutSpot_KeptEverywhere() =>
+        Assert.All(Find([new(2, 255, 301, 5), new(2, 0, Npc, 1), new(2, 255, 300, 5), new(2, 0, Other, 1)],
+            [new(2, Npc, 132, Here), new(2, Other, 132, There)], enemies: [300, 301]), x => Assert.Equal([301u, 300u], x.Enemies!));
 
     [Theory]
     [InlineData(5, 5)]
