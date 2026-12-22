@@ -117,8 +117,8 @@
               "NameId": 1829,
               "MinimumKillCount": 8,
               "CompletionQuestVariablesFlags": [
-                { "Low": 8 },
                 null,
+                { "Low": 8 },
                 null,
                 null,
                 null,
@@ -130,8 +130,8 @@
               "NameId": 1828,
               "MinimumKillCount": 8,
               "CompletionQuestVariablesFlags": [
+                { "Low": 8 },
                 null,
-                { "High": 8 },
                 null,
                 null,
                 null,
@@ -144,7 +144,7 @@
               "MinimumKillCount": 8,
               "CompletionQuestVariablesFlags": [
                 null,
-                { "Low": 8 },
+                { "High": 8 },
                 null,
                 null,
                 null,
