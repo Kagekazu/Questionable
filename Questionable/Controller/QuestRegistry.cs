@@ -31,6 +31,8 @@ internal sealed class QuestRegistry : IDisposable
     private readonly AetherCurrentData _aetherCurrents;
     private readonly TerritoryData _territoryData;
     private CancellationTokenSource? _projectLoad;
+    private List<Ready>? _untested;
+    private bool _showsUntested;
 
     public QuestRegistry(
         IDalamudPluginInterface pluginInterface,
@@ -81,6 +83,7 @@ internal sealed class QuestRegistry : IDisposable
     {
         _projectLoad?.Cancel();
         _projectLoad = null;
+        _untested = null;
         _questValidator.Reset();
         _quests.Clear();
         _cfcSteps.Clear();
@@ -137,14 +140,15 @@ internal sealed class QuestRegistry : IDisposable
         _logger.LogError(e, "Failed to load all quests from user directory (some may have been successfully loaded)");
 
     // Written paths and the checked list always win.
-    private void AddUntested(List<Ready>? filled = null)
+    private void AddUntested()
     {
-        if (!_configuration.General.TryQuestsWithoutPath || _projectLoad != null ||
+        _showsUntested = _configuration.General.TryQuestsWithoutPath;
+        if (!_showsUntested || _projectLoad != null ||
             _quests.Values.All(x => x.Source is Quest.ESource.UserDirectory or Quest.ESource.Assembly))
             return;
 
         int count = 0;
-        foreach (Ready quest in filled ?? Untested(_quests.ContainsKey))
+        foreach (Ready quest in _untested ??= Untested(_quests.ContainsKey))
         {
             if (_quests.ContainsKey(quest.Id))
                 continue;
@@ -206,17 +210,27 @@ internal sealed class QuestRegistry : IDisposable
         }
     }
 
-    public void UpdateUntested()
+    // Logging in, switching profiles and other plugins all change the setting.
+    public void Update()
+    {
+        if (_projectLoad == null && _showsUntested != _configuration.General.TryQuestsWithoutPath)
+            UpdateUntested();
+    }
+
+    private void UpdateUntested()
     {
         foreach (ElementId id in _quests.Values.Where(x => x.Source == Quest.ESource.GameData).Select(x => x.Id).ToList())
             _quests.Remove(id);
         AddUntested();
+        _cfcSteps.Clear();
+        _lowPriorityCfcQuests.Clear();
+        LoadCfcIds();
         Reloaded?.Invoke(this, EventArgs.Empty);
     }
 
-    private void FinishReload(List<Ready>? untested = null)
+    private void FinishReload()
     {
-        AddUntested(untested);
+        AddUntested();
         AddCurrentZones();
         LoadCfcIds();
         ValidateQuests();
@@ -300,7 +314,7 @@ internal sealed class QuestRegistry : IDisposable
                 }
 
                 HashSet<ElementId> known = [.. listed.Select(x => x.Id), .. quests.Select(x => x.QuestId)];
-                List<Ready>? untested = _configuration.General.TryQuestsWithoutPath ? Untested(known.Contains, token) : null;
+                List<Ready> untested = Untested(known.Contains, token);
                 await _framework.RunOnFrameworkThread(() => ApplyProject(listed, quests, untested, load)).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
@@ -350,7 +364,7 @@ internal sealed class QuestRegistry : IDisposable
             ReadDirectory(childDirectory, quests, token);
     }
 
-    private void ApplyProject(List<Ready> listed, List<ParsedQuest> quests, List<Ready>? untested, CancellationTokenSource load)
+    private void ApplyProject(List<Ready> listed, List<ParsedQuest> quests, List<Ready> untested, CancellationTokenSource load)
     {
         if (_projectLoad != load || load.IsCancellationRequested)
             return;
@@ -364,7 +378,8 @@ internal sealed class QuestRegistry : IDisposable
         _logger.LogInformation("Loaded {Count} quests from project directory ({Files} path files, {Listed} from game data)",
             listed.Count + quests.Count, quests.Count, listed.Count);
         LoadFromUserDirectory();
-        FinishReload(untested);
+        _untested = untested;
+        FinishReload();
     }
 
     private bool LoadFromBundle()
@@ -467,7 +482,7 @@ internal sealed class QuestRegistry : IDisposable
 
     internal sealed record ParsedQuest(ElementId QuestId, JsonNode Node, QuestRoot Root);
 
-    private sealed record Ready(ElementId Id, QuestRoot Root, IQuestInfo Info, Func<byte, IReadOnlyList<ushort>>? PickUps = null);
+    internal sealed record Ready(ElementId Id, QuestRoot Root, IQuestInfo Info, Func<byte, IReadOnlyList<ushort>>? PickUps = null);
 
     private static ParsedQuest? ParseQuest(string fileName, Stream stream)
     {

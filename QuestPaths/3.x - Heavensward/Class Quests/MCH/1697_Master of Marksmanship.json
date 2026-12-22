@@ -5,36 +5,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 180,
-      "Steps": [
-        {
-          "InteractionType": "EquipItem",
-          "ItemId": 10462,
-          "SkipConditions": {
-            "StepIf": {
-              "Item": {
-                "NotInInventory": true
-              }
-            }
-          }
-        },
-        {
-          "InteractionType": "CreateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "EquipRecommended",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "InteractionType": "UpdateGearset",
-          "SkipConditions": {"StepIf": {"ExtraCondition": "NewGamePlus"}}
-        },
-        {
-          "DataId": 1014739,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

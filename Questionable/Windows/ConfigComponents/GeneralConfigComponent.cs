@@ -504,11 +504,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
 
             DrawSwitch(_L("Try quests without a path"),
                 () => Configuration.General.TryQuestsWithoutPath,
-                value =>
-                {
-                    Configuration.General.TryQuestsWithoutPath = value;
-                    _questRegistry.UpdateUntested();
-                },
+                value => Configuration.General.TryQuestsWithoutPath = value,
                 _L("Also does quests nobody has made a path for, when the game's own data says clearly what to do. Nobody has tested these, so stay at your keyboard; the journal marks them with a flask. Quests with duties, quest battles or items to bring stay out."));
         }
     }

@@ -62,6 +62,9 @@ public sealed class EmbeddedQuest
                     StageTargets.Get(new(x.Seq, 0, x.Item!.Value, x.Count!.Value, x.HQ == true, false) { Job = x.Job }, x.Type, x.Territory),
                 EInteractionType.CreateGearset or EInteractionType.EquipRecommended or EInteractionType.UpdateGearset =>
                     StageTargets.Gear(x.Type, x.Territory),
+                EInteractionType.EquipItem =>
+                    StageTargets.Owned(x.Type, x.Item!.Value, x.Territory, quest.Filled.Any(y => y.Seq == stage && y.Type == EInteractionType.CreateGearset)),
+                EInteractionType.UseItem when stage == 0 => StageTargets.Owned(x.Type, x.Item!.Value, x.Territory, skipMissing: true),
                 _ => Target(x),
             })]);
         return root;

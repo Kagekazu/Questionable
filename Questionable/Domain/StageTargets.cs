@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 using Questionable.AutoGen;
 using Questionable.AutoGen.Analysis;
@@ -100,7 +101,7 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         uint zone = found[0].TerritoryId;
         return
         [
-            .. Setup(quest, stage, zone), .. suppliers, .. GatheringGear(quest, items, zone),
+            .. Setup(quest, stage, zone), .. stage == 0 ? FirstGear(quest, zone) : [], .. suppliers, .. GatheringGear(quest, items, zone),
             .. items.Select(x => Get(x, SourceOf(x)!.Value, zone)), .. found,
         ];
     }
@@ -282,6 +283,59 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
             ? [.. new[] { EInteractionType.CreateGearset, EInteractionType.EquipRecommended, EInteractionType.UpdateGearset }
                 .Select(x => Gear(x, territoryId))]
             : [];
+
+    // The quest before hands out the first weapon of a class, or the crystal of a job, that nobody had until then (205, 1050).
+    private StageTarget[] FirstGear(ExcelQuest quest, uint territoryId)
+    {
+        if (QuestInfoUtils.AsList(quest.ClassJobCategory0.ValueNullable) is not [var job] ||
+            quest.PreviousQuest.Where(x => x.RowId != 0).Select(x => x.ValueNullable).FirstOrDefault() is not { } previous)
+            return [];
+
+        IReadOnlyList<Job> before = QuestInfoUtils.AsList(previous.ClassJobCategory0.ValueNullable);
+        if (before is [var same] && same == job)
+            return [];
+
+        ExcelSheet<Item> items = gameData.GameData.GetExcelSheet<Item>()!;
+        Item[] rewards = [.. previous.Reward.Where(x => x.RowId != 0).Select(x => items.GetRowOrDefault(x.RowId)).OfType<Item>()];
+        uint weapon = rewards.Cast<Item?>()
+            .FirstOrDefault(x => x is { EquipSlotCategory.RowId: 1 or 13, ClassJobCategory.ValueNullable: { } wearers } && wearers.IsJobInCategory(job))?.RowId ?? 0;
+        if (weapon != 0)
+            return NewGear(weapon, territoryId, newSet: true, [.. rewards.Where(ItemReward.IsValidCoffer).Select(x => x.RowId)]);
+
+        // Any other quest for the job can also be taken much later, on another job (3019).
+        if (quest.ClassJobRequired.RowId != (uint)job)
+            return [];
+
+        ExcelSheet<ClassJob> jobs = gameData.GameData.GetExcelSheet<ClassJob>()!;
+        ClassJob own = jobs.GetRow((uint)job);
+        uint parent = own.ClassJobParent.RowId;
+        return own.ItemSoulCrystal.RowId != 0 && before is [var from] && (uint)from == parent
+            ? NewGear(own.ItemSoulCrystal.RowId, territoryId, newSet: jobs.Any(x => x.ClassJobParent.RowId == parent && x.RowId != parent && x.RowId < own.RowId))
+            : [];
+    }
+
+    // The first job of a class takes over its gearset, so that one is only saved again.
+    private static StageTarget[] NewGear(uint itemId, uint territoryId, bool newSet, IReadOnlyList<uint>? coffers = null) => newSet
+        ?
+        [
+            Owned(EInteractionType.EquipItem, itemId, territoryId, skipMissing: true), Gear(EInteractionType.CreateGearset, territoryId),
+            .. (coffers ?? []).Select(x => Owned(EInteractionType.UseItem, x, territoryId, skipMissing: true)),
+            Gear(EInteractionType.EquipRecommended, territoryId), Gear(EInteractionType.UpdateGearset, territoryId),
+        ]
+        :
+        [
+            Owned(EInteractionType.EquipItem, itemId, territoryId, skipMissing: false),
+            new(EInteractionType.UpdateGearset, 0, territoryId, default) { Setup = new QuestStep(EInteractionType.UpdateGearset, null, null, territoryId) },
+        ];
+
+    internal static StageTarget Owned(EInteractionType type, uint itemId, uint territoryId, bool skipMissing) => new(type, 0, territoryId, default)
+    {
+        Setup = new QuestStep(type, null, null, territoryId)
+        {
+            ItemId = itemId,
+            SkipConditions = skipMissing ? new() { StepIf = new() { Item = new() { NotInInventory = true } } } : null,
+        },
+    };
 
     private static StageTarget[] GatheringGear(ExcelQuest quest, IReadOnlyList<StageItem> items, uint territoryId) =>
         items.Any(x => x.Gather) && quest.ClassJobCategory0.RowId is 17 or 18 // Miner, Botanist

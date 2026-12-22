@@ -1,10 +1,11 @@
+using System.Collections.Concurrent;
 using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 namespace Questionable.Domain;
 
 internal static class QuestInfoUtils
 {
-    private static readonly Dictionary<uint, IReadOnlyList<Job>> CachedClassJobs = [];
+    private static readonly ConcurrentDictionary<uint, IReadOnlyList<Job>> CachedClassJobs = [];
 
     internal static IReadOnlyList<Job> AsList(ClassJobCategory? optionalClassJobCategory)
     {

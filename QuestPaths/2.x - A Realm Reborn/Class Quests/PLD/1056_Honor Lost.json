@@ -6,21 +6,7 @@
   "QuestSequence": [
     {
       "Sequence": 0,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "TerritoryId": 137,
-          "InteractionType": "EquipItem",
-          "ItemId": 4542
-        },
-        {
-          "InteractionType": "UpdateGearset"
-        },
-        {
-          "DataId": 1006747,
-          "InteractionType": "AcceptQuest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 1,

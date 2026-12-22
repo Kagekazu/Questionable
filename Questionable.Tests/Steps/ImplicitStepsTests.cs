@@ -277,6 +277,22 @@ public sealed class ImplicitStepsTests
     }
 
     [GameDataFact]
+    public void FirstGear_OnlyForNewClasses()
+    {
+        using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory)!);
+        StageTargets stages = GameStages.Create(gameData);
+        string[] Steps(ushort id) => [.. stages.For(id, 0).Select(x => x.Setup ?? x.ToStep()).Select(x => $"{x.InteractionType} {x.ItemId}".Trim())];
+
+        Assert.Equal(["EquipItem 2314", "CreateGearset", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(205));
+        Assert.Equal(["EquipItem 4544", "UpdateGearset", "AcceptQuest"], Steps(1050));
+        Assert.Equal(["EquipItem 4550", "CreateGearset", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(1098));
+        Assert.Equal(["EquipItem 20388", "CreateGearset", "UseItem 20620", "EquipRecommended", "UpdateGearset", "AcceptQuest"], Steps(2560));
+        Assert.Equal(["AcceptQuest"], Steps(3019));
+        Assert.Equal(["AcceptQuest"], Steps(1055));
+    }
+
+    [GameDataFact]
     public void PickUp_AcceptsAtQuestGiver()
     {
         using var gameData = new QuestGameData(GameDataFixture.ResolveSqPackDirectory(
