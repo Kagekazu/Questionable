@@ -388,6 +388,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             }
             _automationType = value;
             _priorityManager.IsManualRun = value == EAutomationType.Manual;
+            _priorityManager.IsSingleRun = value is EAutomationType.SingleQuestA or EAutomationType.SingleQuestB;
             AutomationTypeChanged?.Invoke(this, new AutomationEventArgs(value));
         }
     }

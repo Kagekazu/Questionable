@@ -4,7 +4,9 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using FFXIVClientStructs.Interop;
+using Lumina.Excel.Sheets;
 using Questionable.Controller.Steps.Shared;
+using Quest = Questionable.Domain.Quest;
 namespace Questionable.Controller.Steps.Interactions;
 
 internal static class EquipRecommended
@@ -81,10 +83,27 @@ internal static class EquipRecommended
         }
     }
 
-    internal sealed class BeforeDutyOrInstance(IObjectTable objectTable) : ITaskFactory
+    internal sealed class BeforeDutyOrInstance(IObjectTable objectTable, IDataManager dataManager) : ITaskFactory
     {
         public IEnumerable<ITask> CreateAllTasks(Quest quest, QuestSequence sequence, QuestStep step)
         {
+            IReadOnlyList<uint> anima = objectTable[0] is IPlayerCharacter wearer
+                ? AnimaWeapon.For(dataManager.GetExcelSheet<AnimaWeaponItem>(), quest.Id, (Job)wearer.ClassJob.RowId)
+                : [];
+            if (anima.Count > 0 && AnimaWeapon.IsWorn(quest.Id, sequence.Sequence))
+            {
+                foreach (uint item in anima)
+                    yield return new EquipItem.Task(item);
+                yield break;
+            }
+
+            // The hand-in wants the weapon in the bags, not in hand.
+            if (anima.Count > 0 && sequence.Sequence == 255)
+            {
+                yield return new EquipTask(anima, PutSetOn: true, TakeOff: anima);
+                yield break;
+            }
+
             if (step.InteractionType != EInteractionType.Duty &&
                 step.InteractionType != EInteractionType.SinglePlayerDuty &&
                 step.InteractionType != EInteractionType.Combat)
@@ -109,7 +128,7 @@ internal static class EquipRecommended
                 }
             }
             // PutSetOn would take off the unfinished relic the Hydra duty needs (1127).
-            yield return new EquipTask(QuestItems(quest));
+            yield return new EquipTask([.. QuestItems(quest), .. anima]);
         }
     }
 

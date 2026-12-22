@@ -4,6 +4,7 @@ using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Lumina.Excel.Sheets;
 using Quest = Questionable.Domain.Quest;
 
 namespace Questionable.Controller.GameUi;
@@ -133,13 +134,12 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
     private unsafe void HandleSelectString(AddonSelectString* addonSelectString, bool checkAllSteps)
     {
         string? actualPrompt = AtkValueAdapter.ReadString(addonSelectString->AtkUnitBase.AtkValues[2]);
-        if (actualPrompt == null)
-            return;
-
         AddonMaster.SelectString master = new(addonSelectString);
         List<string?> answers = [.. master.Entries.Select(x => (string?)x.Text)];
 
-        int? answer = HandleListChoice(actualPrompt, answers, checkAllSteps) ?? HandleInstanceListChoice(actualPrompt);
+        int? answer = actualPrompt == null
+            ? FindQuestChoice(answers)
+            : HandleListChoice(actualPrompt, answers, checkAllSteps) ?? HandleInstanceListChoice(actualPrompt) ?? FindQuestChoice(answers);
         if (answer != null)
         {
             _logger.LogInformation("Using choice {Choice} for list prompt '{Prompt}'", answer, actualPrompt);
@@ -184,42 +184,57 @@ internal sealed partial class DialogueChoiceHandler : IDisposable
 
         string? title = AtkValueAdapter.ReadString(addonSelectIconString->AtkValues[0]);
 
-        QuestController.QuestProgress? currentQuest = _questController.StartedQuest;
-        if (currentQuest != null && (actualPrompt == null || title != null))
-        {
-            if (CheckQuestSelection(addonSelectIconString, currentQuest.Quest, answers))
-                return;
-
-            QuestStep? step = currentQuest.FindStep();
-            if (step is { InteractionType: EInteractionType.AcceptQuest, PickUpQuestId: not null } &&
-                _questRegistry.TryGetQuest(step.PickUpQuestId, out Quest? pickupQuest))
-            {
-                if (CheckQuestSelection(addonSelectIconString, pickupQuest, answers))
-                    return;
-            }
-        }
-
-        QuestController.QuestProgress? nextQuest = _questController.NextQuest;
-        if (nextQuest != null && (actualPrompt == null || title != null))
-        {
-            if (CheckQuestSelection(addonSelectIconString, nextQuest.Quest, answers))
-                return;
-        }
+        if ((actualPrompt == null || title != null) && FindQuestChoice(answers) is { } choice)
+            addonSelectIconString->AtkUnitBase.FireCallbackInt(choice);
     }
 
-    private unsafe bool CheckQuestSelection(AddonSelectIconString* addonSelectIconString, Quest quest,
-        List<string?> answers)
+    private int? FindQuestChoice(List<string?> answers)
     {
-        string questName = quest.Info.Name;
-        int questSelection = answers.FindIndex(x => GameFunctions.GameStringEquals(questName, x));
-        if (questSelection >= 0)
+        List<Quest> quests = [.. WantedQuests()];
+        foreach (Quest quest in quests)
         {
-            _logger.LogInformation("Selecting quest {QuestName}", questName);
-            addonSelectIconString->AtkUnitBase.FireCallbackInt(questSelection);
-            return true;
+            if (FindText(answers, quest.Info.Name) is { } index)
+                return index;
         }
 
-        return false;
+        foreach (Quest quest in quests)
+        {
+            if (quest.Id is QuestId id && !_questFunctions.IsQuestAccepted(id) &&
+                QuestMenuOption(_dataManager.GetExcelSheet<CustomTalk>(), id) is { } option && FindText(answers, option) is { } index)
+                return index;
+        }
+
+        return null;
+    }
+
+    private int? FindText(List<string?> answers, string text)
+    {
+        int index = answers.FindIndex(x => GameFunctions.GameStringEquals(text, x));
+        if (index < 0)
+            return null;
+
+        _logger.LogInformation("Selecting {Text}", text);
+        return index;
+    }
+
+    // Small Talk rows list the same quests, so only the quest menus count (2213, 3970).
+    internal static string? QuestMenuOption(IEnumerable<CustomTalk> talks, QuestId questId) =>
+        talks.Where(x => x.Name.ExtractText().Contains("QuestSelect", StringComparison.Ordinal) &&
+                         x.Script.Any(y => y.ScriptArg == questId.Value + 0x10000u))
+            .Select(x => x.MainOption.ExtractText()).FirstOrDefault();
+
+    private IEnumerable<Quest> WantedQuests()
+    {
+        if (_questController.StartedQuest is { } started)
+        {
+            yield return started.Quest;
+            if (started.FindStep() is { InteractionType: EInteractionType.AcceptQuest, PickUpQuestId: { } pickUpId } &&
+                _questRegistry.TryGetQuest(pickUpId, out Quest? pickUp))
+                yield return pickUp;
+        }
+
+        if (_questController.NextQuest is { } next)
+            yield return next.Quest;
     }
 
     public static unsafe List<string?> GetChoices(AddonSelectIconString* addonSelectIconString)

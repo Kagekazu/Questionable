@@ -21,6 +21,9 @@
 - Bug fix: Questionable no longer stops in the middle of a fight when it can't reach a quest object. It fights back first and then carries on, and it tries a quest item from where it stands before giving up. -Kage
 - Bug fix: With Stylist managing your gear, Questionable no longer saves a quest's own gear (such as an unfinished relic weapon) into your gear set, and it puts your own gear back on before the hand-in. If your own weapon won't go back on, it tells you instead of getting stuck. -Kage
 - Bug fix: When you follow or escort an NPC on foot, Questionable no longer teleports partway, which left the NPC behind. -Kage
+- Bug fix: Questionable no longer gets stuck when you repeat an anima or Resistance weapon quest. It now picks the relic option Ardashir or Zlatan asks about first, and then the quest. -Kage
+- Bug fix: In the anima weapon quests, Questionable now keeps the relic weapon equipped where the quest needs it, such as in the dungeons of "Toughening Up", and puts your own weapon back on for the hand-in. -Kage
+- Bug fix: Questionable no longer goes off to collect free job gear when it was asked to do just one quest, for example by another plugin. -Kage
 - Bug fix: Questionable no longer gets held up at the chocobo porter in Gridania, Limsa Lominsa or Ul'dah when it also offers you a quest. -Kage
 - Bug fix: Questionable no longer stands still in a quest battle when you press Start while the game is already asking you to enter it. -Kage
 - Bug fix: Questionable no longer stops with a travel error when it changes direction before MappingTheRealm has finished stopping. -Kage

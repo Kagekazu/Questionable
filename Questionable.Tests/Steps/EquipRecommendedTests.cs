@@ -99,7 +99,7 @@ public sealed class EquipRecommendedTests
 
         (quest, sequence, step) = QuestTestData.FactoryContext(new QuestId(1127), 12, new QuestStep { InteractionType = EInteractionType.Duty });
         var beforeDuty = Assert.IsType<EquipRecommended.EquipTask>(
-            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>()).CreateAllTasks(quest, sequence, step)));
+            Assert.Single(new EquipRecommended.BeforeDutyOrInstance(Substitute.For<IObjectTable>(), Substitute.For<IDataManager>()).CreateAllTasks(quest, sequence, step)));
         Assert.False(beforeDuty.PutSetOn);
         Assert.Null(beforeDuty.TakeOff);
     }

@@ -90,6 +90,19 @@ public sealed class DialogueChoiceHandlerTests
         Assert.Equal(nextReady ? 2 : (int?)null, Choose(controller, new DialogueReferenceResolver(null!), manager, null, answers, checkAllSteps));
     }
 
+    [GameDataFact]
+    public void QuestMenu_FoundByQuest()
+    {
+        string? directory = GameDataFixture.ResolveSqPackDirectory(
+            Environment.GetEnvironmentVariable(GameDataFixture.GamePathEnvVar), GameDataFixture.FindInstalledSqPackDirectory);
+        using var data = new Lumina.GameData(directory!, new Lumina.LuminaOptions { PanicOnSheetChecksumMismatch = false });
+        var talks = data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>()!;
+
+        Assert.Equal("Anima Weapon Recreation", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(2213)));
+        Assert.Equal("Resistance Weapon Forging", DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(3970)));
+        Assert.Null(DialogueChoiceHandler.QuestMenuOption(talks, new QuestId(1127)));
+    }
+
     // 261 leaves its answer out because it is the first one; 465 needs the second.
     [GameDataFact]
     public void OwnQuestion_FirstUnlessPathSays()
