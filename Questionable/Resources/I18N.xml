@@ -12519,6 +12519,14 @@
     <Value lang="ko">Stylist가 30초 동안 바빠서 이번에는 장비 갱신을 건너뛰었습니다.</Value>
   </Entry>
   <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipRecommended.cs -->
+    <Key>The quest's weapon is still equipped, so it can't be handed in. Equip another weapon, then restart Questionable.</Key>
+    <Value lang="en">The quest's weapon is still equipped, so it can't be handed in. Equip another weapon, then restart Questionable.</Value>
+    <Value lang="ja-jp">クエスト用の武器を装備したままのため、納品できません。別の武器を装備してから、Questionableを再開してください。</Value>
+    <Value lang="zh-cn">任务武器仍处于装备状态，无法上交。请装备其他武器，然后重新启动 Questionable。</Value>
+    <Value lang="zh-tw">任務武器仍處於裝備狀態，無法上交。請裝備其他武器，然後重新啟動 Questionable。</Value>
+  </Entry>
+  <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/EquipmentSlots.cs -->
     <Key>The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.</Key>
     <Value lang="en">The Armoury Chest is full, so the game won't change your gear. Make room in it, then restart Questionable.</Value>

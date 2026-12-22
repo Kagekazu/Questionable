@@ -20,22 +20,8 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 956,
-      "Steps": [
-        {
-          "Position": [449.507, 81.4173, 83.6619],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "ComplexCombatData": [
-            {
-              "DataId": 14068,
-              "MinimumKillCount": 1,
-              "RewardItemId": 2003334,
-              "RewardItemCount": 1
-            }
-          ]
-        }
-      ]
+      "Position": [449.507, 81.4173, 83.6619],
+      "Steps": []
     },
     {
       "Sequence": 255,

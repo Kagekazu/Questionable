@@ -18,7 +18,6 @@ public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, IT
 
     private const double QuestMatchFloor = 0.85;
 
-    private const int SampleStride = 20;
 
     [GameDataFact]
     public void GeneratedPathsAgreeWithHandAuthoredOnes()
@@ -28,7 +27,7 @@ public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, IT
         int sequencesCompared = 0, sequencesMatched = 0, questsCompared = 0, questsMatched = 0;
         List<string> mismatches = [];
 
-        foreach (EmbeddedQuest embedded in SampledQuests())
+        foreach (EmbeddedQuest embedded in HandAuthoredQuests())
         {
             if (!TryReadQuestId(embedded, out ushort questId))
                 continue;
@@ -62,14 +61,13 @@ public sealed class QuestPathGenerationAccuracyTests(GameDataFixture fixture, IT
             string.Create(CultureInfo.InvariantCulture, $"({questsMatched}/{questsCompared})."));
     }
 
-    private static IEnumerable<EmbeddedQuest> SampledQuests()
+    private static IEnumerable<EmbeddedQuest> HandAuthoredQuests()
     {
         Assembly assembly = typeof(EmbeddedQuest).Assembly;
         return assembly.GetManifestResourceNames()
             .Where(x => x.StartsWith("QuestPaths/", StringComparison.Ordinal) &&
                         x.EndsWith(".json", StringComparison.Ordinal))
             .OrderBy(x => x, StringComparer.Ordinal)
-            .Where((_, index) => index % SampleStride == 0)
             .Select(x => new EmbeddedQuest(x));
     }
 

@@ -10,26 +10,11 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "Comment": "Speak with Tocktix",
-          "DataId": 1003628,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
-      "TerritoryId": 129,
-      "Steps": [
-        {
-          "Comment": "Speak with Wawalago",
-          "DataId": 1000856,
-          "Position": [-154.26854, 3.9999998, 200.34163],
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,

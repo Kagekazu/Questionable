@@ -9,23 +9,8 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 137,
-      "Steps": [
-        {
-          "Position": [510.406, 53.3862, 549.375],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "OverworldEnemies",
-          "ComplexCombatData": [
-            {
-              "DataId": 133,
-              "MinimumKillCount": 3,
-              "RewardItemId": 2000660,
-              "RewardItemCount": 3
-            }
-          ],
-          "$": "auto: lua overworld enemies -> 133; until 3x item 2000660 drops"
-        }
-      ]
+      "Position": [510.406, 53.3862, 549.375],
+      "Steps": []
     },
     {
       "Sequence": 2,

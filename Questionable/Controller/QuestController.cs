@@ -1562,6 +1562,34 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         exception is not NeedsPlayerException &&
         exception is TaskException or MovementController.PathfindingException;
 
+    internal bool SurvivesFailedWalk(MovementController.PathfindingFailureReason reason)
+    {
+        if (reason != MovementController.PathfindingFailureReason.ProviderFault ||
+            _taskQueue.CurrentTaskExecutor is not { } executor)
+            return false;
+
+        if (_condition[ConditionFlag.InCombat] && AutomationType != EAutomationType.Manual)
+        {
+            // Queueing another fight for each failed walk inside a fight would never end.
+            if (executor is Combat.Executor)
+                return true;
+
+            // A fight would kill a Capture target, and getting off loses a quest mount (3061).
+            if (executor is Steps.Movement.MoveTo.Executor or IWalkFailureAware &&
+                !(_condition[ConditionFlag.Mounted] && _gameFunctions.IsQuestMount(GameFunctions.GetMountId())))
+            {
+                InterruptQueueWithCombat();
+                return true;
+            }
+        }
+
+        if (executor is not IWalkFailureAware aware)
+            return false;
+
+        aware.OnWalkFailed();
+        return true;
+    }
+
     internal void RecordNavigationFailure(MovementController.PathfindingException failure, string? task = null) =>
         _movementController.RecordFailure(failure, CurrentQuest?.ToString(),
             task ?? _taskQueue.CurrentTaskExecutor?.CurrentTask.ToString());

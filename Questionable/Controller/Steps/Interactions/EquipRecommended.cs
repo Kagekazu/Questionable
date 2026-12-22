@@ -9,9 +9,9 @@ namespace Questionable.Controller.Steps.Interactions;
 
 internal static class EquipRecommended
 {
-    internal static IReadOnlyList<uint> QuestItems(Quest quest) =>
+    internal static IReadOnlyList<uint> QuestItems(Quest quest, int before = int.MaxValue) =>
     [
-        .. quest.Root.QuestSequence.SelectMany(x => x.Steps)
+        .. quest.Root.QuestSequence.Where(x => x.Sequence < before).SelectMany(x => x.Steps)
             .Where(x => x.InteractionType == EInteractionType.EquipItem && x.ItemId != null)
             .Select(x => x.ItemId!.Value).Distinct(),
     ];
@@ -22,6 +22,23 @@ internal static class EquipRecommended
             if (item.ItemId != 0 && items.Contains(item.ItemId))
                 return true;
         return false;
+    }
+
+    // Equipping a job's weapon leaves another job's set marked as current; putting that on switches the job back (22).
+    internal static bool PutsSetOn(bool wanted, uint setJob, uint currentJob) => wanted && setJob == currentJob;
+
+    internal enum WeaponAction { Done, Wait, Swap, GiveUp }
+
+    internal static WeaponAction NextWeaponAction(uint held, IReadOnlyList<uint> takeOff, uint recommended, int checks)
+    {
+        if (!takeOff.Contains(held))
+            return WeaponAction.Done;
+        if (checks == 0)
+            return WeaponAction.Wait;
+        // A new job's first weapon stays on (2560).
+        if (recommended == 0 || takeOff.Contains(recommended))
+            return WeaponAction.Done;
+        return checks <= 2 ? WeaponAction.Swap : WeaponAction.GiveUp;
     }
 
     internal static unsafe bool GearsetMatches(ref RaptureGearsetModule.GearsetEntry saved,
@@ -60,7 +77,7 @@ internal static class EquipRecommended
             if (step.InteractionType != EInteractionType.EquipRecommended)
                 return null;
 
-            return new EquipTask(QuestItems(quest));
+            return new EquipTask(QuestItems(quest), PutSetOn: true, TakeOff: QuestItems(quest, sequence.Sequence));
         }
     }
 
@@ -91,11 +108,13 @@ internal static class EquipRecommended
                     yield return new CreateGearset.Task();
                 }
             }
+            // PutSetOn would take off the unfinished relic the Hydra duty needs (1127).
             yield return new EquipTask(QuestItems(quest));
         }
     }
 
-    internal sealed record EquipTask(IReadOnlyList<uint>? QuestItems = null) : ITask
+    internal sealed record EquipTask(IReadOnlyList<uint>? QuestItems = null, bool PutSetOn = false,
+        IReadOnlyList<uint>? TakeOff = null) : ITask
     {
         public override string ToString() => "EquipRecommended";
     }
@@ -105,6 +124,8 @@ internal static class EquipRecommended
         : TaskExecutor<EquipTask>
     {
         private bool _gearChecked;
+        private bool _putSetOn;
+        private int _weaponChecks;
         private DateTime _continueAt = DateTime.MinValue;
         private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
         private long? _stylistBusySince;
@@ -115,6 +136,8 @@ internal static class EquipRecommended
         {
             _stylistBusySince = null;
             _gearChecked = false;
+            _putSetOn = false;
+            _weaponChecks = 0;
             _continueAt = DateTime.MinValue;
             if (condition[ConditionFlag.InCombat])
                 return false;
@@ -136,8 +159,7 @@ internal static class EquipRecommended
                     RecommendEquipModule.Instance()->SetupForClassJob(PlayerState.Instance()->CurrentClassJobId);
                     break;
                 case EGearsetUpdateSource.Stylist:
-                    if (!SaveCurrentGearset(Task.QuestItems ?? []))
-                        logger.LogInformation("Wearing an item this quest put on; not saving it into the gear set");
+                    SaveCurrentGearset(Task.QuestItems ?? []);
                     break;
             }
 
@@ -145,7 +167,7 @@ internal static class EquipRecommended
         }
 
         // A quest's own gear (an unfinished relic) saved into the set stays on, so it can't be handed in (1121).
-        private static bool SaveCurrentGearset(IReadOnlyList<uint> questItems)
+        private void SaveCurrentGearset(IReadOnlyList<uint> questItems)
         {
             RaptureGearsetModule* gearsets = RaptureGearsetModule.Instance();
             InventoryManager* inventory = InventoryManager.Instance();
@@ -155,7 +177,7 @@ internal static class EquipRecommended
 
             int index = gearsets->CurrentGearsetIndex;
             if (index < 0 || index >= gearsets->Entries.Length || !gearsets->IsValidGearset(index))
-                return true;
+                return;
 
             InventoryContainer* equipped = inventory->GetInventoryContainer(InventoryType.EquippedItems);
             if (equipped == null || equipped->Items == null)
@@ -163,10 +185,14 @@ internal static class EquipRecommended
 
             ReadOnlySpan<InventoryItem> items = new(equipped->Items, equipped->Size);
             if (WearsAny(items, questItems))
-                return false;
+            {
+                _putSetOn = PutsSetOn(Task.PutSetOn, gearsets->Entries[index].ClassJob, player->CurrentClassJobId);
+                logger.LogInformation("Wearing an item this quest put on; not saving it into the gear set, putting the set back on: {PutSetOn}", _putSetOn);
+                return;
+            }
+
             if (!GearsetMatches(ref gearsets->Entries[index], items, player->CurrentClassJobId))
                 gearsets->UpdateGearset(index);
-            return true;
         }
 
         private ETaskResult FallBackToVanilla(string reason)
@@ -180,6 +206,9 @@ internal static class EquipRecommended
 
         public override ETaskResult Update()
         {
+            if (_weaponChecks > 0)
+                return FinishWeapon();
+
             switch (_source)
             {
                 case EGearsetUpdateSource.Vanilla:
@@ -202,10 +231,44 @@ internal static class EquipRecommended
 
                     break;
                 case EGearsetUpdateSource.Stylist:
-                    return UpdateStylist(stylist.IsBusy, stylist.UpdateGearset);
+                    return UpdateStylist(stylist.IsBusy, () => stylist.UpdateGearset(_putSetOn));
             }
 
-            return DateTime.Now >= _continueAt ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
+            return DateTime.Now >= _continueAt ? FinishWeapon() : ETaskResult.StillRunning;
+        }
+
+        private ETaskResult FinishWeapon()
+        {
+            if (Task.TakeOff is not { Count: > 0 })
+                return ETaskResult.TaskComplete;
+
+            RecommendEquipModule* recommended = RecommendEquipModule.Instance();
+            if (DateTime.Now < _continueAt || recommended->IsUpdating)
+                return ETaskResult.StillRunning;
+
+            InventoryManager* inventory = InventoryManager.Instance();
+            InventoryItem* held = inventory->GetInventorySlot(InventoryType.EquippedItems, 0);
+            InventoryItem* own = recommended->RecommendedItems[0].Value;
+            uint ownId = own == null ? 0 : own->ItemId;
+            switch (NextWeaponAction(held == null ? 0 : held->ItemId, Task.TakeOff, ownId, _weaponChecks))
+            {
+                case WeaponAction.Done:
+                    return ETaskResult.TaskComplete;
+                case WeaponAction.Wait:
+                    recommended->SetupForClassJob(PlayerState.Instance()->CurrentClassJobId);
+                    break;
+                case WeaponAction.Swap:
+                    int result = inventory->MoveItemSlot(own->Container, (ushort)own->Slot, InventoryType.EquippedItems, 0, a6: true);
+                    logger.LogInformation("The quest's weapon is still equipped; swapping it for {ItemId}: {Result}", ownId, result);
+                    break;
+                case WeaponAction.GiveUp:
+                    throw new NeedsPlayerException(_LE("The quest's weapon is still equipped, so it can't be handed in. Equip another weapon, then restart Questionable."));
+            }
+
+            ++_weaponChecks;
+            // Moving again before the last swap has landed puts the quest's weapon back on.
+            _continueAt = DateTime.Now.AddSeconds(1);
+            return ETaskResult.StillRunning;
         }
 
         internal ETaskResult UpdateStylist(bool? isBusy, Func<bool> updateGearset)
@@ -221,7 +284,7 @@ internal static class EquipRecommended
                 logger.LogWarning("Stylist stayed busy for 30 seconds; skipping the gear update");
                 chatGui.Print(_L("Stylist stayed busy for 30 seconds, so the gear update was skipped this time."),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
-                return ETaskResult.TaskComplete;
+                return FinishWeapon();
             }
 
             _stylistBusySince = null;
@@ -234,7 +297,7 @@ internal static class EquipRecommended
                 return ETaskResult.StillRunning;
             }
 
-            return DateTime.Now >= _continueAt ? ETaskResult.TaskComplete : ETaskResult.StillRunning;
+            return DateTime.Now >= _continueAt ? FinishWeapon() : ETaskResult.StillRunning;
         }
 
         private bool IsRecommendedGearEquipped()

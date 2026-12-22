@@ -16,11 +16,13 @@ public sealed class CombatControllerTests
         Assert.StartsWith(start, CombatController.NoModuleMessage(picked).English, StringComparison.Ordinal);
 
     [Theory]
-    [InlineData(true, 30f, true)]
-    [InlineData(true, 69.88f, false)]
-    [InlineData(false, 30f, false)]
-    public void FarEnemy_QuestionableWalks(bool movesPlayer, float distance, bool moduleWalks) =>
-        Assert.Equal(moduleWalks, CombatController.ModuleWalks(movesPlayer, distance));
+    [InlineData(true, false, 30f, true)]
+    [InlineData(true, false, 51f, false)]
+    [InlineData(true, true, 51f, true)]
+    [InlineData(true, true, 69.88f, false)]
+    [InlineData(false, false, 30f, false)]
+    public void FarEnemy_QuestionableWalks(bool movesPlayer, bool fate, float distance, bool moduleWalks) =>
+        Assert.Equal(moduleWalks, CombatController.ModuleWalks(movesPlayer, fate, distance));
 
     [Theory]
     [InlineData(EEnemySpawnType.AutoOnEnterArea, false, 15, true)]

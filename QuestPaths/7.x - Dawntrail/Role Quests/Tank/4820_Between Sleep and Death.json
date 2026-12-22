@@ -26,20 +26,8 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 397,
-      "Steps": [
-        {
-          "Position": [466.1211, 161.96898, -488.2508],
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AutoOnEnterArea",
-          "KillEnemyDataIds": [
-            17608,
-            17609,
-            17610
-          ],
-          "Comment": "You automatically spawn triggering combat"
-        }
-      ]
+      "Position": [466.1211, 161.96898, -488.2508],
+      "Steps": []
     },
     {
       "Sequence": 6,

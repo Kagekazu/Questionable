@@ -118,6 +118,13 @@ internal sealed class DalamudInitializer : IDisposable
         catch (MovementController.PathfindingException e)
         {
             _questController.RecordNavigationFailure(e);
+            if (_questController.SurvivesFailedWalk(e.Reason))
+            {
+                _logger.LogWarning(e, "Navigation failed ({Reason}), carrying on with quest {Quest}",
+                    e.Reason, _questController.CurrentQuest?.ToString());
+                return;
+            }
+
             _logger.LogError(e, "Navigation failed ({Reason}), quest {Quest}, NeverFly:{NeverFly}",
                 e.Reason, _questController.CurrentQuest?.ToString(), _configuration.Advanced.NeverFly);
             string text = GetPathfindingError(e.Reason);

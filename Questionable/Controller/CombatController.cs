@@ -22,7 +22,6 @@ internal sealed class CombatController : IDisposable
     }
 
     private const float MaxTargetRange = 55f;
-    private const float ApproachRange = MaxTargetRange - 5f;
     private const float MaxNameplateRange = 50f;
     private static readonly TimeSpan NoTargetGrace = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan AmbushWait = TimeSpan.FromSeconds(15);
@@ -565,8 +564,10 @@ internal sealed class CombatController : IDisposable
         return false;
     }
 
-    // A route of ours fights Boss Mod's movement and fails (1204), but beyond targeting range it has nothing to walk to.
-    internal static bool ModuleWalks(bool movesPlayer, float distance) => movesPlayer && distance <= MaxTargetRange;
+    // Boss Mod only plans 30y around the player (1122), but all of a FATE, where a route of ours fights its movement and fails (1204).
+    internal static float ModuleRange(bool fate) => fate ? MaxTargetRange : 30f;
+
+    internal static bool ModuleWalks(bool movesPlayer, bool fate, float distance) => movesPlayer && distance <= ModuleRange(fate);
 
     private void MoveToTarget(IGameObject gameObject)
     {
@@ -577,10 +578,11 @@ internal sealed class CombatController : IDisposable
         float hitboxOffset = player.HitboxRadius + gameObject.HitboxRadius;
         float actualDistance = Vector3.Distance(player.Position, gameObject.Position);
         bool movesPlayer = _currentFight?.Module.MovesPlayer == true;
-        if (ModuleWalks(movesPlayer, actualDistance))
+        bool fate = _currentFight?.Data.SpawnType == EEnemySpawnType.FateEnemies;
+        if (ModuleWalks(movesPlayer, fate, actualDistance))
             return;
 
-        float maxDistance = movesPlayer ? ApproachRange
+        float maxDistance = movesPlayer ? ModuleRange(fate) - 5f
             : ((IPlayerCharacter)player).ClassJob.ValueNullable?.Role is 3 or 4 ? 20f : 2.9f;
         bool outOfRange = actualDistance - hitboxOffset >= maxDistance;
         bool isInLineOfSight = IsInLineOfSight(gameObject);

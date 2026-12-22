@@ -113,6 +113,10 @@
       "TerritoryId": 154,
       "Steps": [
         {
+          "InteractionType": "EquipItem",
+          "ItemId": 2192
+        },
+        {
           "InteractionType": "Duty",
           "DutyOptions": {
             "ContentFinderConditionId": 75,
