@@ -76,10 +76,6 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Old Sharlayan] The Leveilleur Estate"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Old Sharlayan] Journey's End"
         },
         {
@@ -91,18 +87,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 962,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Old Sharlayan] The Studium"
-        },
-        {
-          "DataId": 1038586,
-          "TerritoryId": 987,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

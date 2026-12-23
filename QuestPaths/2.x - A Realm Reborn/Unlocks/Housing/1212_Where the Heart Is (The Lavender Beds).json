@@ -9,19 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 148,
-      "Steps": [
-        {
-          "DataId": 1002980,
-          "Position": [22.934265, -8, 84.97742],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179657
-        },
-        {
-          "DataId": 1005530,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

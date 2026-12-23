@@ -50,26 +50,9 @@
           "Aetheryte": "Limsa Lominsa"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Hawkers' Alley"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Arcanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Fishermen's Guild"
-        },
-        {
           "TerritoryId": 128,
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Limsa Lominsa] Culinarians' Guild"
-        },
-        {
-          "TerritoryId": 128,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Marauders' Guild"
         },
         {
           "TerritoryId": 128,
@@ -128,19 +111,7 @@
         },
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Lancers' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Mih Khetto's Amphitheatre"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Gridania] Botanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Conjurers' Guild"
         },
         {
           "DataId": 1000460,

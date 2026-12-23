@@ -9,17 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 628,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Kugane] The Ruby Bazaar"
-        },
-        {
-          "DataId": 1020480,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

@@ -9,33 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 960,
-      "Steps": [
-        {
-          "DataId": 1038010,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64],
-          "$.0": "[1]",
-          "$.1": "QuestVariables if done first: 1 0 0 0 0 64"
-        },
-        {
-          "DataId": 1038008,
-          "InteractionType": "Interact",
-          "$.0": "[2]",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,32],
-          "$.1": "QuestVariables if done after [1]: 2 0 0 0 0 96"
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ultima Thule - Reah Tahra"
-        },
-        {
-          "DataId": 1038006,
-          "InteractionType": "Interact",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128],
-          "$.1": "QuestVariables if done first: 1 0 0 0 0 128"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

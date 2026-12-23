@@ -23,12 +23,6 @@
       "TerritoryId": 399,
       "Steps": [
         {
-          "DataId": 2005697,
-          "Position": [-50.21753, 100.694214, -203.02136],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179689
-        },
-        {
           "Position": [-229.85187, 107.00484, -632.70197],
           "InteractionType": "WalkTo",
           "TargetTerritoryId": 478

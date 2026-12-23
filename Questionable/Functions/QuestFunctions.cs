@@ -166,12 +166,6 @@ internal sealed class QuestFunctions
                 trackedQuests.Add((currentQuest, sequence));
         }
 
-        if (configuration.General.SkipLowPriorityDuties && trackedQuests.Count > 0)
-        {
-            IReadOnlyList<(uint CfcId, ElementId QuestId, int Sequence)> lowPriorityQuests = catalog.LowPriorityCfcQuests;
-            trackedQuests.RemoveAll(x => lowPriorityQuests.Any(y => x.Quest == y.QuestId && x.Sequence == y.Sequence));
-        }
-
         if (trackedQuests.Count > 0)
         {
             (ElementId firstTrackedQuest, byte firstTrackedSequence) = trackedQuests[0];
@@ -670,9 +664,14 @@ internal sealed class QuestFunctions
 
             if (!configuration.Advanced.SkipFeistyLittleChocobo)
                 priorityQuests.Add(new QuestId(1162));
+
+            if (configuration.Advanced.BasicUnlocks)
+                priorityQuests.AddRange(QuestData.BasicUnlocks);
         }
 
-        if (!configuration.Advanced.SkipClassJobQuests)
+        bool classQuests = !configuration.Advanced.SkipClassJobQuests;
+        bool roleQuests = !(configuration.Advanced.SkipRoleQuests ?? configuration.Advanced.SkipClassJobQuests);
+        if (classQuests || roleQuests)
         {
             Job classJob = (Job)state.CurrentClassJobId;
             uint[] shadowbringersChapters = QuestData.AllRoleQuestChapters.Select(x => x[0]).ToArray();
@@ -688,12 +687,12 @@ internal sealed class QuestFunctions
                         }
 
                         if (shadowbringersChapters.Contains(questInfo.NewGamePlusChapter))
-                            return !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
+                            return roleQuests && !QuestData.FinalShadowbringersRoleQuests.Any(IsQuestComplete);
 
                         if (QuestData.AllRoleQuestChapters.Any(y => y.Contains(questInfo.NewGamePlusChapter)))
-                            return false;
+                            return roleQuests && configuration.Advanced.LaterRoleQuests;
 
-                        return true;
+                        return classQuests;
                     })
                     .Select(x => x.QuestId));
             }

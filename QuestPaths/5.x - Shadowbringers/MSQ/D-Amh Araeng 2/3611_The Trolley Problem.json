@@ -25,11 +25,6 @@
           "Aetheryte": "Amh Araeng - Twine"
         },
         {
-          "DataId": 1027902,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179719
-        },
-        {
           "DataId": 2009906,
           "InteractionType": "Interact",
           "CompletionQuestVariablesFlags": [null,null,null,null,null,32]

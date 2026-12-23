@@ -30,6 +30,14 @@ internal sealed class QuestData
             [3153] = new DomanEnclavePrerequisite(75),
         }.ToImmutableDictionary();
 
+    public static readonly IReadOnlyList<QuestId> BasicUnlocks =
+    [
+        new(699), // Color Your World
+        new(3017), // If I Had a Glamour
+        new(1431), // Rising to the Challenge
+        new(1463), // Marvelously Mutable Materia
+    ];
+
     public static readonly IReadOnlyList<QuestId> CrystalTowerQuests =
         [new(1709), new(1200), new(1201), new(1202), new(1203), new(1474), new(494), new(495)];
 

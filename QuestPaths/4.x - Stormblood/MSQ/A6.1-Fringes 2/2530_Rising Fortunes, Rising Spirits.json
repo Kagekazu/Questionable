@@ -27,16 +27,6 @@
       "TerritoryId": 612,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Fringes - Peering Stones"
-        },
-        {
-          "DataId": 1020801,
-          "Position": [461.9973, 114.210846, 230.12122],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179697
-        },
-        {
           "DataId": 1020578,
           "InteractionType": "CompleteQuest"
         }

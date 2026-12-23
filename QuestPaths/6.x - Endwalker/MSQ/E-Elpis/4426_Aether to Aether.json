@@ -28,17 +28,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Elpis - Twelve Wonders"
-        },
-        {
-          "DataId": 1040081,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

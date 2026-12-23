@@ -38,15 +38,7 @@
         },
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Mih Khetto's Amphitheatre"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Gridania] Botanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Conjurers' Guild"
         },
         {
           "DataId": 1000251,

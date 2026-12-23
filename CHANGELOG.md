@@ -19,7 +19,9 @@
 - Change: Aetherytes, aethernet shards, chocobo porters and aether currents you're missing are picked up along the way. -Kage
 - Change: When a quest asks something Questionable has no set answer for, it picks the first answer or Yes instead of waiting. -Kage
 - Change: The Events list shows whatever events are running in game. -Kage
-- Change: Fewer settings: things that should always happen now just happen. -Kage
+- Change: Fewer settings: things that should always happen now just happen, like moving on from optional raids. -Kage
+- Change: Clearer optional quest settings, with new switches for role quests and for basic unlocks like dyes and glamour. -Kage
+- Change: The society dailies tooltip now says that the number is per day. -Kage
 - Removed: Rotation Solver Reborn. If you used it, your combat plugin is now Boss Mod; you can also pick Wrath Combo. -Kage
 - Removed: Boss Mod Reborn. Questionable doesn't start while it's loaded; use Boss Mod. -Kage
 - Removed: The option to cancel questing with ESC. Use the Stop button or /qst stop. -Kage

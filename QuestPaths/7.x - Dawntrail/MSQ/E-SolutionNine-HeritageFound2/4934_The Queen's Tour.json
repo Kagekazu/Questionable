@@ -78,10 +78,6 @@
       "TerritoryId": 1186,
       "Steps": [
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Solution Nine] Residential Sector"
-        },
-        {
           "Position": [-401.3925, 13.999998, 273.74304],
           "InteractionType": "WalkTo",
           "Comment": "Sphene only talks at this spot, once she has caught up"

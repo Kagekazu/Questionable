@@ -23,10 +23,6 @@
       "TerritoryId": 152,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut"
-        },
-        {
           "DataId": 1004886,
           "InteractionType": "SinglePlayerDuty",
           "SinglePlayerDutyOptions": {

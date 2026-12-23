@@ -9,25 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 153,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "South Shroud - Quarrymill"
-        },
-        {
-          "$": "Unlock Quarrymill taxi",
-          "DataId": 1002982,
-          "Position": [172.47266, 8.362776, -47.470886],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179653
-        },
-        {
-          "DataId": 1003272,
-          "TerritoryId": 129,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,
@@ -42,47 +24,6 @@
       "TerritoryId": 138,
       "Comment": "Unlocking some aetherytes",
       "Steps": [
-        {
-          "TerritoryId": 134,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Middle La Noscea - Summerford Farms"
-        },
-        {
-          "DataId": 1002721,
-          "Position": [187.9148, 98.5214, -193.19452],
-          "TerritoryId": 134,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179670
-        },
-        {
-          "TerritoryId": 135,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lower La Noscea - Moraby Drydocks"
-        },
-        {
-          "DataId": 1002720,
-          "Position": [49.271362, 29.315498, 605.27954],
-          "TerritoryId": 135,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179675
-        },
-        {
-          "DataId": 1002719,
-          "Position": [503.13562, 79.24584, -74.815],
-          "TerritoryId": 135,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179676
-        },
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Western La Noscea - Swiftperch"
-        },
-        {
-          "DataId": 1002722,
-          "Position": [667.68884, 9.882242, 487.32727],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179671
-        },
         {
           "DataId": 1003393,
           "InteractionType": "Interact"

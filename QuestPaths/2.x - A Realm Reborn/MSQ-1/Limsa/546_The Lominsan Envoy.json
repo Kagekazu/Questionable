@@ -60,14 +60,6 @@
         },
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Lancers' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Gridania] Mih Khetto's Amphitheatre"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Gridania] Botanists' Guild"
         },
         {
@@ -101,17 +93,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] The Chamber of Rule"
-        },
-        {
-          "DataId": 1001821,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

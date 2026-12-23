@@ -9,23 +9,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "The Dravanian Forelands - Anyx Trine"
-        },
-        {
-          "DataId": 2005696,
-          "Position": [-209.36908, -35.41626, 162.92053],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179688
-        },
-        {
-          "DataId": 1011916,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

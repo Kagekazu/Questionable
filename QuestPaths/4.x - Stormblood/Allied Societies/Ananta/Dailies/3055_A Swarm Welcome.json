@@ -14,21 +14,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 612,
-      "Steps": [
-        {
-          "DataId": 1025170,
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
-        },
-        {
-          "DataId": 1025171,
-          "InteractionType": "Action",
-          "Action": "Buffet (Griffin)",
-          "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

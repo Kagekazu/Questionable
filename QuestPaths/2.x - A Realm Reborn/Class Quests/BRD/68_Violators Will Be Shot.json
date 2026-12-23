@@ -17,10 +17,6 @@
       "TerritoryId": 152,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "East Shroud - Hawthorne Hut"
-        },
-        {
           "Position": [-326.03064, 9.169003, 323.19617],
           "InteractionType": "WalkTo",
           "SkipConditions": {

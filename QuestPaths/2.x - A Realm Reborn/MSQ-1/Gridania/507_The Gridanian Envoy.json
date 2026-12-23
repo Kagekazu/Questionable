@@ -51,26 +51,9 @@
           "Aetheryte": "Limsa Lominsa"
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Hawkers' Alley"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Arcanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Fishermen's Guild"
-        },
-        {
           "TerritoryId": 128,
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Limsa Lominsa] Culinarians' Guild"
-        },
-        {
-          "TerritoryId": 128,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Marauders' Guild"
         },
         {
           "TerritoryId": 128,
@@ -105,17 +88,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 131,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] The Chamber of Rule"
-        },
-        {
-          "DataId": 1001821,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

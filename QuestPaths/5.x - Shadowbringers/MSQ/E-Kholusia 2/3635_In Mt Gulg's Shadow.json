@@ -36,22 +36,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 814,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Kholusia - Tomra"
-        },
-        {
-          "DataId": 1027470,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179710
-        },
-        {
-          "DataId": 1030216,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

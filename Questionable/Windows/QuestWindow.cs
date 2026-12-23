@@ -51,7 +51,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         ConfigWindow configWindow,
         QueueComponent queueComponent,
         PluginConfigComponent pluginConfigComponent)
-        : base((configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable",
+        : base(GetTitle(configuration),
             ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoFocusOnAppearing)
     {
         _pluginInterface = pluginInterface;
@@ -130,8 +130,12 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
         ImGui.SetNextWindowContentSize(new Vector2((IsMinimized ? MinimizedWidth : ContentWidth) * ImGuiHelpers.GlobalScale, 0f));
     }
 
+    private static string GetTitle(Configuration configuration) =>
+        (configuration.Advanced.Debug ? "(!) " : "") + $"QST v{PluginVersion.ToString(4)}###Questionable";
+
     public override void PreOpenCheck()
     {
+        WindowName = GetTitle(_configuration);
         bool isRunning = _questController.IsRunning;
 
         if (isRunning && !_wasRunning)

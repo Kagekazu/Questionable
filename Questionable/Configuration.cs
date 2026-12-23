@@ -354,7 +354,6 @@ internal sealed class Configuration : IPluginConfiguration
         public bool ShowRemainingTasks { get; set; }
         public bool ConfigureTextAdvance { get; set; } = true;
         public bool DontSkipCutscenes { get; set; }
-        public bool SkipLowPriorityDuties { get; set; }
         public bool ConfirmCurrencyOverCap { get; set; }
         public bool SameJobThroughoutQuest { get; set; }
         public bool TitleBarPillCenter { get; set; } = true;
@@ -542,6 +541,9 @@ internal sealed class Configuration : IPluginConfiguration
         public bool LogQuestMarkers { get; set; }
         public bool SkipAetherCurrents { get; set; }
         public bool SkipClassJobQuests { get; set; }
+        public bool? SkipRoleQuests { get; set; }
+        public bool LaterRoleQuests { get; set; }
+        public bool BasicUnlocks { get; set; }
         public bool SkipARealmRebornHardModePrimals { get; set; }
         public bool SkipCrystalTowerRaids { get; set; }
         public bool SkipFeistyLittleChocobo { get; set; }

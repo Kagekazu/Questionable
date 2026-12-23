@@ -32,18 +32,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,64]
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Hawkers' Alley"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Arcanists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Fishermen's Guild"
-        },
-        {
           "TerritoryId": 128,
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Limsa Lominsa] The Aftcastle"
@@ -52,11 +40,6 @@
           "TerritoryId": 128,
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Limsa Lominsa] Culinarians' Guild"
-        },
-        {
-          "TerritoryId": 128,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Limsa Lominsa] Marauders' Guild"
         },
         {
           "DataId": 1000895,

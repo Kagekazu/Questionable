@@ -25,10 +25,6 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Doman Enclave] Ferry Docks"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Doman Enclave] The Southern Enclave"
         },
         {

@@ -56,7 +56,6 @@ public sealed class QuestRegistryTests : IDisposable
         Set("_configuration", configuration);
         Set("_logger", NullLogger<QuestRegistry>.Instance);
         Set("_cfcSteps", new Dictionary<uint, (ElementId, QuestStep)>());
-        Set("_lowPriorityCfcQuests", new List<(uint, ElementId, int)>());
         Set("_quests", new Dictionary<ElementId, Quest>
         {
             [written.QuestId] = new() { Id = written.QuestId, Root = new(), Info = written, Source = Quest.ESource.ProjectDirectory },

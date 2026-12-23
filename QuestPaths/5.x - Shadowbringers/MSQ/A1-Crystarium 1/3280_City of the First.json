@@ -36,10 +36,6 @@
           "CompletionQuestVariablesFlags": [null,null,null,null,null,128]
         },
         {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] The Amaro Launch"
-        },
-        {
           "DataId": 1027226,
           "InteractionType": "Interact"
         },
@@ -51,21 +47,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 819,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] Musica Universalis Markets"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Crystarium] The Dossal Gate"
-        },
-        {
-          "DataId": 1028925,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

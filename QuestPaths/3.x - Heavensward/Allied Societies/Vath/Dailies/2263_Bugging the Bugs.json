@@ -22,19 +22,7 @@
     },
     {
       "Sequence": 4,
-      "TerritoryId": 398,
-      "Steps": [
-        {
-          "DataId": 2006889,
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        },
-        {
-          "DataId": 2006888,
-          "InteractionType": "Action",
-          "Action": "Fumigate"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

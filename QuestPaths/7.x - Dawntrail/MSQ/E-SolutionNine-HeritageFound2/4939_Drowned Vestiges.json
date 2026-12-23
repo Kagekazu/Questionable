@@ -69,21 +69,7 @@
     },
     {
       "Sequence": 5,
-      "TerritoryId": 1191,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Heritage Found - Electrope Strike"
-        },
-        {
-          "DataId": 2013842,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            17703
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

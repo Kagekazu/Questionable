@@ -13,32 +13,7 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Alchemists' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Gladiators' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Goldsmiths' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Miners' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Ul'dah] Weavers' Guild"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Sapphire Avenue Exchange"
-        },
-        {
-          "TerritoryId": 130,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Adventurers' Guild"
         },
         {
           "TerritoryId": 130,
@@ -49,11 +24,6 @@
           "TerritoryId": 130,
           "InteractionType": "RegisterFreeOrFavoredAetheryte",
           "Aetheryte": "Ul'dah"
-        },
-        {
-          "TerritoryId": 130,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ul'dah] Thaumaturges' Guild"
         },
         {
           "DataId": 1000972,

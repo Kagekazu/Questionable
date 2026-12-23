@@ -54,7 +54,9 @@ internal static class Duty
             if (!variant && StopsInList(stopPolicy.IsListRun, configuration.Characters.StopAtGroupDuties,
                     territoryData.HasDutySupport(step.DutyOptions.ContentFinderConditionId)))
             {
-                yield return new GroupStopTask(step.DutyOptions.ContentFinderConditionId);
+                yield return step.DutyOptions.LowPriority
+                    ? new SetAsideTask(quest.Id, sequence.Sequence, step.DutyOptions.ContentFinderConditionId)
+                    : new GroupStopTask(step.DutyOptions.ContentFinderConditionId);
                 yield break;
             }
 
@@ -64,7 +66,7 @@ internal static class Duty
                     yield return new OpenVariantDFTask(step.DutyOptions.ContentFinderConditionId);
                 else if (!step.DutyOptions.LowPriority)
                     yield return new OpenDutyFinderTask(step.DutyOptions.ContentFinderConditionId);
-                if (configuration.Duties.SetAsideManualDuties)
+                if (configuration.Duties.SetAsideManualDuties || step.DutyOptions.LowPriority)
                     yield return new SetAsideTask(quest.Id, sequence.Sequence, step.DutyOptions.ContentFinderConditionId);
                 yield break;
             }

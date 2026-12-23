@@ -19,7 +19,6 @@ internal sealed class QuestRegistry : IDisposable
     private readonly Dictionary<uint, (ElementId QuestId, QuestStep Step)> _cfcSteps = [];
     private readonly JsonSchemaValidator _jsonSchemaValidator;
     private readonly ILogger<QuestRegistry> _logger;
-    private readonly List<(uint CfcId, ElementId QuestId, int Sequence)> _lowPriorityCfcQuests = [];
     private readonly IDalamudPluginInterface _pluginInterface;
     private readonly QuestData _questData;
     private readonly Dictionary<ElementId, Quest> _quests = [];
@@ -71,9 +70,6 @@ internal sealed class QuestRegistry : IDisposable
     public int ValidationIssueCount => _questValidator.IssueCount;
     public int ValidationErrorCount => _questValidator.ErrorCount;
 
-    public IReadOnlyList<(uint CfcId, ElementId QuestId, int Sequence)>
-        LowPriorityCfcQuests => _lowPriorityCfcQuests;
-
     public event EventHandler? Reloaded;
 
     public void Reload() => Reload(projectInBackground: false);
@@ -87,7 +83,6 @@ internal sealed class QuestRegistry : IDisposable
         _questValidator.Reset();
         _quests.Clear();
         _cfcSteps.Clear();
-        _lowPriorityCfcQuests.Clear();
 
         if (!LoadFromBundle())
             _logger.LogWarning("Bundled quests were not loaded, we have no quests!");
@@ -223,7 +218,6 @@ internal sealed class QuestRegistry : IDisposable
             _quests.Remove(id);
         AddUntested();
         _cfcSteps.Clear();
-        _lowPriorityCfcQuests.Clear();
         LoadCfcIds();
         Reloaded?.Invoke(this, EventArgs.Empty);
     }
@@ -449,16 +443,11 @@ internal sealed class QuestRegistry : IDisposable
     {
         foreach (Quest quest in _quests.Values)
         {
-            foreach ((QuestSequence sequence, int _, QuestStep step) in quest.AllSteps())
+            foreach ((QuestSequence _, int _, QuestStep step) in quest.AllSteps())
             {
                 if (step is { InteractionType: EInteractionType.Duty, DutyOptions: { } dutyOptions })
                 {
                     _cfcSteps[dutyOptions.ContentFinderConditionId] = (quest.Id, step);
-                    if (dutyOptions.LowPriority)
-                    {
-                        _lowPriorityCfcQuests.Add((dutyOptions.ContentFinderConditionId,
-                            quest.Id, sequence.Sequence));
-                    }
                 }
                 else if (step.InteractionType == EInteractionType.SinglePlayerDuty &&
                          _territoryData.TryGetQuestBattleCfc(quest.Id,

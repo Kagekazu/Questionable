@@ -27,44 +27,12 @@
       "TerritoryId": 419,
       "Steps": [
         {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Ishgard"
-        },
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] Skysteel Manufactory"
-        },
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Brume"
-        },
-        {
-          "TerritoryId": 418,
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Forgotten Knight"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] Athenaeum Astrologicum"
-        },
-        {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Ishgard] The Tribunal"
         },
         {
           "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Ishgard] Saint Reymanaud's Cathedral"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Jeweled Crozier"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Ishgard] The Last Vigil"
         },
         {
           "DataId": 1012313,

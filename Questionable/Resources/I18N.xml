@@ -1195,12 +1195,35 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Optional quests</Key>
-    <Value lang="en">Optional quests</Value>
-    <Value lang="ja-jp">任意のクエスト</Value>
-    <Value lang="zh-cn">可选任务</Value>
-    <Value lang="zh-tw">可選任務</Value>
-    <Value lang="ko">선택 퀘스트</Value>
+    <Key>Needed for the main story</Key>
+    <Value lang="en">Needed for the main story</Value>
+    <Value lang="ja-jp">メインストーリーに必要</Value>
+    <Value lang="zh-cn">主线剧情所需</Value>
+    <Value lang="zh-tw">主線劇情所需</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>With one of these off, you have to do those quests yourself before Heavensward.</Key>
+    <Value lang="en">With one of these off, you have to do those quests yourself before Heavensward.</Value>
+    <Value lang="ja-jp">どちらかをオフにすると、蒼天のイシュガルドに進む前にそのクエストを自分で済ませる必要があります。</Value>
+    <Value lang="zh-cn">关闭其中一项后，须在进入苍穹之禁城之前自行完成那些任务。</Value>
+    <Value lang="zh-tw">關閉其中一項後，須在進入蒼天伊修加爾德之前自行完成那些任務。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Extras along the way</Key>
+    <Value lang="en">Extras along the way</Value>
+    <Value lang="ja-jp">途中で進める追加クエスト</Value>
+    <Value lang="zh-cn">顺路完成的额外任务</Value>
+    <Value lang="zh-tw">順路完成的額外任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Custom deliveries, delivery moogles, levequests, job unlocks and more are presets in Priority Quests.</Key>
+    <Value lang="en">Custom deliveries, delivery moogles, levequests, job unlocks and more are presets in Priority Quests.</Value>
+    <Value lang="ja-jp">お得意様取引、デリバリーモーグリ、リーヴクエスト、ジョブ解放などは「優先クエスト」のプリセットにあります。</Value>
+    <Value lang="zh-cn">老主顾交易、莫古力邮递、理符任务、职业解锁等可在“优先任务”的预设中找到。</Value>
+    <Value lang="zh-tw">老主顧交易、莫古力郵遞、理符任務、職業解鎖等可在「優先任務」的預設中找到。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -1213,12 +1236,51 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Pick up class/job/role quests</Key>
-    <Value lang="en">Pick up class/job/role quests</Value>
-    <Value lang="ja-jp">クラス/ジョブ/ロールクエストを受注する</Value>
-    <Value lang="zh-cn">接取职业/特职/职能任务</Value>
-    <Value lang="zh-tw">接取職業/特職/職能任務</Value>
-    <Value lang="ko">클래스/직업/역할 퀘스트 진행</Value>
+    <Key>Pick up class and job quests</Key>
+    <Value lang="en">Pick up class and job quests</Value>
+    <Value lang="ja-jp">クラス/ジョブクエストを受注する</Value>
+    <Value lang="zh-cn">接取职业/特职任务</Value>
+    <Value lang="zh-tw">接取職業/特職任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Pick up role quests</Key>
+    <Value lang="en">Pick up role quests</Value>
+    <Value lang="ja-jp">ロールクエストを受注する</Value>
+    <Value lang="zh-cn">接取职能任务</Value>
+    <Value lang="zh-tw">接取職能任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>The Shadowbringers role quests for your current job, until you finish one role's story.</Key>
+    <Value lang="en">The Shadowbringers role quests for your current job, until you finish one role's story.</Value>
+    <Value lang="ja-jp">現在のジョブの漆黒のヴィランズのロールクエストです。いずれかのロールの物語を終えるまで受注します。</Value>
+    <Value lang="zh-cn">当前职业的暗影之逆焰职能任务，直到完成其中一个职能的剧情。</Value>
+    <Value lang="zh-tw">目前職業的5.x職能任務，直到完成其中一個職能的劇情。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Also Endwalker and Dawntrail role quests</Key>
+    <Value lang="en">Also Endwalker and Dawntrail role quests</Value>
+    <Value lang="ja-jp">暁月のフィナーレと黄金のレガシーのロールクエストも受注する</Value>
+    <Value lang="zh-cn">也接取晓月之终途和金曦之遗辉的职能任务</Value>
+    <Value lang="zh-tw">也接取6.x和7.x的職能任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Pick up basic unlocks</Key>
+    <Value lang="en">Pick up basic unlocks</Value>
+    <Value lang="ja-jp">基本機能の開放クエストを受注する</Value>
+    <Value lang="zh-cn">接取基础功能解锁任务</Value>
+    <Value lang="zh-tw">接取基礎功能解鎖任務</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
+    <Key>Four short quests at level 15-19: 'Color Your World' (dyes), 'If I Had a Glamour' (glamour), 'Rising to the Challenge' (challenge log) and 'Marvelously Mutable Materia' (materia).</Key>
+    <Value lang="en">Four short quests at level 15-19: 'Color Your World' (dyes), 'If I Had a Glamour' (glamour), 'Rising to the Challenge' (challenge log) and 'Marvelously Mutable Materia' (materia).</Value>
+    <Value lang="ja-jp">レベル15～19の短いクエスト4つです：染色、武具投影、挑戦手帳、マテリア。</Value>
+    <Value lang="zh-cn">4个15-19级的短任务：染色、武具投影、挑战笔记和魔晶石。</Value>
+    <Value lang="zh-tw">4個15-19級的短任務：染色、武具投影、挑戰筆記和魔晶石。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -1665,15 +1727,6 @@
     <Value lang="zh-cn">任务执行</Value>
     <Value lang="zh-tw">任務執行</Value>
     <Value lang="ko">퀘스트 진행</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>This affects the following dungeons and raids:</Key>
-    <Value lang="en">This affects the following dungeons and raids:</Value>
-    <Value lang="ja-jp">この設定は以下のダンジョンとレイドに影響します：</Value>
-    <Value lang="zh-cn">此设置会影响以下迷宫和大型任务：</Value>
-    <Value lang="zh-tw">此設定會影響以下迷宮和大型任務：</Value>
-    <Value lang="ko">이 설정은 다음 던전과 레이드에 영향을 미칩니다:</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/GameUi/YesNoChoiceHandler.cs -->
@@ -6612,12 +6665,11 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>ARR, Heavensward and Stormblood (level 70) skills come from these quests. Not recommended if you queue with the Duty Finder or Party Finder.</Key>
-    <Value lang="en">ARR, Heavensward and Stormblood (level 70) skills come from these quests. Not recommended if you queue with the Duty Finder or Party Finder.</Value>
-    <Value lang="ja-jp">新生・蒼天・紅蓮（レベル70）のスキルはこれらのクエストで習得します。コンテンツファインダーやパーティ募集を使う場合は推奨しません。</Value>
-    <Value lang="zh-cn">新生、苍天和红莲（70级）的技能通过这些任务习得。使用任务搜索器或招募队员时不推荐。</Value>
-    <Value lang="zh-tw">新生、蒼天和紅蓮（70級）的技能透過這些任務習得。使用任務搜尋器或招募隊員時不建議。</Value>
-    <Value lang="ko">신생, 창천, 홍련(레벨 70) 기술은 이 퀘스트에서 얻습니다. 임무 찾기나 파티 모집으로 신청한다면 권하지 않습니다.</Value>
+    <Key>Turning this off isn't recommended if you queue with the Duty Finder or Party Finder: ARR, Heavensward and Stormblood (level 70) skills come from these quests.</Key>
+    <Value lang="en">Turning this off isn't recommended if you queue with the Duty Finder or Party Finder: ARR, Heavensward and Stormblood (level 70) skills come from these quests.</Value>
+    <Value lang="ja-jp">コンテンツファインダーやパーティ募集を使う場合、オフにすることは推奨しません。新生・蒼天・紅蓮（レベル70）のスキルはこれらのクエストで習得します。</Value>
+    <Value lang="zh-cn">使用任务搜索器或招募队员时不建议关闭：新生、苍天和红莲（70级）的技能通过这些任务习得。</Value>
+    <Value lang="zh-tw">使用任務搜尋器或招募隊員時不建議關閉：新生、蒼天和紅蓮（70級）的技能透過這些任務習得。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -6762,15 +6814,6 @@
     <Value lang="zh-cn">不跳过过场动画或对话</Value>
     <Value lang="zh-tw">不略過過場動畫或對話</Value>
     <Value lang="ko">컷신이나 대화를 넘기지 않기</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Don't wait on optional dungeons and raids</Key>
-    <Value lang="en">Don't wait on optional dungeons and raids</Value>
-    <Value lang="ja-jp">任意のダンジョンやレイドを待たない</Value>
-    <Value lang="zh-cn">不等待可选迷宫和大型任务</Value>
-    <Value lang="zh-tw">不等待選擇性迷宮和大型任務</Value>
-    <Value lang="ko">선택 던전과 레이드를 기다리지 않기</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -6944,15 +6987,6 @@
     <Value lang="zh-cn">显示最近30天其他玩家的路线成功情况：绿色正常，橙色需更多报告，红色有问题，灰色无数据。不发送您的信息。</Value>
     <Value lang="zh-tw">顯示最近30天其他玩家的路線成功情況：綠色正常，橙色需更多回報，紅色有問題，灰色無資料。不傳送您的資訊。</Value>
     <Value lang="ko">지난 30일 동안 각 퀘스트 경로가 다른 사람에게 얼마나 잘 됐는지 보여줍니다: 초록은 잘 됨, 주황은 보고가 더 필요함, 빨강은 문제 있음, 회색은 데이터 없음. 당신에 대해서는 아무것도 보내지 않습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
-    <Key>Some optional quests (aether currents, ARR alliance raids) end in a duty. When on, Questionable moves on to other quests instead of waiting for you to run it.</Key>
-    <Value lang="en">Some optional quests (aether currents, ARR alliance raids) end in a duty. When on, Questionable moves on to other quests instead of waiting for you to run it.</Value>
-    <Value lang="ja-jp">一部の任意クエスト（風脈、新生アライアンスレイド）はコンテンツ攻略が必要です。有効にすると攻略を待たず他のクエストへ進みます。</Value>
-    <Value lang="zh-cn">部分可选任务（风脉、新生团队任务）需要完成副本。开启后，Questionable 会继续其他任务，不等待您完成副本。</Value>
-    <Value lang="zh-tw">部分選擇性任務（風脈、新生團隊任務）需要完成副本。開啟後，Questionable 會繼續其他任務，不等待您完成副本。</Value>
-    <Value lang="ko">일부 선택 퀘스트(바람길, 신생 연합 레이드)는 임무로 끝납니다. 체크하면 직접 진행하기를 기다리지 않고 Questionable이 다른 퀘스트로 넘어갑니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -8135,12 +8169,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
-    <Key>Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus.</Key>
-    <Value lang="en">Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus.</Value>
-    <Value lang="ja-jp">納品：そのNPCに対してSatisfyが行う作業（製作・採集・釣り）です。琥珀色のアイテムは今週のボーナス対象です。</Value>
-    <Value lang="zh-cn">交纳：Satisfy 为该 NPC 执行的操作（制作、采集或钓鱼）。琥珀色物品享有本周奖励加成。</Value>
-    <Value lang="zh-tw">繳納：Satisfy 為該 NPC 執行的操作（製作、採集或釣魚）。琥珀色物品享有本週獎勵加成。</Value>
-    <Value lang="ko">납품: 그 NPC에게 Satisfy가 하는 일 (제작, 채집, 낚시). 주황색 아이템은 이번 주 보너스입니다.</Value>
+    <Key>Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus. Satisfy picks the job from its own settings.</Key>
+    <Value lang="en">Deliver: what Satisfy does for that NPC (craft, gather or fish). Amber items are this week's bonus. Satisfy picks the job from its own settings.</Value>
+    <Value lang="ja-jp">納品：そのNPCに対してSatisfyが行う作業（製作・採集・釣り）です。琥珀色のアイテムは今週のボーナス対象です。ジョブはSatisfyの設定で決まります。</Value>
+    <Value lang="zh-cn">交纳：Satisfy 为该 NPC 执行的操作（制作、采集或钓鱼）。琥珀色物品享有本周奖励加成。职业由 Satisfy 自己的设置决定。</Value>
+    <Value lang="zh-tw">繳納：Satisfy 為該 NPC 執行的操作（製作、採集或釣魚）。琥珀色物品享有本週獎勵加成。職業由 Satisfy 自己的設定決定。</Value>
+    <Value lang="ko">납품: 그 NPC에게 Satisfy가 하는 일 (제작, 채집, 낚시). 주황색 아이템은 이번 주 보너스입니다. 직업은 Satisfy 자체 설정을 따릅니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
@@ -10155,12 +10189,12 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
-    <Key>How many of this society's dailies Do dailies takes per run, highest rank first. A Realm Reborn societies offer three per rank.</Key>
-    <Value lang="en">How many of this society's dailies Do dailies takes per run, highest rank first. A Realm Reborn societies offer three per rank.</Value>
-    <Value lang="ja-jp">1回の実行でこの部族のデイリーをいくつ受注するか（ランクの高い順）。新生エオルゼアの部族はランクごとに3つです。</Value>
-    <Value lang="zh-cn">每次执行日常任务时接取此部族多少个日常任务（等级高的优先）。重生之境的部族每个等级提供三个。</Value>
-    <Value lang="zh-tw">每次執行每日任務時接取此部族多少個每日任務（等級高的優先）。重生之境的部族每個等級提供三個。</Value>
-    <Value lang="ko">한 번 실행할 때 이 부족의 일일 퀘스트를 몇 개 받을지 (높은 등급 우선). 신생 에오르제아 부족은 등급마다 3개입니다.</Value>
+    <Key>How many of this society's dailies you want done per day, highest rank first. Dailies you already did today count too, also the ones you did yourself. A Realm Reborn societies offer three per rank.</Key>
+    <Value lang="en">How many of this society's dailies you want done per day, highest rank first. Dailies you already did today count too, also the ones you did yourself. A Realm Reborn societies offer three per rank.</Value>
+    <Value lang="ja-jp">この部族のデイリーを1日にいくつこなすか（ランクの高い順）。今日すでに終えたものは、自分でこなした分も含めて数えます。新生エオルゼアの部族はランクごとに3つです。</Value>
+    <Value lang="zh-cn">每天要完成此部族多少个日常任务（等级高的优先）。今天已完成的也计算在内，包括你自己做的。重生之境的部族每个等级提供三个。</Value>
+    <Value lang="zh-tw">每天要完成此部族多少個每日任務（等級高的優先）。今天已完成的也計算在內，包括你自己做的。重生之境的部族每個等級提供三個。</Value>
+    <Value lang="ko">하루에 이 부족의 일일 퀘스트를 몇 개 할지 (높은 등급 우선). 오늘 이미 끝낸 것은 직접 한 것도 포함해 셉니다. 신생 에오르제아 부족은 등급마다 3개입니다.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->

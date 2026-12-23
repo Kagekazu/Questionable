@@ -17,10 +17,6 @@
       "Steps": [
         {
           "InteractionType": "AttuneAethernetShard",
-          "AethernetShard": "[Eulmore] The Mainstay"
-        },
-        {
-          "InteractionType": "AttuneAethernetShard",
           "AethernetShard": "[Eulmore] Southeast Derelicts"
         },
         {

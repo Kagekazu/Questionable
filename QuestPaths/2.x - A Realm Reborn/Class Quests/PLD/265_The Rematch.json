@@ -18,10 +18,6 @@
       "Comment": "if Bump and Grind fate is up, probably going to end up dying here\nConsider buying better gear or waiting for fate to end",
       "Steps": [
         {
-          "Aetheryte": "Southern Thanalan - Little Ala Mhigo",
-          "InteractionType": "AttuneAetheryte"
-        },
-        {
           "InteractionType": "EquipRecommended"
         },
         {

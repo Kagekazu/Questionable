@@ -19,38 +19,7 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Thanalan - Black Brush Station"
-        },
-        {
-          "DataId": 1001607,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179662
-        },
-        {
-          "Comment": "Detour to unlock Northern Thanalan for job quests",
-          "$": "Camp Bluefog taxi",
-          "DataId": 1004152,
-          "Position": [54.947754, 4, 443.22876],
-          "TerritoryId": 147,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179666
-        },
-        {
-          "Comment": "Detour to unlock Northern Thanalan for job quests",
-          "TerritoryId": 147,
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Northern Thanalan - Camp Bluefog"
-        },
-        {
-          "DataId": 1003929,
-          "TerritoryId": 145,
-          "InteractionType": "CompleteQuest"
-        }
-      ]
+      "Steps": []
     }
   ]
 }

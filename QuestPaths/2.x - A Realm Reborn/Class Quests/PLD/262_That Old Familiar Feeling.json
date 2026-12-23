@@ -10,35 +10,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 141,
-      "Steps": [
-        {
-          "$": "Unlock Central Thanalan Taxi Stand",
-          "DataId": 1001607,
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179662,
-          "SkipConditions": {
-            "StepIf": {
-              "AetheryteUnlocked": "Central Thanalan - Black Brush Station"
-            }
-          }
-        },
-        {
-          "$": "Attune to Central Thanalan Aetheryte",
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Central Thanalan - Black Brush Station"
-        },
-        {
-          "$": "All preceding steps should be skipped if you have Black Brush and Camp Drybone aetherytes unlocked",
-          "DataId": 1004224,
-          "TerritoryId": 145,
-          "InteractionType": "Combat",
-          "EnemySpawnType": "AfterInteraction",
-          "KillEnemyDataIds": [
-            1244
-          ]
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 2,

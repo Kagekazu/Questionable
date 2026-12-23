@@ -24,10 +24,6 @@
       "TerritoryId": 818,
       "Steps": [
         {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Tempest - Macarenses Angle"
-        },
-        {
           "DataId": 1030554,
           "InteractionType": "CompleteQuest"
         }

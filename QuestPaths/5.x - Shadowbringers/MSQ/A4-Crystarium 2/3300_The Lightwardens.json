@@ -17,23 +17,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 813,
-      "Steps": [
-        {
-          "InteractionType": "AttuneAetheryte",
-          "Aetheryte": "Lakeland - Fort Jobb"
-        },
-        {
-          "DataId": 1028314,
-          "Position": [663.5995, 45.4141, -60.44104],
-          "InteractionType": "UnlockTaxiStand",
-          "TaxiStandId": 1179723
-        },
-        {
-          "DataId": 1029846,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

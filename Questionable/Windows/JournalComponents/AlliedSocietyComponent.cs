@@ -201,7 +201,7 @@ internal sealed class AlliedSocietyComponent
         }
 
         if (ImGui.IsItemHovered())
-            QstWidgets.Tooltip(_L("How many of this society's dailies Do dailies takes per run, highest rank first. A Realm Reborn societies offer three per rank."));
+            QstWidgets.Tooltip(_L("How many of this society's dailies you want done per day, highest rank first. Dailies you already did today count too, also the ones you did yourself. A Realm Reborn societies offer three per rank."));
     }
 
     private bool DrawTesterTools()

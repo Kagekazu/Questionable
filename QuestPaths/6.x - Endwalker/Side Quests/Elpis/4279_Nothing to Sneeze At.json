@@ -24,24 +24,7 @@
     },
     {
       "Sequence": 2,
-      "TerritoryId": 961,
-      "Steps": [
-        {
-          "DataId": 2011718,
-          "InteractionType": "Action",
-          "Action": "Big Sneeze"
-        },
-        {
-          "DataId": 2012635,
-          "InteractionType": "Action",
-          "Action": "Big Sneeze"
-        },
-        {
-          "DataId": 2012634,
-          "InteractionType": "Action",
-          "Action": "Big Sneeze"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 3,
