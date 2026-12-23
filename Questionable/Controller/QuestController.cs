@@ -45,10 +45,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
     private readonly ICondition _condition;
     private readonly Configuration _configuration;
     private readonly GameFunctions _gameFunctions;
-    private readonly MappingTheRealmIpc _mappingTheRealm;
-    private DateTime _meshCheckedAt;
-    private DateTime? _meshSince;
-    private bool _meshBuilding;
     private readonly GameGuiAdapter _gameGui;
     private readonly GatheringController _gatheringController;
     private readonly OperationCoordinator _externalOperations;
@@ -249,7 +245,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         IClientState clientState,
         IObjectTable objectTable,
         GameFunctions gameFunctions,
-        MappingTheRealmIpc mappingTheRealm,
         QuestFunctions questFunctions,
         MovementController movementController,
         CombatController combatController,
@@ -289,7 +284,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
         _clientState = clientState;
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
-        _mappingTheRealm = mappingTheRealm;
         _gameGui = gameGui;
         _questFunctions = questFunctions;
         _classJobUtils = classJobUtils;
@@ -581,11 +575,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             }
 
             int stalls = Equals(_acceptStalls.Quest, CurrentQuest.Quest.Id) ? _acceptStalls.Count + 1 : 1;
-            int maxStalls = Math.Clamp(_configuration.General.AutoStepRefreshMaxTries, 1, 10);
             _acceptStalls = (CurrentQuest.Quest.Id, stalls);
-            if (stalls > maxStalls)
+            if (stalls > StuckWatch.MaxTries)
             {
-                _stopPolicy.ReportStuckLimit(CurrentQuest.Quest, maxStalls);
+                _stopPolicy.ReportStuckLimit(CurrentQuest.Quest, StuckWatch.MaxTries);
                 _reports.Problem(EProblemKind.Stuck);
                 Stop("Stuck after retries");
                 return;
@@ -613,29 +606,24 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
 
     private bool UpdateStuckWatch()
     {
-        Configuration.GeneralConfiguration general = _configuration.General;
         ITask? task = _taskQueue.CurrentTaskExecutor?.CurrentTask;
         // After the last step the queue is empty, so IsRunning alone would never redo it.
         bool redoSequence = CurrentQuest is { Step: CompletedStep } finished && task == null &&
                             StuckWatch.CanRedoSequence(finished.FindSequence());
-        if (!(general.AutoStepRefreshEnabled || redoSequence) || AutomationType != EAutomationType.Automatic ||
+        if (AutomationType != EAutomationType.Automatic ||
             !(IsRunning || redoSequence) || CurrentQuest is not { } current || _objectTable[0] is not { } player)
         {
             _stuckWatch.Reset();
             return false;
         }
 
-        int delay = Math.Clamp(general.AutoStepRefreshDelaySeconds, 30, 180);
-        int maxTries = _dailies != null ? 1 : Math.Clamp(general.AutoStepRefreshMaxTries, 1, 10);
+        int maxTries = _dailies != null ? 1 : StuckWatch.MaxTries;
         EInteractionType? stepType = current.FindStep()?.InteractionType;
         // With "Prevent quest completion" the player hands in, so waiting for it isn't stuck.
         bool playerHandsIn = _configuration.Advanced.PreventQuestCompletion && stepType == EInteractionType.CompleteQuest;
-        // A retry would cancel MappingTheRealm's route, which ends a stuck route itself (1089).
-        bool routeBusy = _taskQueue.CurrentTaskExecutor is Steps.Movement.Travel.Executor { RouteBusy: true };
-        bool paused = playerHandsIn || routeBusy || IsStuckPaused() || !StuckWatch.Acts(general.AutoStepRefreshEnabled, redoSequence,
-            StuckWatch.CanRetry(stepType, task)) || MeshBuilding();
+        bool paused = playerHandsIn || IsStuckPaused() || !(redoSequence || StuckWatch.CanRetry(stepType, task));
         StuckWatch.EResult result = _stuckWatch.Update((current.Quest.Id, current.Sequence, current.Step),
-            task, player.Position, paused, TimeSpan.FromSeconds(delay), maxTries);
+            task, player.Position, paused, maxTries);
         if (result != StuckWatch.EResult.None && stepType == EInteractionType.CompleteQuest &&
             _gameFunctions.TurnInBlocker(current.Quest.Id) is { } blocker)
         {
@@ -654,7 +642,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                         Stop("Daily retry blocked");
                     return true;
                 }
-                _stopPolicy.ReportStuckRetry(current, delay, _stuckWatch.Tries, maxTries);
+                _stopPolicy.ReportStuckRetry(current, _stuckWatch.Tries, maxTries);
                 if (redoSequence)
                     current.SetStep(0);
                 ExecuteNextStep();
@@ -666,10 +654,8 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                     return true;
                 }
 
-                string? route = (_taskQueue.CurrentTaskExecutor as Steps.Movement.Travel.Executor)?.Call;
-                _stopPolicy.ReportStuckLimit(current.Quest, maxTries, route);
-                if (route == null)
-                    _reports.Problem(EProblemKind.Stuck);
+                _stopPolicy.ReportStuckLimit(current.Quest, maxTries);
+                _reports.Problem(EProblemKind.Stuck);
                 _stuckWatch.Reset();
                 if (TryDailyFailure("Stuck after retries"))
                     return true;
@@ -679,24 +665,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
                 return false;
         }
     }
-
-    // A new zone's mesh can take minutes; routes wait for it, so it isn't stuck.
-    private bool MeshBuilding()
-    {
-        DateTime now = DateTime.Now;
-        if (now - _meshCheckedAt >= TimeSpan.FromSeconds(1))
-        {
-            _meshCheckedAt = now;
-            _meshSince = _mappingTheRealm.IsMeshBuilding() ? _meshSince ?? now : null;
-            _meshBuilding = MeshWaitAllowed(_meshSince, now);
-        }
-
-        return _meshBuilding;
-    }
-
-    // A build that never finishes must still end in a stop.
-    internal static bool MeshWaitAllowed(DateTime? since, DateTime now) =>
-        since is { } start && now - start < TimeSpan.FromMinutes(5);
 
     private bool IsStuckPaused() =>
         HasExternalOperation || _recovery.IsRecovering || DateTime.Now < _safeAnimationEnd ||
@@ -1631,10 +1599,6 @@ internal sealed class QuestController : MiniTaskController<QuestController>, IEx
             _logger.LogWarning("OnRetryStep: no current quest, cannot retry");
             return;
         }
-
-        if (CurrentQuest.FindSequence() is { } sequence &&
-            Jump.ChainStart(sequence, CurrentQuest.Step) is var start && start != CurrentQuest.Step)
-            CurrentQuest.SetStep(start);
 
         _logger.LogInformation("Retrying current step [{QuestId}, {Sequence}, {Step}]",
                     CurrentQuest.Quest.Id, CurrentQuest.Sequence, CurrentQuest.Step);

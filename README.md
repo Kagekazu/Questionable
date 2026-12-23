@@ -87,6 +87,9 @@ Each of the following plugins is required for specific reasons:
 - ### [MappingTheRealm](https://github.com/Knightmore/MappingTheRealm)  
 Handles all navigation. It enables your character to move seamlessly from one quest objective to the next, in any zone.
 
+- ### [Lifestream](https://github.com/NightmareXIV/Lifestream)
+Questionable uses Lifestream to go home after a run, to reach the bell in your inn or house, and to switch characters.
+
 - ### [TextAdvance](https://github.com/NightmareXIV/TextAdvance)  
 Automated quest interactions, including accepting and turning in quests as well as skipping cutscenes and dialogue.
 
@@ -116,9 +119,6 @@ Artisan is a plugin for automating crafting. Questionable uses it for quests tha
 
 - ### [WahTools](https://git.wahapp.com/wah/WahTools)
 WahTools is a collection of tools, including Feesh for automated fishing. Questionable uses Feesh for quests that involve fishing.
-
-- ### [Lifestream](https://github.com/NightmareXIV/Lifestream)
-Questionable uses Lifestream to go home after a run, to reach the bell in your inn or house, and to switch characters.
 
 - ### [AutoRetainer](https://github.com/PunishXIV/AutoRetainer)
 AutoRetainer manages retainers and switches characters. Questionable uses its character list and relogging to quest on several characters in a row, and has it take craft materials from your retainers.

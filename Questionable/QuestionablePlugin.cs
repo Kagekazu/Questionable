@@ -200,13 +200,6 @@ public sealed class QuestionablePlugin(
             pluginInterface.SavePluginConfig(configuration);
         }
 
-        if (!configuration.StepRefreshResetApplied)
-        {
-            configuration.ResetAutoStepRefresh();
-            configuration.StepRefreshResetApplied = true;
-            pluginInterface.SavePluginConfig(configuration);
-        }
-
         if (!configuration.ProblemStopApplied)
         {
             configuration.KeepProblemStop();

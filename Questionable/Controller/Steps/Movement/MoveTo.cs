@@ -6,6 +6,12 @@ internal static class MoveTo
     // Steps without a position in these zones still have to be there.
     private static readonly HashSet<uint> PlaceBoundTerritories = [212, 351, 128, 131, 133, 419];
 
+    // MappingTheRealm plans the jump itself.
+    internal static Vector3 Goal(QuestStep step, Vector3 position) =>
+        step is { InteractionType: EInteractionType.Jump, JumpDestination: { } landing }
+            ? landing.Position
+            : position;
+
     internal sealed class Factory
     (
         IClientState clientState,
@@ -61,6 +67,7 @@ internal static class MoveTo
                 yield break;
             }
 
+            destination = Goal(step, destination);
             yield return Travel.CanTravel(step)
                 ? new Travel.Task(step.TerritoryId, destination, Travel.InteractTarget(step), range,
                     Travel.Follows(step) || escort && step.Mount == false,

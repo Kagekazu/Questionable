@@ -12,7 +12,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("IsMoving")] private readonly Func<bool> _isMoving = null!;
     [EzIPC("IsPathfinding")] private readonly Func<bool> _isPathfinding = null!;
     [EzIPC("MoveTo")] private readonly Func<Vector3, bool, Task> _moveTo = null!;
-    [EzIPC("MoveAlongPath")] private readonly Func<Vector3[], bool, Task> _moveAlongPath = null!;
     [EzIPC("IsPathing")] private readonly Func<bool> _isPathing = null!;
     [EzIPC("PathToTerritory")] private readonly Func<uint, MovementOptions?, Task> _pathToTerritory = null!;
     [EzIPC("PathTo")] private readonly Func<uint, Vector3, MovementOptions?, Task> _pathTo = null!;
@@ -55,7 +54,6 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public bool IsMeshBuilding() => IpcInvoke.SafeFunc(() => _getMeshStatus() is { IsBuilding: true, GroundReady: false }, false);
 
     public Task WalkTo(Vector3 destination) => Track(() => _moveTo(destination, false));
-    public Task MoveStraight(Vector3 destination) => Track(() => _moveAlongPath([destination], false));
 
     // Above 0 is yalms to the loaded object; 0 is the game's interaction range.
     // A society's quest mount must not be swapped for the travel mount.

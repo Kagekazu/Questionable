@@ -87,6 +87,12 @@ public sealed class TravelTests
         Assert.Equal(expected, Travel.RedoAfterFight(new QuestStep { InteractionType = type, DataId = dataId }));
 
     [Theory]
+    [InlineData("MappingTheRealm has no indexed location for base ID 395 in T155 (Coerthas Central Highlands).", true)]
+    [InlineData("local navigation stopped following the path at <25.2, 1.0, 0.4>", false)]
+    public void UnindexedTarget_UsesPosition(string message, bool expected) =>
+        Assert.Equal(expected, Travel.Executor.IsUnindexed(message));
+
+    [Theory]
     [InlineData(true, 0, true)]
     [InlineData(true, 14, true)]
     [InlineData(true, 15, false)]

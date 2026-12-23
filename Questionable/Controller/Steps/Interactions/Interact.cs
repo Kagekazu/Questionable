@@ -21,6 +21,11 @@ internal static class Interact
         351, // The Rising Stones
     ];
 
+    internal static bool SkipsMarkerCheck(QuestStep step) =>
+        step.TargetTerritoryId != null ||
+        (step.InteractionType == EInteractionType.AcceptQuest && NoOfferMarkerZones.Contains(step.TerritoryId)) ||
+        step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475;
+
     internal static Job SelectQuestJob(IReadOnlyList<Job> acceptableJobs, Configuration configuration,
         EAlliedSociety alliedSociety, bool isCrafter, bool isGatherer)
     {
@@ -157,9 +162,7 @@ internal static class Interact
                 step.DataId.Value,
                 quest,
                 step.InteractionType,
-                step.TargetTerritoryId != null ||
-                (step.InteractionType == EInteractionType.AcceptQuest && NoOfferMarkerZones.Contains(step.TerritoryId)) ||
-                step.SkipConditions is { StepIf.Never: true } || step.InteractionType == EInteractionType.PurchaseItem || step.DataId == 1052475,
+                SkipsMarkerCheck(step),
                 step.PickUpItemId,
                 step.TaxiStandId,
                 step.SkipConditions?.StepIf,
@@ -539,7 +542,10 @@ internal static class Interact
                 return false;
 
             if (toastClassifier.IsTooFarAway(message.TextValue))
+            {
+                logger.LogInformation("Too far away to interact with {DataId}", Task.DataId);
                 _tooFar = true;
+            }
             // A refused interaction still reports success, so it passed for done (2902).
             else if (toastClassifier.IsBusy(message.TextValue))
             {
