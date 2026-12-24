@@ -9,6 +9,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     [EzIPC("ApiVersion")] private readonly Func<int> _apiVersion = null!;
     [EzIPC("IsReady")] private readonly Func<bool> _isReady = null!;
     [EzIPC("GetMeshStatus")] private readonly Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> _getMeshStatus = null!;
+    [EzIPC("GetJumpsEnabled")] private readonly Func<bool> _getJumpsEnabled = null!;
     [EzIPC("IsMoving")] private readonly Func<bool> _isMoving = null!;
     [EzIPC("IsPathfinding")] private readonly Func<bool> _isPathfinding = null!;
     [EzIPC("MoveTo")] private readonly Func<Vector3, bool, Task> _moveTo = null!;
@@ -39,7 +40,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     // MappingTheRealm's own answer is false in loading screens; only builds that replace vnavmesh answer at all.
     public override bool IsReady() => GetReady() != null;
     public bool IsOutdated() => IsTooOld(GetApiVersion(), GetReady());
-    
+
     internal static bool IsTooOld(int? apiVersion, bool? ready) => apiVersion != null && ready == null;
 
     private int? GetApiVersion() => IpcInvoke.SafeFunc<int?>(() => _apiVersion(), null);
@@ -49,9 +50,12 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
 
     public bool? GetPathing() => IpcInvoke.SafeFunc<bool?>(() => _isPathing(), null);
     public bool? GetMoving() => IpcInvoke.SafeFunc<bool?>(() => _isMoving(), null);
+    public bool IsBusy() => GetPathing() == true || GetMoving() == true;
     public bool? GetPathfinding() => IpcInvoke.SafeFunc<bool?>(() => _isPathfinding(), null);
 
     public bool IsMeshBuilding() => IpcInvoke.SafeFunc(() => _getMeshStatus() is { IsBuilding: true, GroundReady: false }, false);
+
+    public bool AreJumpsOff() => IpcInvoke.SafeFunc(() => !_getJumpsEnabled(), false);
 
     public Task WalkTo(Vector3 destination) => Track(() => _moveTo(destination, false));
 
@@ -133,7 +137,7 @@ internal sealed class MappingTheRealmIpc : Ipc, IDisposable
     public void Stop() => IpcInvoke.SafeAction(() => _stop(), _logger, "Could not stop MappingTheRealm");
 
     public void Dispose() => DisposeAll(_disposalTokens);
-    
+
     internal sealed record MovementOptions
     {
         public bool? UseMount { get; init; }

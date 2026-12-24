@@ -105,14 +105,22 @@ internal static class TroubleshootingReport
     ];
 
     // The rest of the file has other characters' ids.
-    internal static string TravelSettings(string json, string? contentId)
+    internal static string TravelSettings(string json, string? characterJson)
     {
-        JObject config = JObject.Parse(json);
         StringBuilder text = new("MappingTheRealm travel settings\n");
-        AddTravelRows(text, "General", config);
-        if (contentId != null && config["CharacterSettings"]?[contentId] is JObject character)
-            AddTravelRows(text, "This character", character);
+        AddTravelRows(text, "General", JObject.Parse(json));
+        if (characterJson != null)
+            AddTravelRows(text, "This character", JObject.Parse(characterJson));
         return text.ToString();
+    }
+
+    private const int FailedRoutesKept = 10;
+
+    internal static string? FailedRoutes(IEnumerable<string> newestFirst, IReadOnlyList<string> privateTexts)
+    {
+        string text = LogText(newestFirst.Where(x => x.Contains("\nCaller: Questionable", StringComparison.Ordinal))
+            .Take(FailedRoutesKept), privateTexts);
+        return text.Length == 0 ? null : text;
     }
 
     private static void AddTravelRows(StringBuilder text, string title, JObject settings)
