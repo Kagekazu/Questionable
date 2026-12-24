@@ -16,13 +16,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 155,
-      "Steps": [
-        {
-          "DataId": 2013740,
-          "InteractionType": "Interact"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

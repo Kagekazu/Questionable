@@ -31,14 +31,7 @@
     },
     {
       "Sequence": 3,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012746,
-          "InteractionType": "Interact",
-          "$": "other destination is a decoy, can skip"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 4,

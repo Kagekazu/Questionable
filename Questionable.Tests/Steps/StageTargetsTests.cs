@@ -215,6 +215,17 @@ public sealed class StageTargetsTests
     }
 
     [Theory]
+    [InlineData(1, new[] { 100u })]
+    [InlineData(0, new[] { 100u, 101u })]
+    [InlineData(2, new[] { 100u, 101u })]
+    public void TurnInCountedOnce_StandsAlone(int needed, uint[] kept)
+    {
+        StageTarget[] all = [new(EInteractionType.CompleteQuest, 100, 140, default), new(EInteractionType.Interact, 101, 140, default)];
+
+        Assert.Equal(kept, StageTargets.Counted(all, _ => needed, _ => new(5, 0)).Select(x => x.DataId));
+    }
+
+    [Theory]
     [InlineData(128, 64, 0, 2, new[] { 100u, 101u, 103u })]
     [InlineData(128, 64, 0, 0, new[] { 100u, 101u, 103u })]
     [InlineData(128, 64, 0, 1, new uint[0])]

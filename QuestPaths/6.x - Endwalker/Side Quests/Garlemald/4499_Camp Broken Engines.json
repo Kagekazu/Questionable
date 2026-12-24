@@ -16,14 +16,7 @@
     },
     {
       "Sequence": 1,
-      "TerritoryId": 958,
-      "Steps": [
-        {
-          "DataId": 2012620,
-          "InteractionType": "Interact",
-          "$": "multi option, this one is correct so we can skip the rest"
-        }
-      ]
+      "Steps": []
     },
     {
       "Sequence": 255,

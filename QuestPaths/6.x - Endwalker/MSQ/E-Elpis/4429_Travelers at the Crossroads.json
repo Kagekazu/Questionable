@@ -25,20 +25,14 @@
     },
     {
       "Sequence": 255,
-      "TerritoryId": 961,
-      "Steps": [
+      "DialogueChoices": [
         {
-          "DataId": 1040109,
-          "InteractionType": "CompleteQuest",
-          "DialogueChoices": [
-            {
-              "Type": "List",
-              "Prompt": "TEXT_AKTKME111_04429_Q2_000_094",
-              "Answer": "TEXT_AKTKME111_04429_A2_000_096"
-            }
-          ]
+          "Type": "List",
+          "Prompt": "TEXT_AKTKME111_04429_Q2_000_094",
+          "Answer": "TEXT_AKTKME111_04429_A2_000_096"
         }
-      ]
+      ],
+      "Steps": []
     }
   ]
 }

@@ -370,6 +370,13 @@ internal sealed class StageTargets(QuestGameData gameData, QuestUses uses)
         {
             // Kills are counted without a bit.
             StageTarget[] all = [.. todo.Select(x => x with { Progress = tickOf(x.DataId) is { } tick && (tick.Mask > 0 || x.Type != EInteractionType.Combat) ? tick : null })];
+            // The door or guard on the way there is listed too (4383).
+            if (neededIn(todo.Key) == 1 && all.Where(x => x.Type == EInteractionType.CompleteQuest).ToArray() is [var turnIn])
+            {
+                counted.Add(turnIn);
+                continue;
+            }
+
             StageTarget[] ticked = [.. all.Where(x => x.Progress is { Mask: > 0 })];
             counted.AddRange(ticked.Length > 0 && ticked.Length >= neededIn(todo.Key) && Array.TrueForAll(all, x => x.Progress != null) ? ticked : all);
         }
