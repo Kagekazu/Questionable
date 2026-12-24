@@ -149,7 +149,6 @@ internal sealed class QuickAccessComponent
         bool leftClicked = QstWidgets.RailButton(FontAwesomeIcon.LifeRing,
             _L("Stuck?"),
             _L("Saves a zip with troubleshooting information and the recent log, to attach to a report in #questionable-issues"),
-            tint: QstTheme.SpecialButton,
             enabled: objectTable[0] != null,
             showLabel: showLabel);
         if (leftClicked)
@@ -419,7 +418,7 @@ internal sealed class QuickAccessComponent
         if (QstWidgets.RailButton(hasErrors ? FontAwesomeIcon.ExclamationTriangle : FontAwesomeIcon.InfoCircle,
                 _L("Quest Validation"),
                 (running ? "(!) " : "") + _LF("Quest validation: {0} errors, {1} notes", errorCount, infoCount),
-                tint: hasErrors ? QstTheme.Danger : (running || infoCount > 0 ? QstTheme.Info : null),
+                tint: hasErrors ? QstTheme.DangerButton : (running || infoCount > 0 ? QstTheme.Info : null),
                 showLabel: showLabel))
             questValidationWindow.ToggleOrUncollapse();
     }

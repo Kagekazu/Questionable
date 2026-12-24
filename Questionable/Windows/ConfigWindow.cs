@@ -96,7 +96,8 @@ internal sealed class ConfigWindow
 
         bool collapsed = WindowConfig.MenuCollapsed;
         using QstWidgets.PageScope content =
-            QstWidgets.SideMenu("QuestionableConfig", _pages, ref page, ref collapsed, _gameIcons.PluginIcon(), _search);
+            QstWidgets.SideMenu("QuestionableConfig", _pages, ref page, ref collapsed, _gameIcons.PluginIcon(), _search,
+                SaveTheme);
         if (!string.Equals(page, WindowConfig.Page, StringComparison.Ordinal) || collapsed != WindowConfig.MenuCollapsed)
         {
             QstWidgets.ScrollToMark |= !string.Equals(page, WindowConfig.Page, StringComparison.Ordinal) && _matches != null;
@@ -126,6 +127,12 @@ internal sealed class ConfigWindow
             QstWidgets.MarkedCards = null;
             QstWidgets.ScrollToMark = false;
         }
+    }
+
+    private void SaveTheme()
+    {
+        _configuration.General.SelectedTheme = Genesis.Theme.Choice;
+        SaveWindowConfig();
     }
 
     private bool UpdateSearch()
